@@ -952,7 +952,7 @@ document.getElementById("list").addEventListener("click",async ev=>{
 });
 
 
-const APP_URL="https://lukegiannelli.github.io/showshack/";
+const APP_URL="https://theshowshack.com/";
 function hid(e){return (e.added?"p-":"e-")+String(e.id).toLowerCase().replace(/[^a-z0-9-]/g,"-").slice(0,80);}
 let hashDone="";
 try{history.scrollRestoration="manual";}catch(e){}
