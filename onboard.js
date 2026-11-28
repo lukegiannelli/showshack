@@ -45,7 +45,10 @@ const STEPS=[
     <div class="ob-acts"><button type="button" class="ob-go" data-ob="finish">Start exploring</button><button type="button" class="ob-skip" data-ob="signin">Sign in now</button></div>`;}
 ];
 
-function draw(){if(!el)return;const n=STEPS.length;
+// anonymous drop-off counts: how many devices reached each step (track.js; one count per device per day)
+const STEPK=["ob_1_welcome","ob_2_artists","ob_3_start","ob_4_name","ob_5_code","ob_6_done"];
+const track=k=>{try{if(SH.track)SH.track(k);}catch(e){}};
+function draw(){if(!el)return;const n=STEPS.length;track(STEPK[step]);
   el.querySelector(".ob-in-wrap").innerHTML=STEPS[step]();
   el.querySelector(".ob-dots").innerHTML=Array.from({length:n},(_,i)=>`<i class="${i===step?"on":i<step?"done":""}"></i>`).join("");
   el.querySelector("[data-ob=back]").hidden=step===0;
@@ -75,7 +78,7 @@ async function act(a,btn){const form=el.querySelector("form");
   if(a==="name"){const n=form?form.n.value.trim().slice(0,30):"",lb=!!el.querySelector("[name=lb]:checked");setPend({...(n?{name:n}:{}),lb});go(step+1);return;}
   if(a==="roll"){roll();return;}
   if(a==="finish"||a==="signin"){close();if(a==="signin"&&window.SHACK_YOU)SHACK_YOU.open("signin");return;}
-  if(a==="skipall"){close();return;}}
+  if(a==="skipall"){track("ob_skip");close();return;}}
 
 function close(){if(!el)return;try{SH.store.put(DONE,"1");}catch(e){}el.classList.add("out");const d=el;el=null;
   document.documentElement.classList.remove("ob-on");setTimeout(()=>{d.close&&d.close();d.remove();},260);}

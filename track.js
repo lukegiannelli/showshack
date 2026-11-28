@@ -11,7 +11,7 @@ SH.track=count;
 const TAPS=[['#bTabs [data-tab="shows"]',"tab_shows"],['#bTabs [data-tab="map"]',"tab_map"],['#bTabs [data-tab="venues"]',"tab_venues"],['#bTabs [data-tab="saved"]',"tab_saved"],
   ['#bTabs [data-tab="budget"]',"tab_plan"],["#bYouTab","tab_you"],["[data-shr]","share"],["#bFlyAdd","flyer_open"],['[data-rem="on"]',"reminders_on"],
   ["#bEars .bfc","ears_tap"],["#bTonight .bfc","tonight_tap"],["button[data-star]","star"],["[data-been]","stamp"],["[data-qflyer],[data-qmiss]","add_missing"],
-  ["[data-pinv]","follow"],['[data-send="1"]',"night_send"]];
+  ["[data-pinv]","follow"],['[data-send="1"]',"night_send"],["[data-claim]","ob_claim_nudge"]];
 document.addEventListener("click",ev=>{for(const [sel,f] of TAPS)if(ev.target.closest(sel)){count(f);break;}},true);
 document.addEventListener("submit",ev=>{const t=ev.target;
   if(t.closest("[data-fly-form]"))count("flyer_add");else if(t.closest("[data-mus]"))count("music_match");

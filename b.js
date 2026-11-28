@@ -371,7 +371,7 @@ $("bNew").addEventListener("click",ev=>{const d=$("bNew");if(ev.target===d||ev.t
 /* ---- Settings → Your data ---- */
 function setStats(){const nn=window.NIGHT&&NIGHT.allNights?NIGHT.allNights().length:0;
   $("bSetStats").innerHTML=[[state.stars.size,"interested"],[nn,"nights"],[BEEN.size,"stamps"],[showCount(),"shows logged"],[(state.pinV||[]).length,"following"]].map(([n,l])=>`<span><b>${n}</b>${l}</span>`).join("");}
-$("bSetBtn").onclick=()=>{setStats();$("bSetOwner").hidden=SH.store.raw("shack-owner")!=="1";$("bSetMsg").textContent="";const c=$("bSet").querySelector("[data-sclear]");c.classList.remove("sure");c.textContent="Clear everything on this phone";dlgOpen($("bSet"));};
+$("bSetBtn").onclick=()=>{setStats();const tm=SH.theme?SH.theme.get():"auto";document.querySelectorAll("[data-theme-set]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeSet===tm)));$("bSetOwner").hidden=SH.store.raw("shack-owner")!=="1";$("bSetMsg").textContent="";const c=$("bSet").querySelector("[data-sclear]");c.classList.remove("sure");c.textContent="Clear everything on this phone";dlgOpen($("bSet"));};
 $("bSet").addEventListener("click",ev=>{const d=$("bSet");if(ev.target===d||ev.target.closest("[data-close]")){dlgClose(d);return;}
   if(ev.target.closest("[data-sback]")){backupPassport();$("bSetMsg").textContent="Backup file saved. Keep it somewhere safe (Files, iCloud, email to yourself).";return;}
   if(ev.target.closest("[data-snew]")){dlgClose(d);whatsNew();return;}

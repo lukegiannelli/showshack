@@ -1,5 +1,5 @@
 // The Show Shack · smoke tests. Run on every pull request (.github/workflows/test.yml) and locally:
-//   npm i --no-save playwright@1.49.1 axe-core@4.10.2 && npx playwright install chromium && node tests/smoke.js
+//   npm i --no-save playwright@1.49.1 axe-core@4.10.2 @supabase/supabase-js@2.45.4 && npx playwright install chromium && node tests/smoke.js
 // Serves the repo's own files to a real browser (no server), blocks every outside site, and checks the things people
 // rely on most: the show list, the welcome walkthrough, You, Afters search, Plan a night (rides + settle up),
 // calendar times, and accessibility (axe, WCAG AA) on Home in light and dark. Any failure exits 1 and blocks the PR.
@@ -7,6 +7,7 @@ const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, ".."), BASE = "https://shack.test/";
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+let SBLIB = null; try { SBLIB = require.resolve("@supabase/supabase-js/dist/umd/supabase.js"); } catch (e) {}
 let failed = 0;
 const ok = (name, cond, extra) => { console.log(`${cond ? "✓" : "✗"} ${name}${!cond && extra ? "  →  " + extra : ""}`); if (!cond) failed++; };
 
@@ -18,7 +19,13 @@ async function page(br, opts = {}) {
     const u = new URL(r.request().url());
     if (u.origin + "/" === BASE) { let f = u.pathname === "/" ? "/index.html" : u.pathname; const fp = path.join(ROOT, decodeURIComponent(f));
       return fs.existsSync(fp) && fp.startsWith(ROOT) ? r.fulfill({ path: fp }) : r.fulfill({ status: 404, body: "" }); }
-    if (/supabase\.co/.test(u.host)) return /preview_friend_code/.test(u.pathname) ? r.fulfill({ json: "LUCKY-ARMADILLO" }) : r.fulfill({ json: [] });
+    if (u.host === "cdn.jsdelivr.net" && /supabase-js/.test(u.pathname) && SBLIB) return r.fulfill({ path: SBLIB, contentType: "application/javascript" });
+    if (/supabase\.co/.test(u.host)) {
+      if (/preview_friend_code/.test(u.pathname)) return r.fulfill({ json: "LUCKY-ARMADILLO" });
+      if (/rest\/v1\/profiles/.test(u.pathname)) return r.fulfill({ json: opts.profile || null });
+      if (/rest\/v1\/passports/.test(u.pathname)) return r.fulfill({ json: null });
+      return r.fulfill({ json: [] });
+    }
     return r.abort();   // fonts, weather, logos, maps: the app has to work without them
   });
   if (opts.init) await p.addInitScript(opts.init, opts.arg);
@@ -89,7 +96,51 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
       ok("Calendar: 8 PM Dec 5 → 2026-12-06 04:00 UTC", r[0].startsWith("20261206T040000Z"), r[0]);
       ok("Calendar: 1 AM show goes on the next morning", r[1].startsWith("20261206T090000Z"), r[1]);
       await p.context().close(); }
-    // 7. Accessibility: axe WCAG AA on Home, light and dark
+    // 7. A friend's shared night link opens the Night Card (with rides + settle up)
+    { const d = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+      const plan = { v: 1, t: "Shared night", d, s: [{ k: "show", n: "Big Show", p: "The Wiltern, Los Angeles", tm: "20:00" }], r: [{ n: "Sam", s: 2 }], b: [{ n: "Sam", a: 40 }], np: 2, up: 1 };
+      const a = await page(br, { init: returning });
+      const enc = await a.evaluate(async (pl) => NIGHT.encode(pl), plan); await a.context().close();
+      const p = await page(br, { hash: "#n=" + enc }); await p.waitForTimeout(800);
+      const txt = await p.textContent("#nightView").catch(() => "");
+      ok("Shared night link opens the Night Card", /Shared night/.test(txt) && /Big Show/.test(txt), txt.slice(0, 80));
+      ok("Night Card shows rides and settle up", /Sam \(2 seats\)/.test(txt) && /\$20\.00 each/.test(txt));
+      ok("No walkthrough over a shared night", !(await p.$("dialog.ob[open]")));
+      await p.context().close(); }
+    // 8. Monthly recap + "claim your name" line
+    { const ym = new Date().toISOString().slice(0, 7);
+      const p = await page(br, { init: (ym) => { localStorage.setItem("shack-new", "2026-11"); localStorage.setItem("shack-onboarded", "1");
+        localStorage.setItem("shack-nlog", JSON.stringify({ a: { d: ym + "-02", g: 1 } })); localStorage.setItem("shack-me-pending", JSON.stringify({ name: "Test Person", code: "LUCKY-ARMADILLO" })); }, arg: ym });
+      await p.click("#bYouTab"); await p.waitForTimeout(800);
+      const day = new Date().getDate();
+      if (day > 7) ok("Monthly recap shows nights out", /1\s*night out/.test(await p.textContent(".byou-recap").catch(() => "")));
+      ok("Walkthrough name waits to be claimed", /Test Person/.test(await p.textContent(".bso-claim").catch(() => "")) && /lucky armadillo/.test(await p.textContent(".bso-claim").catch(() => "")));
+      await p.context().close(); }
+    // 9. Signed in (mocked account): sync line and the Delete my account button
+    if (SBLIB) { const b64 = o => Buffer.from(JSON.stringify(o)).toString("base64url");
+      const jwt = b64({ alg: "HS256", typ: "JWT" }) + "." + b64({ sub: "u1", email: "test@example.invalid", exp: 4e9, role: "authenticated", aud: "authenticated" }) + ".x";
+      const sess = { access_token: jwt, refresh_token: "r", token_type: "bearer", expires_in: 3600, expires_at: 4e9, user: { id: "u1", email: "test@example.invalid", aud: "authenticated", role: "authenticated" } };
+      const p = await page(br, { profile: { name: "Tester", friend_code: "LUCKY-ARMADILLO", on_leaderboard: false, share_ratings: false },
+        init: (s) => { localStorage.setItem("shack-new", "2026-11"); localStorage.setItem("shack-onboarded", "1"); localStorage.setItem("sb-tdahsfxcfsgalfqhsnal-auth-token", JSON.stringify(s)); }, arg: sess });
+      await p.waitForTimeout(1200); await p.click("#bYouTab"); await p.waitForTimeout(1500);
+      ok("Signed in: You shows the synced account", /Synced to/.test(await p.textContent("#bCloud").catch(() => "")));
+      ok("Signed in: friend code shows", /lucky armadillo/.test(await p.textContent("#bSocial").catch(() => "")));
+      ok("Delete my account needs two taps", await (async () => { await p.click('[data-cl="del"]'); return /Tap again/.test(await p.textContent('[data-cl="del"]')); })());
+      ok("No script errors signed in", !p._errs.length, p._errs.join(" | "));
+      await p.context().close(); }
+    else ok("Signed-in checks (needs @supabase/supabase-js installed)", false, "npm i --no-save @supabase/supabase-js@2.45.4");
+    // 10. Theme switch: forcing dark on a light phone (and light on a dark one) changes the page
+    for (const [scheme, force] of [["light", "dark"], ["dark", "light"]]) {
+      const p = await page(br, { scheme, init: returning });
+      const before = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      await p.evaluate((f) => SH.theme.set(f), force); await p.waitForTimeout(300);
+      const after = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      ok(`Theme: ${force} on a ${scheme} phone changes the page`, before !== after, before + " → " + after);
+      await p.reload({ waitUntil: "commit" }); await p.waitForFunction(() => document.readyState === "complete").catch(() => {}); await p.waitForTimeout(800);
+      ok(`Theme: ${force} is remembered`, (await p.evaluate(() => getComputedStyle(document.body).backgroundColor)) === after);
+      await p.context().close();
+    }
+    // 11. Accessibility: axe WCAG AA on Home, light and dark
     for (const scheme of ["light", "dark"]) {
       const p = await page(br, { scheme, init: returning });
       await p.addScriptTag({ content: AXE });

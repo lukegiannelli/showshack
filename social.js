@@ -53,7 +53,10 @@ async function loadSocial(){if(!C.user)return;try{const sb=await C.client();
   redraw();decorate();if(prof&&prof.share_ratings)syncRatings().catch(()=>{});}
 C.onUser(u=>{if(u){loadSocial();takePending();}else{prof=null;friends=null;msg="";redraw();decorate();}});
 
+document.addEventListener("click",ev=>{if(ev.target.closest("[data-claim]")){ev.preventDefault();if(C.signIn)C.signIn();}});
 window.shackSocialHTML=()=>{const u=C.user;let h="";
+  // picked a name / rolled a code in the welcome walkthrough but not signed in yet: one quiet line, no pop-up
+  if(!u){const pd=SH.store.get("shack-me-pending",{})||{};if(pd.name||pd.code)h+=`<span class="bcloud-t bso-claim">✨ ${pd.name?`<b>${E(pd.name)}</b>`:"Your name"}${pd.code?` and <b>${E(String(pd.code).toLowerCase().replace(/-/g," "))}</b>`:""} ${pd.name&&pd.code?"are":"is"} waiting for you. <button type="button" class="blink" data-claim>Sign in to claim ${pd.name&&pd.code?"them":"it"}</button></span>`;}
   if(u&&!prof)h+=`<form class="bcloud-f" data-so-form="name"><input name="n" maxlength="30" required placeholder="Your name for friends" aria-label="Your name for friends" autocomplete="nickname" value="${E((SH.store.get("shack-me-pending",{})||{}).name||"")}"><button class="bpass-share">Save</button></form>
     <span class="bcloud-t">Pick a name to add friends, see who's going to the same shows and join the leaderboard.</span>`;
   if(u&&prof){const mine=myBeen();
