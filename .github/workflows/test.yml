@@ -21,7 +21,7 @@ jobs:
         with: { node-version: 20 }
       - name: Install the test browser (versions pinned)
         run: |
-          npm i --no-save --no-audit --no-fund playwright@1.49.1 axe-core@4.10.2
+          npm i --no-save --no-audit --no-fund playwright@1.49.1 axe-core@4.10.2 @supabase/supabase-js@2.45.4
           npx playwright install --with-deps chromium
       - name: Run the checks
         run: node tests/smoke.js

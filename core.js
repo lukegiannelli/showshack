@@ -121,5 +121,27 @@ SH.cal={
     report(r&&r.message?r.message:String(r),m?m[1]:"",m?+m[2]:0);});
   SH.report=report;})();
 
+/* ---- Light / Dark / Auto (Settings). Auto follows the phone. A forced choice sets data-theme on <html> (the CSS tokens
+   use it) and re-applies the stylesheets' "prefers-color-scheme" blocks to match: forced dark switches on the dark-only
+   rules and switches off the light-only ones; forced light the reverse. Remembered on this device ("shack-theme"). ---- */
+(()=>{const KEY="shack-theme";let added=null;const removed=[];
+  const get=()=>{try{return localStorage.getItem(KEY)||"auto";}catch(e){return "auto";}};
+  function restore(){if(added){added.remove();added=null;}while(removed.length){const r=removed.pop();try{r.sheet.insertRule(r.text,Math.min(r.i,r.sheet.cssRules.length));}catch(e){}}}
+  function apply(mode){restore();const root=document.documentElement;
+    if(mode==="light"||mode==="dark"){root.setAttribute("data-theme",mode);root.style.colorScheme=mode;}else{root.removeAttribute("data-theme");root.style.colorScheme="";return;}
+    const want=mode,css=[];
+    for(const sheet of [...document.styleSheets]){let rules;try{rules=sheet.cssRules;}catch(e){continue;}   // cross-origin (fonts): skip
+      for(let i=rules.length-1;i>=0;i--){const r=rules[i];if(!r.media)continue;const m=r.media.mediaText;
+        const isDark=/prefers-color-scheme:\s*dark/.test(m),isLight=/prefers-color-scheme:\s*light/.test(m);if(!isDark&&!isLight)continue;
+        if((isDark&&want==="dark")||(isLight&&want==="light")){css.push([...r.cssRules].map(x=>x.cssText).join("\n"));}   // copy in unconditionally
+        else{removed.push({sheet,i,text:r.cssText});try{sheet.deleteRule(i);}catch(e){}}}}                      // the other side: off
+    added=document.createElement("style");added.id="shackThemeForced";added.textContent=css.reverse().join("\n");document.head.appendChild(added);}
+  function set(mode){try{if(mode==="auto")localStorage.removeItem(KEY);else localStorage.setItem(KEY,mode);}catch(e){}apply(mode);
+    document.querySelectorAll("[data-theme-set]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeSet===mode)));}
+  SH.theme={get,set};
+  if(get()!=="auto"){if(document.readyState==="complete")apply(get());else addEventListener("load",()=>apply(get()),{once:true});}
+  document.addEventListener("click",ev=>{const b=ev.target.closest("[data-theme-set]");if(b){ev.preventDefault();set(b.dataset.themeSet);}},true);
+})();
+
 window.SH=SH;
 })();
