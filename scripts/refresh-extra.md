@@ -69,6 +69,23 @@ The "Ticketmaster prices" GitHub Action also adds shows we're missing at venues 
 - If the venue's own calendar doesn't have a `tm-auto` show (and the date is within the next 60 days), it may be a
   private or rental event. Leave it, but mention it in your note so Luke can check.
 
+## Fill in missing show times (every run, about 6 tool calls)
+
+About 120 upcoming shows have an empty `time` ("Time TBA"), mostly ones found through Songkick. The Ticketmaster
+Action fills the ones Ticketmaster sells; these are the rest. When you read a venue's calendar for the refresh, also
+fill `time` for that venue's upcoming shows that have none.
+
+- **Official source only** (same rule as above): the venue's own event page or the ticket seller's event page. Never
+  take a time from Songkick, Bandsintown, Gametime or another aggregator, and never guess "8 PM".
+- Write the time the page shows for the **show start**: "Doors 7 PM · show 8 PM" if both are listed, else the one
+  time it gives (e.g. "8:00 PM"). Early + late sets on the same night are two shows: don't merge them.
+- Keep everything else on the entry as it is (id, title, date, price, url), unless it's a Songkick link and the page you
+  confirmed on is the official event page: then set `url` to that page.
+- Start with the venues that have the most: Regent Theater, YouTube Theater, Irvine Improv, Zebulon, Whisky a Go Go,
+  Shrine Expo Hall, Garden Amphitheatre (about 85 of them). Cap it at about 6 venue pages a run; the rest wait.
+- If the official page doesn't list a time either, leave `time` empty. "Time TBA" is a correct answer.
+- In the FINISH line, add how many times you filled, e.g. "12 missing times filled".
+
 ## Groupon comedy deals (Sundays only, about 10 tool calls)
 
 `groupon.json` holds Groupon deals for the comedy clubs we list. The app shows one under the price of that venue's
