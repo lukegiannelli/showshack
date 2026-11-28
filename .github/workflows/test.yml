@@ -1,0 +1,27 @@
+name: Smoke tests
+# Every pull request to main (and any manual run): opens the app in a real browser from this branch's files and checks
+# the show list, the welcome walkthrough, You, Afters search, Plan a night (rides + settle up), calendar times and
+# accessibility (tests/smoke.js). A red check means something people rely on broke. Reads only; never commits.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: smoke-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Install the test browser (versions pinned)
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1.49.1 axe-core@4.10.2
+          npx playwright install --with-deps chromium
+      - name: Run the checks
+        run: node tests/smoke.js

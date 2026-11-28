@@ -12,7 +12,8 @@ Every Claude session in this repo reads this file first. These are the standing 
 ## Product taste (the bar)
 - "Feels like you paid for it": calm, fast, obvious. People come for **what's on, when, how much, how far**. Everything
   else is secondary and should stay out of the way until asked for.
-- No pop-ups on a first visit. One prompt per screen at most. Don't repeat the same hint on every card.
+- No pop-ups on a first visit, except the welcome walkthrough (onboard.js: skippable, one question per screen, never over a
+  shared link). One prompt per screen at most. Don't repeat the same hint on every card.
 - Never invent data (prices, times, coordinates). "Time TBA" and `null` are correct answers.
 - Check desktop (1440px) and phone (390px) before calling a UI change done.
 

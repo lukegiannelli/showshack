@@ -33,8 +33,20 @@ let prof=null,friends=null,board=null,bper="all",msg="",busy=false;
 async function loadBoard(){if(C.user){const sb=await C.client();const {data,error}=await sb.rpc("leaderboard",{p_period:bper});if(error)throw error;board=data||[];}
   else board=await SH.rpc("leaderboard",{p_period:bper});}
 const myBeen=()=>new Set(SH.store.get("radar-been",[])||[]);
+// a new profile: the name, rolled friend code and leaderboard choice from the welcome walkthrough (onboard.js) when
+// there are some; if someone took that code in the meantime, the database picks a fresh one
+const MEK="shack-me-pending";
+async function createProfile(sb,name){const p=SH.store.get(MEK,{})||{},row={user_id:C.user.id,name};
+  if(p.code&&/^[A-Z]+(-[A-Z]+)+(-\d+)?$/.test(String(p.code)))row.friend_code=p.code;if(p.lb)row.on_leaderboard=true;
+  let {error}=await sb.from("profiles").insert(row);
+  if(error&&row.friend_code&&/duplicate|unique|friend_code/i.test(error.message||"")){delete row.friend_code;({error}=await sb.from("profiles").insert(row));}
+  if(!error)try{SH.store.del(MEK);}catch(e){}
+  return error;}
 async function loadSocial(){if(!C.user)return;try{const sb=await C.client();
-  const [p,f]=await Promise.all([sb.from("profiles").select("name,friend_code,on_leaderboard,share_ratings").maybeSingle(),sb.rpc("my_friends")]);
+  let [p,f]=await Promise.all([sb.from("profiles").select("name,friend_code,on_leaderboard,share_ratings").maybeSingle(),sb.rpc("my_friends")]);
+  // first sign-in after the walkthrough: claim the name + code picked there
+  const pend=SH.store.get(MEK,{})||{};
+  if(!p.data&&pend.name){const err=await createProfile(sb,String(pend.name).slice(0,30));if(!err){p=await sb.from("profiles").select("name,friend_code,on_leaderboard,share_ratings").maybeSingle();msg="Welcome, "+pend.name+" ✓";}}
   prof=p.data||null;friends=f.data||[];
   // for the Crew builder badge (3 friends): just the count, kept on this phone
   try{if(SH.store.raw("shack-friends-n")!==String(friends.length))SH.store.put("shack-friends-n",String(friends.length));}catch(e){}}catch(e){msg="Couldn't load friends right now.";}
@@ -42,7 +54,7 @@ async function loadSocial(){if(!C.user)return;try{const sb=await C.client();
 C.onUser(u=>{if(u){loadSocial();takePending();}else{prof=null;friends=null;msg="";redraw();decorate();}});
 
 window.shackSocialHTML=()=>{const u=C.user;let h="";
-  if(u&&!prof)h+=`<form class="bcloud-f" data-so-form="name"><input name="n" maxlength="30" required placeholder="Your name for friends" aria-label="Your name for friends" autocomplete="nickname"><button class="bpass-share">Save</button></form>
+  if(u&&!prof)h+=`<form class="bcloud-f" data-so-form="name"><input name="n" maxlength="30" required placeholder="Your name for friends" aria-label="Your name for friends" autocomplete="nickname" value="${E((SH.store.get("shack-me-pending",{})||{}).name||"")}"><button class="bpass-share">Save</button></form>
     <span class="bcloud-t">Pick a name to add friends, see who's going to the same shows and join the leaderboard.</span>`;
   if(u&&prof){const mine=myBeen();
     h+=`<span class="bcloud-t">👥 Your friend code: <b class="bso-code">${E(pretty(prof.friend_code))}</b></span>
@@ -111,7 +123,7 @@ document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-so
   }catch(e){msg=a==="board"||a==="per"?"Couldn't load the leaderboard.":errMsg(e);redraw();}},true);
 document.addEventListener("submit",async ev=>{const f=ev.target.closest("[data-so-form]");if(!f)return;ev.preventDefault();ev.stopPropagation();if(busy)return;busy=true;
   try{const sb=await C.client(),k=f.dataset.soForm;
-    if(k==="name"){const name=f.n.value.trim();const {error}=await sb.from("profiles").insert({user_id:C.user.id,name});if(error)throw error;msg="Saved ✓";await loadSocial();takePending();}
+    if(k==="name"){const name=f.n.value.trim();const error=await createProfile(sb,name);if(error)throw error;msg="Saved ✓";await loadSocial();takePending();}
     if(k==="rename"){const name=f.n.value.trim();if(!name||name===prof.name){msg=name?"That's already your name.":"Names need 1 to 30 characters.";redraw();busy=false;return;}
       const {error}=await sb.from("profiles").update({name}).eq("user_id",C.user.id);if(error)throw error;prof.name=name;if(board)await loadBoard();msg="Name changed ✓";redraw();
       const h=document.getElementById("bYouName");if(h)h.textContent=name;}

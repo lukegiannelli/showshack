@@ -375,6 +375,7 @@ $("bSetBtn").onclick=()=>{setStats();$("bSetOwner").hidden=SH.store.raw("shack-o
 $("bSet").addEventListener("click",ev=>{const d=$("bSet");if(ev.target===d||ev.target.closest("[data-close]")){dlgClose(d);return;}
   if(ev.target.closest("[data-sback]")){backupPassport();$("bSetMsg").textContent="Backup file saved. Keep it somewhere safe (Files, iCloud, email to yourself).";return;}
   if(ev.target.closest("[data-snew]")){dlgClose(d);whatsNew();return;}
+  if(ev.target.closest("[data-sobw]")){dlgClose(d);if(window.SHACK_ONBOARD)SHACK_ONBOARD.open();return;}
   // owner only: the insights view (it lived behind a View bar this layout hides)
   if(ev.target.closest("[data-sins]")){dlgClose(d);state.venue="all";state.kind="all";state.when="any";state.sub=null;state.surprise=null;cur="ins";show("results");state.view="ins";render();return;}
   if(ev.target.closest("[data-stour]")){try{SH.store.del("shack-ballhint");}catch(e){}$("bSetMsg").textContent="The ghost finger is back. Reloading…";setTimeout(()=>location.reload(),600);return;}
