@@ -2,7 +2,7 @@
 
 SoCal shows, raves, comedy, open mics, ecstatic dance, contact improv, sound baths and drum circles, with prices and drive times.
 
-**Live:** https://lukegiannelli.github.io/showshack/
+**Live:** https://theshowshack.com/
 
 - `index.html` – the app (installable: Share → Add to Home Screen)
 - `events.json` – the show list, refreshed every morning by a scheduled Claude task

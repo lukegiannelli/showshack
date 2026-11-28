@@ -2,7 +2,7 @@
    Loaded last. Uses app.js globals (origin, render, esc). If Google can't load (no network, bad key,
    billing off), the app keeps working on its own straight-line estimates.
 
-   The key below is meant to be public: it only works from lukegiannelli.github.io and localhost,
+   The key below is meant to be public: it only works from the referrers allowed in Google Cloud (theshowshack.com, lukegiannelli.github.io, localhost),
    and only for Maps JavaScript API, Routes API and Places API (New). Set those limits in Google Cloud. */
 (function(){
 const GKEY = "AIzaSyA2xKGmdvsTlSvaqBcW7nwdKnAza5QmmyE";
