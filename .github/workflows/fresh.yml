@@ -11,10 +11,13 @@ permissions:
 concurrency: { group: fresh, cancel-in-progress: false }
 jobs:
   fresh:
+    # Bot commits (show-shack-bot) don't start push-triggered jobs, so jobs can't trigger each other in a loop.
+    if: github.event_name != 'push' || github.event.head_commit.author.name != 'show-shack-bot'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with: { ssh-key: "${{ secrets.BOT_DEPLOY_KEY }}" }   # deploy key: can push past the main ruleset
       - run: |
           git config user.name "show-shack-bot"
           git config user.email "show-shack-bot@users.noreply.github.com"

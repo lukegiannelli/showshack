@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with: { ssh-key: "${{ secrets.BOT_DEPLOY_KEY }}" }   # deploy key: can push past the main ruleset
       - run: python3 scripts/logos.py 600
       - run: |
           git config user.name "show-shack-bot"
