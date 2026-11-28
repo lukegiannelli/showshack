@@ -21,6 +21,9 @@ async function page(br, opts = {}) {
       return fs.existsSync(fp) && fp.startsWith(ROOT) ? r.fulfill({ path: fp }) : r.fulfill({ status: 404, body: "" }); }
     if (u.host === "cdn.jsdelivr.net" && /supabase-js/.test(u.pathname) && SBLIB) return r.fulfill({ path: SBLIB, contentType: "application/javascript" });
     if (/supabase\.co/.test(u.host)) {
+      const rpc = /rest\/v1\/rpc\/(\w+)/.exec(u.pathname);
+      if (rpc && opts.rpc) { const res = opts.rpc(rpc[1], JSON.parse(r.request().postData() || "{}"));
+        if (res !== undefined) return r.fulfill(res && res.status ? { status: res.status, json: res.json } : { json: res }); }
       if (/preview_friend_code/.test(u.pathname)) return r.fulfill({ json: "LUCKY-ARMADILLO" });
       if (/rest\/v1\/profiles/.test(u.pathname)) return r.fulfill({ json: opts.profile || null });
       if (/rest\/v1\/passports/.test(u.pathname)) return r.fulfill({ json: null });
@@ -107,6 +110,50 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
       ok("Night Card shows rides and settle up", /Sam \(2 seats\)/.test(txt) && /\$20\.00 each/.test(txt));
       ok("No walkthrough over a shared night", !(await p.$("dialog.ob[open]")));
       await p.context().close(); }
+    // 7b. Claim a seat on a live link (#21): seats left, pick a car, someone grabs the last seat first, a car that changed
+    { const d = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+      let plan = { v: 1, t: "Live night", d, s: [{ k: "show", n: "Big Show", p: "The Wiltern, Los Angeles", tm: "20:00" }], r: [{ n: "Sam", s: 1, k: "abcd1" }, { n: "Ana", s: 2 }], up: 1 };
+      let rows = [{ name: "Jo", created_at: "2026-01-01T00:00:00Z", ride: "abcd1" }], claims = [];
+      const rpc = (fn, a) => {
+        if (fn === "get_live_night") return [{ plan, updated_at: "2026-01-01T00:00:00Z" }];
+        if (fn === "get_live_rsvps") return rows;
+        if (fn === "rsvp_live_night") { rows = rows.filter(x => x.tok !== a.p_token); if (a.p_in) rows.push({ name: a.p_name, created_at: "x", ride: null, tok: a.p_token }); return rows; }
+        if (fn === "claim_seat") { claims.push(a.p_ride);
+          const seats = { abcd1: 1, "n:ana": 2 }[a.p_ride], taken = rows.filter(x => x.ride === a.p_ride && x.tok !== a.p_token).length;
+          if (a.p_ride && taken >= seats) return { status: 400, json: { message: "car full" } };
+          rows = rows.map(x => x.tok === a.p_token ? { ...x, ride: a.p_ride } : x); return rows; }
+      };
+      const p = await page(br, { init: returning, hash: "#L=TESTLIVE0001", rpc }); await p.waitForTimeout(800);
+      let seats = (await p.textContent("#nvSeats").catch(() => "")).replace(/\s+/g, " ");
+      ok("Live link: each car shows seats left", /Sam · full/.test(seats) && /Ana · 2 of 2 seats left/.test(seats), seats);
+      await p.fill("#nvRsvp input[name=n]", "Kim"); await p.click("#nvRsvp .nv-in"); await p.waitForTimeout(400);
+      ok("After I'm in: pick a ride, full car can't be picked", await p.$eval('[data-seat="abcd1"]', b => b.disabled).catch(() => false) && !!(await p.$('[data-seat="n:ana"]')));
+      await p.click('[data-seat="n:ana"]'); await p.waitForTimeout(400);
+      seats = (await p.textContent("#nvSeats").catch(() => "")).replace(/\s+/g, " ");
+      ok("Claiming a seat counts down and names the rider", /Ana · 1 of 2 seats left/.test(seats) && /Riding: Kim/.test(seats) && claims[0] === "n:ana", seats);
+      await p.click('[data-seat=""]'); await p.waitForTimeout(400);
+      ok("Getting there myself frees the seat", /Ana · 2 of 2 seats left/.test(await p.textContent("#nvSeats")) && claims[1] === null);
+      rows.push({ name: "Lu", created_at: "y", ride: "n:ana" }, { name: "Max", created_at: "z", ride: "n:ana" });   // two friends grab both seats first
+      await p.click('[data-seat="n:ana"]'); await p.waitForTimeout(600);
+      ok("Two people, one seat: the loser is told and the car shows full", /Someone just took that seat/.test(await p.textContent("#nToast").catch(() => "")) && /Ana · full/.test(await p.textContent("#nvSeats")));
+      await p.context().close();
+      // the planner removed the car you were in
+      plan = { ...plan, r: [{ n: "Sam", s: 1, k: "abcd1" }] };
+      const q = await page(br, { hash: "#L=TESTLIVE0001", rpc, init: () => { localStorage.setItem("shack-new", "2026-11"); localStorage.setItem("shack-onboarded", "1");
+        localStorage.setItem("shack-rsvp-in", JSON.stringify({ TESTLIVE0001: "Kim" })); localStorage.setItem("shack-rsvp-ride", JSON.stringify({ TESTLIVE0001: "n:ana" })); } });
+      await q.waitForTimeout(800);
+      ok("A removed car asks you to pick a ride again", /Your car changed/.test(await q.textContent("#nvRsvp").catch(() => "")));
+      ok("Live link: no script errors", !q._errs.length && !p._errs.length, [...p._errs, ...q._errs].join(" | "));
+      await q.context().close();
+      // planner side: riders show under each car in the builder
+      const r = await page(br, { rpc: (fn) => fn === "get_live_rsvps" ? [{ name: "Jo", created_at: "x", ride: "abcd1" }, { name: "Kim", created_at: "y", ride: "gone1" }] : undefined,
+        init: (pl) => { localStorage.setItem("shack-new", "2026-11"); localStorage.setItem("shack-onboarded", "1"); localStorage.setItem("shack-night", JSON.stringify(pl));
+          localStorage.setItem("shack-night-id", "testnight1"); localStorage.setItem("shack-live", JSON.stringify({ testnight1: "TESTLIVE0001" })); }, arg: { ...plan, h: "Luke" } });
+      await r.evaluate(() => document.querySelector('#bTabs [data-tab="budget"]').click()); await r.waitForTimeout(800);
+      const rides = (await r.textContent(".bn-rides").catch(() => "")).replace(/\s+/g, " ");
+      ok("Builder: riders listed under their car", /Riding: Jo/.test(rides), rides.slice(0, 160));
+      ok("Builder: riders whose car is gone are flagged", /Need a new ride.*Kim/.test(rides), rides.slice(0, 200));
+      await r.context().close(); }
     // 8. Monthly recap + "claim your name" line
     { const ym = new Date().toISOString().slice(0, 7);
       const p = await page(br, { init: (ym) => { localStorage.setItem("shack-new", "2026-11"); localStorage.setItem("shack-onboarded", "1");

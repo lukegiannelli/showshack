@@ -237,6 +237,17 @@ button.nv-sum span{font:600 12px var(--body);color:#cfc6ea;text-decoration:under
 .nv-rf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .nv-rf input{min-width:0;height:44px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(10,6,28,.7);color:#fff;font:500 16px var(--body)}
 .nv-rf .nv-in{height:44px;margin:0;padding:0 16px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap}
+/* claim a seat (#21): pick a car under "I'm in", seats left on each car */
+.nv-pick{display:flex;flex-direction:column;gap:6px}
+.nv-pick p{margin:0;font:700 13px var(--body);color:#fff}
+.nv-pick button{display:flex;justify-content:flex-start;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(10,6,28,.55);color:#f3eeff;font:600 14px var(--body);text-align:left;cursor:pointer}
+.nv-pick .nv-st{margin-left:auto;font-weight:500;font-size:12.5px;color:#cfc6e8;white-space:nowrap}
+.nv-pick button[aria-pressed="true"]{border-color:#7ee0b8;background:rgba(126,224,184,.16)}
+.nv-pick button[aria-pressed="true"] .nv-st{color:#7ee0b8;font-weight:700}
+.nv-pick button:disabled{opacity:.5;cursor:default}
+.nv-seats{display:flex;flex-direction:column;gap:6px}
+.nv-car{display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.bn-riders{grid-column:1/-1;margin:-2px 0 0!important;font-size:12.5px}
 /* the planner's Saved card: who's in */
 .bnc-in{margin:2px 0 6px;font:600 12.5px var(--body);color:#7ee0b8}
 /* You → Friends: what your friends are into */

@@ -90,7 +90,7 @@ function cleanStop(s){s=s||{};const k=TYPES[s.k]?s.k:"other";
   if(k!=="house"&&typeof s.la==="number"&&typeof s.lo==="number"&&Math.abs(s.la)<=90&&Math.abs(s.lo)<=180){o.la=Math.round(s.la*1e5)/1e5;o.lo=Math.round(s.lo*1e5)/1e5;}
   Object.keys(o).forEach(x=>{if(o[x]===""||o[x]==null)delete o[x];});o.k=k;return o;}
 function cleanPlan(p){p=p||{};return {v:1,t:S(p.t,70),d:/^\d{4}-\d\d-\d\d$/.test(p.d||"")?p.d:"",h:S(p.h,30),ph:S(p.ph,20).replace(/[^0-9+]/g,""),up:typeof p.up==="number"?p.up:0,s:(Array.isArray(p.s)?p.s:[]).slice(0,MAXS).map(cleanStop),
-  r:(Array.isArray(p.r)?p.r:[]).slice(0,6).map(x=>({n:S(x&&x.n,30),s:Math.min(7,Math.max(1,Math.round(+(x&&x.s))||3)),f:S(x&&x.f,40)})),
+  r:(Array.isArray(p.r)?p.r:[]).slice(0,6).map(x=>({n:S(x&&x.n,30),s:Math.min(7,Math.max(1,Math.round(+(x&&x.s))||3)),f:S(x&&x.f,40),...(/^[a-z0-9]{4,8}$/.test(x&&x.k)?{k:x.k}:{})})),
   b:(Array.isArray(p.b)?p.b:[]).slice(0,15).map(x=>({n:S(x&&x.n,30),a:num(x&&x.a),w:S(x&&x.w,40),h:S(x&&x.h,31).replace(/[^A-Za-z0-9_$@-]/g,"")})),
   np:Math.min(30,Math.max(0,Math.round(+p.np)||0))};}
 function load(){try{return cleanPlan(JSON.parse(SH.store.raw(KEY)||"null")||{});}catch(e){return cleanPlan({});}}
@@ -485,7 +485,7 @@ function onInput(ev){const t=ev.target;
   if(ev.type==="change"&&(t.dataset.f==="w"||t.dataset.f==="tm")){if(t.dataset.f==="tm")sortStops();save();drawBuilder();}}
 async function onClick(ev){const b=ev.target.closest("button");if(!b)return;const d=b.dataset;
   const focusLast=sel=>{const x=$("bNight").querySelectorAll(sel);if(x.length)x[x.length-1].focus();};
-  if(d.radd){plan.r=plan.r||[];if(plan.r.length<6)plan.r.push({n:plan.r.length?"":plan.h||"",s:3,f:""});plan.up=Date.now();save();drawBuilder();focusLast("[data-ri] [data-rf=n]");return;}
+  if(d.radd){plan.r=plan.r||[];if(plan.r.length<6)plan.r.push({n:plan.r.length?"":plan.h||"",s:3,f:"",k:rk()});plan.up=Date.now();save();drawBuilder();focusLast("[data-ri] [data-rf=n]");return;}
   if(d.rdel!=null&&plan.r){plan.r.splice(+d.rdel,1);plan.up=Date.now();save();drawBuilder();return;}
   if(d.badd){plan.b=plan.b||[];if(plan.b.length<15)plan.b.push({n:"",a:"",w:"",h:""});plan.up=Date.now();save();drawBuilder();focusLast("[data-bi] [data-bf=n]");return;}
   if(d.bdel!=null&&plan.b){plan.b.splice(+d.bdel,1);plan.up=Date.now();save();drawBuilder();return;}
@@ -521,6 +521,9 @@ async function onClick(ev){const b=ev.target.closest("button");if(!b)return;cons
 function focusFirst(){setTimeout(()=>{const i=document.querySelector("#bNight .bn-stop.open input");if(i)i.focus({preventScroll:false});},30);}
 /* ---------- rides + settle up (night-level; both travel in the link and show on the Night Card) ---------- */
 const ridesOf=p=>(p.r||[]).filter(x=>x.n);
+// a car's key for claimed seats (#21): its own k, or "n:"+driver for cars made before keys (must match live_ride_key() in supabase/seats.sql)
+const rideKey=x=>x.k||"n:"+String(x.n||"").trim().toLowerCase();
+const rk=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(x=>"abcdefghijkmnpqrstuvwxyz23456789"[x%32]).join("");
 const ridesText=p=>ridesOf(p).map(x=>`${x.n} (${x.s} seat${x.s>1?"s":""}${x.f?", from "+x.f:""})`).join(" · ");
 // even split of what people actually paid: everyone's share, who's owed, and who sends whom
 function settle(p){const B=(p.b||[]).filter(x=>x.n&&+x.a>0);if(!B.length)return null;const paid={};
@@ -559,13 +562,24 @@ function co2Line(p){const R=ridesOf(p);if(!R.length)return "";const cap=R.reduce
   const mi=s&&o?SH.roadMi(o.lat,o.lon,s.la,s.lo)*2:null,lbs=mi?Math.round(saved*mi*0.88):null;   // 400 g/mile ≈ 0.88 lb
   return `🌱 ${R.length} car${R.length>1?"s":""} for ${ppl} people instead of ${ppl} cars: ${saved} fewer on the road${lbs?`, about ${lbs} lbs less CO₂ round trip`:""}${p.np?"":" (if the seats fill)"}.`;}
 function ridesSummary(p){const R=ridesOf(p),seats=R.reduce((t,x)=>t+x.s,0);return `🚗 Rides${R.length?` · ${R.length} car${R.length>1?"s":""}, ${seats} seat${seats===1?"":"s"}`:""}`;}
-function ridesBox(){const R=plan.r||[];
+function ridesBox(){const R=plan.r||[];setTimeout(fillRiders,0);
   return `<details class="bn-host bn-rides"${R.length?" open":""}><summary>${ridesSummary(plan)}</summary>
-    ${R.map((x,i)=>`<div class="bn-ride" data-ri="${i}"><input data-rf="n" value="${esc(x.n)}" placeholder="Who's driving" maxlength="30" aria-label="Driver"><select data-rf="s" aria-label="Open seats">${[1,2,3,4,5,6,7].map(v=>`<option value="${v}"${+x.s===v?" selected":""}>${v} seat${v>1?"s":""}</option>`).join("")}</select><input data-rf="f" value="${esc(x.f)}" placeholder="Leaving from (optional)" maxlength="40" aria-label="Leaving from"><button type="button" class="bn-x" data-rdel="${i}" aria-label="Remove this car">✕</button></div>`).join("")}
+    ${R.map((x,i)=>`<div class="bn-ride" data-ri="${i}"><input data-rf="n" value="${esc(x.n)}" placeholder="Who's driving" maxlength="30" aria-label="Driver"><select data-rf="s" aria-label="Open seats">${[1,2,3,4,5,6,7].map(v=>`<option value="${v}"${+x.s===v?" selected":""}>${v} seat${v>1?"s":""}</option>`).join("")}</select><input data-rf="f" value="${esc(x.f)}" placeholder="Leaving from (optional)" maxlength="40" aria-label="Leaving from"><button type="button" class="bn-x" data-rdel="${i}" aria-label="Remove this car">✕</button>${x.n?`<p class="bn-hint bn-riders" data-rkey="${esc(rideKey(x))}"></p>`:""}</div>`).join("")}
+    ${R.some(x=>x.n)?`<p class="bn-hint" id="bnSeatHint">${liveSlug()?"Friends claim these seats on your live link.":"Share while signed in and friends can claim these seats on the live link."}</p>`:""}
     <button type="button" class="chip" data-radd="1"${R.length>=6?" disabled":""}>＋ Add a car</button>
     <p class="bn-hint" id="bnTrain">${trainLine()}</p>
     <p class="bn-hint bn-co2" id="bnCo2">${co2Line(plan)}</p>
     <p class="bn-hint">Seats are open seats for riders. Friends see this on the Night Card, so they know who to ride with.</p></details>`;}
+// who's riding with whom, on the planner's side (live links only); fetched at most every 20 s
+const liveSlug=()=>{try{return (SH.store.get("shack-live",{})||{})[planId]||"";}catch(e){return "";}};
+const ridersC={};
+async function fillRiders(){const slug=liveSlug(),els=document.querySelectorAll("#bNight [data-rkey]");if(!slug||!els.length)return;
+  let c=ridersC[slug];if(!c||Date.now()-c.t>20000){try{c={t:Date.now(),r:await SH.rpc("get_live_rsvps",{p_id:slug})||[]};ridersC[slug]=c;}catch(e){return;}}
+  const R=ridesOf(plan),keys=new Set(R.map(rideKey));
+  els.forEach(el=>{const k=el.dataset.rkey,x=R.find(c=>rideKey(c)===k),who=c.r.filter(r=>r.ride===k).map(r=>r.name);
+    el.textContent=who.length?`Riding: ${who.join(", ")}${x&&who.length>x.s?` · ${who.length-x.s} more than the seats you set`:""}`:"No riders yet";});
+  const lost=c.r.filter(r=>r.ride&&!keys.has(r.ride)).map(r=>r.name),h=$("bnSeatHint");
+  if(h&&lost.length)h.textContent=`Need a new ride (their car changed or was removed): ${lost.join(", ")}`;}
 const npOf=p=>Math.max(p.np||0,new Set((p.b||[]).filter(x=>x.n).map(x=>x.n.trim())).size,2);
 function settleBox(){const B=plan.b||[],st=settle(plan);
   return `<details class="bn-host bn-settle"${B.length?" open":""}><summary>💸 Settle up${st?` · $${st.tot.toFixed(0)} spent`:""}</summary>
@@ -596,15 +610,40 @@ const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")??d;
 function rTok(){let t=LS.get("shack-rsvp-tok","");if(!t){t=[...crypto.getRandomValues(new Uint8Array(20))].map(x=>"abcdefghijkmnpqrstuvwxyz23456789"[x%32]).join("");LS.set("shack-rsvp-tok",t);}return t;}
 const rMine=id=>(LS.get("shack-rsvp-in",{})||{})[id]||"";
 function rSetMine(id,n){const m=LS.get("shack-rsvp-in",{})||{};if(n)m[id]=n;else delete m[id];LS.set("shack-rsvp-in",m);if(n)LS.set("shack-rsvp-name",n);}
-function rsvpHTML(id,list){const mine=rMine(id),me=window.SHACK_ME&&SHACK_ME(),def=LS.get("shack-rsvp-name","")||(me&&me.name)||"";
+// which car you picked on this phone: undefined = not picked, null = getting there yourself, else the car's key
+const rMyRide=id=>(LS.get("shack-rsvp-ride",{})||{})[id];
+function rSetRide(id,k){const m=LS.get("shack-rsvp-ride",{})||{};if(k===undefined)delete m[id];else m[id]=k;LS.set("shack-rsvp-ride",m);}
+// seats on a live link (#21): each car with seats left and who's riding (first names only, like "I'm in")
+function seatsHTML(p,list){return ridesOf(p).map(x=>{const k=rideKey(x),who=(list||[]).filter(r=>r.ride===k).map(r=>r.name),left=x.s-who.length;
+  return `<span class="nv-car"><span><b>${esc(x.n)}</b> · ${left>0?`${left} of ${x.s} seat${x.s>1?"s":""} left`:"full"}${x.f?` · from ${esc(x.f)}`:""}</span>${who.length?`<small>Riding: ${esc(who.join(", "))}</small>`:""}</span>`;}).join("");}
+function pickHTML(p,id,list){const R=ridesOf(p);if(!p||!R.length||!rMine(id))return "";const mine=rMyRide(id),gone=typeof mine==="string"&&!R.some(x=>rideKey(x)===mine);
+  return `<div class="nv-pick" role="group" aria-label="How you're getting there"><p>${gone?"Your car changed in the plan. Pick a ride again:":"How are you getting there?"}</p>
+    ${R.map(x=>{const k=rideKey(x),n=(list||[]).filter(r=>r.ride===k).length,me=mine===k,full=!me&&n>=x.s;
+      return `<button type="button" data-seat="${esc(k)}" aria-pressed="${me}"${full?" disabled":""}>🚗 Riding with ${esc(x.n)} <span class="nv-st">${me?"your seat":full?"full":`${x.s-n} of ${x.s} left`}</span></button>`;}).join("")}
+    <button type="button" data-seat="" aria-pressed="${mine===null}">🙋 Getting there myself</button></div>`;}
+function rsvpHTML(id,list,p){const mine=rMine(id),me=window.SHACK_ME&&SHACK_ME(),def=LS.get("shack-rsvp-name","")||(me&&me.name)||"";
   const names=(list||[]).map(r=>r.name);
   return `${names.length?`<p class="nv-who"><b>🙌 ${names.length} in</b> ${esc(names.join(", "))}</p>`:`<p class="nv-who">Nobody's said they're in yet. Be the first.</p>`}
     ${mine?`<p class="nv-who-me">You're in as <b>${esc(mine)}</b> <button type="button" data-rout="1">Can't make it</button></p>`
-      :`<form class="nv-rf" data-rform="1"><input name="n" maxlength="30" required placeholder="Your first name" value="${esc(def)}" autocomplete="given-name" aria-label="Your first name"><button type="submit" class="nv-in">🙌 I'm in</button></form>`}`;}
-async function rsvpLoad(el,id){const box=el.querySelector("#nvRsvp");if(!box)return;try{const r=await SH.rpc("get_live_rsvps",{p_id:id});box.innerHTML=rsvpHTML(id,r);}catch(e){}}
+      :`<form class="nv-rf" data-rform="1"><input name="n" maxlength="30" required placeholder="Your first name" value="${esc(def)}" autocomplete="given-name" aria-label="Your first name"><button type="submit" class="nv-in">🙌 I'm in</button></form>`}
+    ${pickHTML(p,id,list)}`;}
+function rsvpPaint(el,id,list){const box=el.querySelector("#nvRsvp");if(box)box.innerHTML=rsvpHTML(id,list,el._p);const c=el.querySelector("#nvSeats");if(c&&el._p)c.innerHTML=seatsHTML(el._p,list);}
+async function rsvpLoad(el,id){if(!el.querySelector("#nvRsvp"))return;
+  // don't redraw under someone typing their name
+  if(el.querySelector("#nvRsvp input")===document.activeElement)return;
+  try{const r=await SH.rpc("get_live_rsvps",{p_id:id});rsvpPaint(el,id,r);}catch(e){}}
 async function rsvpSet(el,id,name,on){const box=el.querySelector("#nvRsvp");
-  try{const r=await SH.rpc("rsvp_live_night",{p_id:id,p_token:rTok(),p_name:name||"",p_in:on});rSetMine(id,on?name:"");if(box)box.innerHTML=rsvpHTML(id,r);toast(on?"You're in 🙌":"Got it, you're out");}
+  try{const r=await SH.rpc("rsvp_live_night",{p_id:id,p_token:rTok(),p_name:name||"",p_in:on});rSetMine(id,on?name:"");
+    // saying you're out frees your seat (the row is gone); saying you're in again starts with no car picked
+    const was=rMyRide(id);if(!on||typeof was==="string"&&!(r||[]).some(x=>x.ride===was))rSetRide(id,undefined);
+    rsvpPaint(el,id,r);toast(on?(ridesOf(el._p||{}).length?"You're in 🙌 Now pick a ride":"You're in 🙌"):"Got it, you're out");}
   catch(e){toast(navigator.onLine===false?"That needs internet. Try again once you're back.":"Couldn't save that. Try again.");}}
+async function seatSet(el,id,k){const name=rMine(id);if(!name)return;
+  try{const r=await SH.rpc("claim_seat",{p_id:id,p_token:rTok(),p_name:name,p_ride:k||null});rSetRide(id,k||null);rsvpPaint(el,id,r);
+    toast(k?"Seat saved 🚗":"Got it, you're getting there yourself");}
+  catch(e){const m=String(e&&e.message||"");
+    toast(/car full/.test(m)?"Someone just took that seat. Pick another.":/no such car/.test(m)?"That car isn't in the plan anymore. Pick another.":navigator.onLine===false?"That needs internet. Try again once you're back.":"Couldn't save that. Try again.");
+    rsvpLoad(el,id);}}
 function view(p,preview,liveId){if(!$("nightView"))VOPENER=document.activeElement;close();const auto=preview==="auto";const D=p.s.length?dmg(p):{tot:0,approx:false},tot=D.tot,ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
   const body=encodeURIComponent(`I'm in for ${p.t||"the night"}${p.d?" ("+fmtD(p.d)+")":""}! 🙌`);
   const sms=`sms:${p.ph||""}${ios?"&":"?"}body=${body}`;
@@ -623,14 +662,14 @@ function view(p,preview,liveId){if(!$("nightView"))VOPENER=document.activeElemen
     <h1 class="nv-title">${esc(p.t||"Our night")}</h1><p class="nv-date">${esc(fmtD(p.d)||"Date TBD")}${p.h?` · planned by ${esc(p.h)}`:""}</p>
     ${p.up?`<p class="nv-up">Updated ${esc(fmtUp(p.up))}</p>`:""}
     <ol class="nv-line">${rows||'<li><div class="nv-b"><b>No stops yet</b></div></li>'}</ol>
-    ${ridesOf(p).length?`<div class="nv-extra"><b>🚗 Rides</b><span>${esc(ridesText(p))}</span>${co2Line(p)?`<small>${esc(co2Line(p))}</small>`:""}</div>`:""}
+    ${ridesOf(p).length?`<div class="nv-extra"><b>🚗 Rides</b>${liveId?`<div class="nv-seats" id="nvSeats">${seatsHTML(p,[])}</div>`:`<span>${esc(ridesText(p))}</span>`}${co2Line(p)?`<small>${esc(co2Line(p))}</small>`:""}${liveId||preview==="auto"?"":`<small>Seats can be claimed on live links, which the planner gets by sharing while signed in.</small>`}</div>`:""}
     ${settle(p)?`<div class="nv-extra"><b>💸 Settle up</b>${settleHTML(p)}</div>`:""}
     ${tot?`<button type="button" class="nv-sum" data-vflip="1">${D.approx?"≈ ":""}$${Math.round(tot)} each for the whole night <span>See the damage ↻</span></button>`:""}
-    ${liveId?`<div class="nv-rsvp" id="nvRsvp">${rsvpHTML(liveId,[])}</div>`:""}
+    ${liveId?`<div class="nv-rsvp" id="nvRsvp">${rsvpHTML(liveId,[],p)}</div>`:""}
     <div class="nv-main">${auto?'<button type="button" class="nv-in" data-vmine="1">✏️ Make it mine</button><button type="button" data-vspin="1">🌍 Spin again</button><button type="button" data-vshare="1">↗ Share</button>':`${preview?"":liveId?(p.h||p.ph?`<a href="${esc(sms)}">💬 Text ${esc(p.h||"the planner")}</a>`:""):`<a class="nv-in" href="${esc(sms)}">🙌 I'm in${p.h?" (text "+esc(p.h)+")":""}</a>`}${p.d?'<button type="button" data-ics="1">📅 Add to calendar</button>':""}<button type="button" data-vshare="1">↗ Share</button>${preview?'<button type="button" data-vedit="1">✏️ Keep editing</button>':'<button type="button" data-vcopy="1">✏️ Make my own copy</button>'}`}</div>
     <p class="nv-priv">${auto?"Picked at random from real listings near the show. Food and afters times are suggestions, and hours aren't always listed, so check before you go.":liveId?`This link always shows the latest plan. Saying you're in shares only the first name you type, with people who have this link.${pays?" Pay buttons open Venmo or Cash App: check the name there before you send money.":""}`:`This plan lives only in this link. The Shack doesn't store it and nobody signs in.${pays?" Pay buttons open Venmo or Cash App: check the name there before you send money.":""}`}</p>
     ${preview?"":'<button type="button" class="nv-shack" data-vclose="1">🌴 Open the Show Shack</button>'}</div>`;
-  document.body.appendChild(el);document.documentElement.classList.add("nview-on");
+  el._p=p;document.body.appendChild(el);document.documentElement.classList.add("nview-on");
   el.addEventListener("click",async ev=>{if(ev.target===el){close();return;}const b=ev.target.closest("button");if(!b)return;
     if(b.dataset.vflip){flipCard(el,p);return;}
     if(b.classList.contains("nv-x")||b.dataset.vclose||b.dataset.vedit){close();if(b.dataset.vedit)openPlan();return;}
@@ -639,6 +678,7 @@ function view(p,preview,liveId){if(!$("nightView"))VOPENER=document.activeElemen
     if(b.dataset.vmine){useNight(newId(),{...p,up:Date.now()});close();openPlan();toast("It's in Saved → Plan a night. Tweak it, then send");return;}
     if(b.dataset.ics){SH.cal.add(p.d?nightCal(p):null);return;}
     if(b.dataset.rout&&liveId){b.disabled=true;rsvpSet(el,liveId,"",false);return;}
+    if(b.dataset.seat!=null&&liveId){if(b.getAttribute("aria-pressed")==="true")return;el.querySelectorAll("[data-seat]").forEach(x=>x.disabled=true);seatSet(el,liveId,b.dataset.seat);return;}
     if(b.dataset.vcopy){useNight(newId(),{...p,up:Date.now()});close();openPlan();toast("Copied into Plan a night. Your other nights are in Saved");}});
   if(liveId){el.addEventListener("submit",ev=>{const f=ev.target.closest("[data-rform]");if(!f)return;ev.preventDefault();const n=f.n.value.trim();if(!n)return;f.querySelector("button").disabled=true;rsvpSet(el,liveId,n,true);});
     rsvpLoad(el,liveId);}
@@ -657,7 +697,7 @@ let liveT=0;
 async function fromLive(id){let seen="";clearInterval(liveT);
   const get=async quiet=>{const r=await SH.rpc("get_live_night",{p_id:id});const row=r&&r[0];
     if(!row){if(!quiet)toast("That night link was turned off by its owner.");return false;}
-    if(row.updated_at===seen)return true;const again=!!seen;seen=row.updated_at;view(cleanPlan(row.plan),false,id);if(again)toast("Plan updated ✓");return true;};
+    if(row.updated_at===seen){const v=$("nightView");if(v)rsvpLoad(v,id);return true;}const again=!!seen;seen=row.updated_at;view(cleanPlan(row.plan),false,id);if(again)toast("Plan updated ✓");return true;};
   try{try{history.replaceState(null,"",location.pathname);}catch(e){}if(!await get(false))return;
     liveT=setInterval(()=>{if(!$("nightView")){clearInterval(liveT);return;}if(document.visibilityState==="visible")get(true).catch(()=>{});},45000);}
   catch(e){toast("Couldn't load that night. Check your connection and open the link again.");}}
