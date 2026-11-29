@@ -276,7 +276,6 @@ button.nv-sum span{font:600 12px var(--body);color:#cfc6ea;text-decoration:under
 @media (prefers-color-scheme:light){
   .ui-b .nadd:not(.done){color:#5b3aa6;border-color:rgba(110,70,210,.5);background:rgba(150,110,255,.12)}
   .ui-b .nadd.done{color:#16795a;border-color:#2f9e74}
-  .ui-b .bpv:not(.on){color:#a81f86;border-color:#d94bbd;background:rgba(255,111,224,.12)}
 }
 /* Rides + Settle up (night builder) */
 .bn-rides,.bn-settle{border-top:1px solid rgba(255,255,255,.1);padding-top:8px}
