@@ -30,7 +30,8 @@ function placeBall(s){const d=$("disco"),to=s==="budget"?$("bPlanGlobe"):s==="ho
   if(d.parentNode!==to)to.appendChild(d);if(window.DISCO)DISCO.set(s==="budget"?"globe":"disco");}
 document.querySelector(".wrap").insertBefore($("budgetBar"),$("alertBar"));
 const bStart=document.createElement("button");bStart.type="button";bStart.className="chip bstart";bStart.textContent="Set your start point for drive times";tools.appendChild(bStart);
-const goStart=()=>{state.view="list";show("budget");setTimeout(()=>{const b=$("startEdit");if(b)b.click();},80);};
+// the start point lives on You now (with the rest of the Plan-a-night settings)
+const goStart=()=>{if(window.SHACK_YOU)SHACK_YOU.open("start");};
 bStart.onclick=goStart;
 // asked once; waits while you're typing in a box or have a form open, so it never sits on top of what you're doing
 function askStart(){if(origin)return;try{if(SH.store.raw("shack-askstart"))return;}catch(e){return;}let n=0;
@@ -629,7 +630,7 @@ $("bMapTime").querySelector("input").addEventListener("input",ev=>{MAPV.t=+ev.ta
 $("bMapNow").onclick=()=>{const d=new Date();let m=d.getHours()*60+d.getMinutes();if(m<5*60)m+=24*60;
   const v=m<18*60?1:m>26*60?0:Math.min(17,Math.floor((m-18*60)/30)+1);const inp=$("bMapTime").querySelector("input");inp.value=v;inp.dispatchEvent(new Event("input"));
   if(state.when!=="tonight"&&v){state.when="tonight";savePrefs();render();}};
-$("bMapStart").onclick=()=>{state.view="list";show("budget");setTimeout(()=>{const b=$("startEdit");if(b)b.click();},80);};
+$("bMapStart").onclick=goStart;
 
 
 /* ---- venues: what's playing first, a one-line personality, follow + new-show dots, passport, jump to map ---- */

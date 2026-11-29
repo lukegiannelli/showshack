@@ -32,6 +32,7 @@ function youHTML(){const u=C.user,owner=SH.store.raw("shack-owner")==="1";
     ${nightsSec()}
     ${recapSec()}
     ${passSec()}
+    <section class="byou-sec byou-plan" id="bYouPlan"><h3>🌊 Your nights out</h3><p class="bset-p">Where you leave from, who's rolling with you, and what you want to spend. Drive times, the map rings and every Night out price use these.</p></section>
     ${window.SHACK_TIX?SHACK_TIX.sectionHTML():""}
     <section class="byou-sec"><h3>☁ Account &amp; sync</h3>${window.shackCloudHTML?shackCloudHTML():""}</section>
     <section class="byou-sec"><h3>👥 Friends &amp; leaderboard</h3>${window.shackSocialHTML?shackSocialHTML():""}</section>
@@ -90,16 +91,26 @@ function youPage(){let d=$("bYou");if(d)return d;d=document.createElement("dialo
     const prev=d._prev&&document.querySelector(`#bTabs [data-tab="${d._prev}"]`);if(prev&&!document.querySelector("#bTabs [data-tab][aria-current]"))prev.setAttribute("aria-current","page");
     window.scrollTo(0,d._y||0);});
   return d;}
-function openYou(focus){const d=youPage();d.querySelector(".binfo-in").innerHTML=youHTML();
+// The Plan-a-night water box (start point, carpool, MPG, food, drinks, getting home, budget) and the monthly budget bar are
+// live app.js elements, so they're moved in under the passport, and parked back in .wrap before every redraw so
+// replacing the page's HTML never destroys them (outside You they stay hidden: b.css).
+const planEls=()=>[document.querySelector("section.start"),$("budgetBar")].filter(Boolean);
+function parkPlan(){const w=document.querySelector(".wrap");if(w)planEls().forEach(x=>{if(x.closest("#bYou"))w.appendChild(x);});}
+function mountPlan(d){const h=d.querySelector("#bYouPlan");if(h)planEls().forEach(x=>h.appendChild(x));}
+function paintYou(d){parkPlan();d.querySelector(".binfo-in").innerHTML=youHTML();mountPlan(d);}
+// the budget bar opens your starred shows: leave You for Saved
+document.addEventListener("click",ev=>{if(ev.target.closest("#bYou #budgetBar"))setTimeout(()=>{const t=document.querySelector('#bTabs [data-tab="saved"]');if(t)t.click();},0);});
+function openYou(focus){const d=youPage();paintYou(d);
   if(!d.open){const cur=document.querySelector("#bTabs [data-tab][aria-current]");d._prev=cur?cur.dataset.tab:"";d._y=window.scrollY;
     document.querySelectorAll("#bTabs [aria-current]").forEach(b=>b.removeAttribute("aria-current"));const t=$("bYouTab");if(t)t.setAttribute("aria-current","page");
     document.documentElement.classList.add("b-you");d.show();}
   window.scrollTo(0,0);
   if(C.user)refreshAdmin();refreshRem();
   if(focus==="signin"){const b=d.querySelector('[data-cl="in"]');if(b)b.click();}
+  if(focus==="start"){const p=$("bYouPlan");if(p)setTimeout(()=>{p.scrollIntoView({block:"start"});const b=$("startEdit");if(b)b.click();},30);}
   if(focus==="pass"){const p=$("bYouPass");if(p)setTimeout(()=>p.scrollIntoView({block:"start"}),30);}
   if(focus==="missing"){const m=d.querySelector("[data-ymore]");if(m)m.open=true;const i=d.querySelector("[data-miss-form] textarea");if(i){i.scrollIntoView({block:"center"});i.focus();}}}
-function redrawYou(){const d=$("bYou");if(d&&d.open){const y=window.scrollY;d.querySelector(".binfo-in").innerHTML=youHTML();window.scrollTo(0,y);}}
+function redrawYou(){const d=$("bYou");if(d&&d.open){const y=window.scrollY;paintYou(d);window.scrollTo(0,y);}}
 // leaving You: another tab, the phone's back gesture, or Esc
 document.addEventListener("click",ev=>{const t=ev.target.closest("#bTabs [data-tab]");const d=$("bYou");if(t&&d&&d.open){d._prev="";d._y=0;d.close();}},true);
 addEventListener("popstate",()=>{const d=$("bYou");if(d&&d.open)d.close();});

@@ -12,13 +12,17 @@
 .ui-b.b-saved #alertBar:not([hidden]){display:block!important}
 .ui-b.b-results #list,.ui-b.b-saved #list,.ui-b.b-venues #list{display:block!important}
 .ui-b.b-map #bMap{display:flex!important}
-.ui-b.b-budget .start{display:block!important}
+/* the Plan-a-night water box and the monthly budget bar live on You, under the passport (you.js moves them there) */
+.ui-b .byou-plan .start{display:block!important}
 .ui-b.b-budget .add:has(#addOpen:not([hidden])),.ui-b.b-budget .add:has(#addForm:not([hidden])){display:block!important}
 .bbudget-h{display:none}
 .ui-b.b-budget .bbudget-h{display:block}
 .bbudget-h h1{margin:0;font:700 24px/1.1 var(--body)}
 .bbudget-h p{margin:4px 0 0;color:var(--muted);font-size:14px}
-.ui-b.b-saved #budgetBar:not([hidden]),.ui-b.b-budget #budgetBar:not([hidden]){display:block!important}
+.ui-b .byou-plan #budgetBar:not([hidden]){display:block!important;margin-top:10px}
+/* the water photo is the same in both themes, so its labels keep the gold-on-dusk look in light mode too */
+.ui-b .byou-plan .start .label{color:#ffc66b}
+.ui-b .byou-plan .start .start-label,.ui-b .byou-plan .start .hint{color:#fbf1ea}
 
 /* home header: the shack, shorter, so the vibes are on the first screen */
 .ui-b header{aspect-ratio:auto;height:clamp(230px,62vw,330px);background:#1a0f33}

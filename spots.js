@@ -180,7 +180,7 @@ function mount(){if($("bSpots"))return;const sec=document.createElement("section
     const c=ev.target.closest("[data-ssub]");if(c){sub=c.dataset.ssub;draw();return;}
     if(ev.target.closest("[data-slate]")){late=!late;draw();return;}
     // same path as the Map's "set start" button: open the start-point form on the Plan screen
-    if(ev.target.closest("[data-sstart]")){state.view="list";BUI.show("budget");setTimeout(()=>{const b=$("startEdit");if(b)b.click();},80);return;}
+    if(ev.target.closest("[data-sstart]")){if(window.SHACK_YOU)SHACK_YOU.open("start");return;}
     const tg=ev.target.closest("[data-stag]");if(tg){tag=tag===tg.dataset.stag?"":tg.dataset.stag;draw();return;}
     // Food extras
     const fv=ev.target.closest("[data-fav]");if(fv){const k=fv.dataset.fav;if(FAV.has(k))FAV.delete(k);else FAV.add(k);saveFav();draw();return;}
