@@ -10,10 +10,10 @@
     "concert"
    ],
    "calendar": "https://songkick.com/venues/4470709-acrisure-arena",
-   "how": "Songkick venue page read; only Yuridia upcoming",
+   "how": "Songkick page; Yuridia only",
    "listed": 2,
    "recurring": 0,
-   "lastChecked": "2026-11-25"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Agua Caliente Casino",
@@ -129,11 +129,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://songkick.com/venues/104336-pappy-and-harriets",
-   "how": "Songkick venue page readable (shows next 5 only); official calendar/gametime WebFetch blocked 11/20",
+   "calendar": "https://gametime.co/pappy-and-harriets-pioneertown-palace-tickets/venues/pappy_and_harriets_pioneertown_palace",
+   "how": "gametime venue page (partial); TM venue page stale",
    "listed": 55,
    "recurring": 0,
-   "lastChecked": "2026-11-20"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Perez Art District",
@@ -197,7 +197,7 @@
     "theater"
    ],
    "calendar": "https://www.ticketmaster.com/fox-performing-arts-center-billets-riverside/venue/90322",
-   "how": "Songkick venue page via WebFetch (shows first 5 only)",
+   "how": "fetch blocked 2026-11-29 (tried gametime/axs/official from search); Songkick venue page via WebFetch (shows first 5 only)",
    "listed": 14,
    "recurring": 0,
    "lastChecked": "2026-11-21"
@@ -237,7 +237,7 @@
     "concert"
    ],
    "calendar": "https://www.morongocasinoresort.com/entertainment/calendar-of-events",
-   "how": "songkick venue page (5 shown)",
+   "how": "fetch blocked 2026-11-29 (tried gametime/axs/official from search); songkick venue page (5 shown)",
    "listed": 14,
    "recurring": 0,
    "lastChecked": "2026-11-24"
@@ -250,7 +250,7 @@
     "festival"
    ],
    "calendar": "https://www.axs.com/venues/125074",
-   "how": "Songkick venue page via WebFetch; axs venue page is ticket hub",
+   "how": "fetch blocked 2026-11-29 (tried gametime/axs/official from search); Songkick venue page via WebFetch; axs venue page is ticket hub",
    "listed": 5,
    "recurring": 0,
    "lastChecked": "2026-11-21"
@@ -262,11 +262,11 @@
    "kinds": [
     "comedy"
    ],
-   "calendar": "https://improv.com/calendar/ontario/",
-   "how": "WebSearch: tickpick event pages; comedy.tickets for prices",
-   "listed": 60,
+   "calendar": "https://comedy.tickets/venue/ontario-improv/",
+   "how": "comedy.tickets venue page ('from' prices only)",
+   "listed": 65,
    "recurring": 0,
-   "lastChecked": "2026-11-21"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Pechanga Resort Casino",
@@ -277,11 +277,11 @@
     "concert",
     "theater"
    ],
-   "calendar": "https://www.pechanga.com/entertain",
-   "how": "americanarenas.com Summit page fetches (arena only); theater/comedy room not covered",
-   "listed": 27,
+   "calendar": "https://pechanga.com/comedy-club/nov-comedy-special",
+   "how": "pechanga.com comedy-club page (Loft: Fri-Sat 7 & 9 PM, $25, 21+); theater/concert side not covered this time",
+   "listed": 29,
    "recurring": 0,
-   "lastChecked": "2026-11-21"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Riverside Art Museum",
@@ -413,7 +413,7 @@
     "club"
    ],
    "calendar": "https://academy.la",
-   "how": "songkick venue page (first 5 only); Tchami 12/30 unconfirmed",
+   "how": "fetch blocked 2026-11-29 (tried gametime/axs/official from search); songkick venue page (first 5 only); Tchami 12/30 unconfirmed",
    "listed": 21,
    "recurring": 0,
    "lastChecked": "2026-11-24"
@@ -425,11 +425,11 @@
    "kinds": [
     "festival"
    ],
-   "calendar": "https://americanarenas.com/venue/ace-mission-studios/",
-   "how": "WebSearch only; Time Warp, Skyline, ASOT LA confirmed",
-   "listed": 4,
+   "calendar": "https://www.vividseats.com/ace-mission-studios-tickets/venue/41572",
+   "how": "vividseats venue page via search",
+   "listed": 3,
    "recurring": 0,
-   "lastChecked": "2026-11-21"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Ahmanson Theatre",
@@ -438,11 +438,11 @@
    "kinds": [
     "theater"
    ],
-   "calendar": "https://admin.centertheatregroup.org/shows-tickets/venues/ahmanson-theatre/",
-   "how": "admin.centertheatregroup.org venue page WebFetch works (www blocked)",
+   "calendar": "https://www.centertheatregroup.org/",
+   "how": "broadwayworld list only (CTG pages not in search results); The Surge 1/15-17/27 unconfirmed",
    "listed": 4,
    "recurring": 0,
-   "lastChecked": "2026-11-21"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Amoeba Music Hollywood",
@@ -465,11 +465,11 @@
     "club",
     "concert"
    ],
-   "calendar": "https://avalonhollywood.com",
-   "how": "livenation venue page via search lists all w/ ticketweb links",
-   "listed": 20,
+   "calendar": "https://www.livenation.com/venue/rZ7HnEZaeWy/avalon-hollywood-events",
+   "how": "livenation venue page via search (dates + 10 PM times)",
+   "listed": 19,
    "recurring": 0,
-   "lastChecked": "2026-11-24"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Blue Note Los Angeles",
@@ -558,11 +558,11 @@
     "concert",
     "theater"
    ],
-   "calendar": "https://gametime.co/crypto-com-arena-tickets/venues/staples_center",
-   "how": "gametime venue page via search; prices",
-   "listed": 16,
+   "calendar": "https://www.gametime.co/venues/staples_center",
+   "how": "gametime venue page via search; prices + times",
+   "listed": 19,
    "recurring": 0,
-   "lastChecked": "2026-11-24"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Dolby Theatre",
@@ -573,11 +573,11 @@
     "concert",
     "theater"
    ],
-   "calendar": "https://www.dolbytheatre.com/events",
-   "how": "WebSearch only (tickpick pages); official site blocked",
-   "listed": 21,
+   "calendar": "https://gametime.co/dolby-theatre-tickets/venues/dolby_theatre",
+   "how": "gametime venue page (40 shows)",
+   "listed": 33,
    "recurring": 0,
-   "lastChecked": "2026-11-21"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Downtown & Midtown galleries",
@@ -600,11 +600,11 @@
     "club",
     "concert"
    ],
-   "calendar": "https://www.theecho.com/",
-   "how": "gametime venue page via search",
+   "calendar": "https://gametime.co/echoplex-tickets/venues/echoplex",
+   "how": "gametime venue page via search (15 events, near-term)",
    "listed": 24,
    "recurring": 0,
-   "lastChecked": "2026-11-24"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "El Rey Theatre",
@@ -614,10 +614,10 @@
     "concert"
    ],
    "calendar": "https://songkick.com/venues/1039-el-rey-theatre",
-   "how": "Songkick venue page readable (shows next 5 only); official calendar/gametime WebFetch blocked 11/20",
+   "how": "Songkick venue page (next 5 only); Snoh Aalegra 12/2 & Colton Dawson 12/4 seen there but not confirmed on official/AXS yet",
    "listed": 25,
    "recurring": 0,
-   "lastChecked": "2026-11-20"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Exchange LA",
@@ -627,7 +627,7 @@
     "club"
    ],
    "calendar": "https://www.exchangela.com/",
-   "how": "gametime venue page fetched (somewhat stale); exchangela.com blocked",
+   "how": "fetch blocked 2026-11-29 (tried gametime/axs/official from search); gametime venue page fetched (somewhat stale); exchangela.com blocked",
    "listed": 23,
    "recurring": 0,
    "lastChecked": "2026-11-21"
@@ -679,11 +679,11 @@
    "kinds": [
     "theater"
    ],
-   "calendar": "https://www.geffenplayhouse.org/",
-   "how": "geffenplayhouse.org season page via search",
+   "calendar": "https://www.geffenplayhouse.org/tickets/2026-2027-season/",
+   "how": "official season page: dates only",
    "listed": 4,
    "recurring": 0,
-   "lastChecked": "2026-11-24"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Gloria Molina Grand Park",
@@ -720,10 +720,10 @@
     "concert"
    ],
    "calendar": "https://www.songkick.com/venues/523-greek-theatre",
-   "how": "songkick venue page (only first 5 shown)",
-   "listed": 7,
+   "how": "Songkick venue page (first 5 only, no times); try livenation/greek site next",
+   "listed": 8,
    "recurring": 0,
-   "lastChecked": "2026-11-24"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Heritage Square",
@@ -758,11 +758,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://www.hollywoodbowl.com/events/seasons/27",
-   "how": "songkick venue page via WebFetch (first 5 of list); hollywoodbowl.com blocked",
-   "listed": 7,
+   "calendar": "https://www.hollywoodbowl.com/",
+   "how": "LA Phil 2027 season announcement (partial; full season Feb 2027, single tickets May 4 2027)",
+   "listed": 15,
    "recurring": 0,
-   "lastChecked": "2026-11-21"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Hollywood Improv",
@@ -771,11 +771,11 @@
    "kinds": [
     "comedy"
    ],
-   "calendar": "https://improv.com/hollywood/calendar/",
-   "how": "WebSearch: tickpick event pages; improv.com blocked by WebFetch",
-   "listed": 14,
+   "calendar": "https://www.livenation.com/venue/rZ7HnEZ178sj4/hollywood-improv-the-main-room-events",
+   "how": "livenation venue page lists dated shows + times, no prices",
+   "listed": 27,
    "recurring": 0,
-   "lastChecked": "2026-11-21"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Hollywood Palladium",
@@ -785,11 +785,11 @@
     "club",
     "concert"
    ],
-   "calendar": "https://www.hollywoodpalladium.com/events",
-   "how": "Songkick via WebFetch shows first 5 only; official site blocked",
-   "listed": 28,
+   "calendar": "https://gametime.co/hollywood-palladium-tickets/venues/hollywood_palladium",
+   "how": "gametime venue page via search, 41 events with times and prices",
+   "listed": 38,
    "recurring": 0,
-   "lastChecked": "2026-11-21"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Hollywood Pantages Theatre",
@@ -813,7 +813,7 @@
     "concert"
    ],
    "calendar": "https://www.thekiaforum.com/events",
-   "how": "songkick venue page via WebFetch (first 5 of 32); tickpick event pages via search",
+   "how": "fetch blocked 2026-11-29 (tried gametime/axs/official from search); songkick venue page via WebFetch (first 5 of 32); tickpick event pages via searc",
    "listed": 30,
    "recurring": 0,
    "lastChecked": "2026-11-21"
@@ -853,11 +853,11 @@
     "comedy",
     "concert"
    ],
-   "calendar": "https://largo-la.com/",
-   "how": "Songkick via WebFetch; largo-la.com blocked",
+   "calendar": "https://gametime.co/largo-at-the-coronet-tickets/venues/largo_at_the_coronet",
+   "how": "gametime venue page via search; all 8 PM",
    "listed": 20,
    "recurring": 0,
-   "lastChecked": "2026-11-21"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Laugh Factory",
@@ -931,11 +931,11 @@
    "kinds": [
     "theater"
    ],
-   "calendar": "https://www.centertheatregroup.org/shows-tickets/venues/mark-taper-forum/",
-   "how": "gametime venue page via search",
-   "listed": 22,
+   "calendar": "https://www.centertheatregroup.org/",
+   "how": "CTG subscription page lists 26/27 Taper shows without run dates",
+   "listed": 20,
    "recurring": 0,
-   "lastChecked": "2026-11-24"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Moroccan Lounge",
@@ -945,7 +945,7 @@
     "concert"
    ],
    "calendar": "https://www.themoroccan.com/",
-   "how": "songkick (first 5 only); try livenation/official next",
+   "how": "fetch blocked 2026-11-29 (tried gametime/axs/official from search); songkick (first 5 only); try livenation/official next",
    "listed": 39,
    "recurring": 0,
    "lastChecked": "2026-11-24"
@@ -972,11 +972,11 @@
     "concert",
     "theater"
    ],
-   "calendar": "https://www.laorpheum.com/",
-   "how": "gametime venue page (search result) gives prices for all shows",
-   "listed": 23,
+   "calendar": "https://gametime.co/orpheum-theatre-tickets/venues/orpheum_theatre_la",
+   "how": "gametime venue page (23 events)",
+   "listed": 22,
    "recurring": 0,
-   "lastChecked": "2026-11-24"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Oxnard Performing Arts Center",
@@ -985,11 +985,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://www.oxnardpac.com/",
-   "how": "songkick venue page via search; 5 upcoming, no times/prices",
-   "listed": 7,
+   "calendar": "https://songkick.com/venues/128201-oxnard-performing-arts-center",
+   "how": "Songkick page, 2 upcoming, no times",
+   "listed": 6,
    "recurring": 0,
-   "lastChecked": "2026-11-24"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Pasadena Ballroom Dance Association",
@@ -1037,11 +1037,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://www.peacocktheater.com/events",
-   "how": "gametime venue page via search; 11/25 shows \"Smoke Me Out\" (ours: Legado 7), 11/27 Tierra Cali & 12/13 Armenian Music Awards not shown",
-   "listed": 6,
+   "calendar": "https://gametime.co/peacock-theater-tickets/venues/microsoft_theater",
+   "how": "gametime venue page via search",
+   "listed": 4,
    "recurring": 0,
-   "lastChecked": "2026-11-24"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Pomona Arts Colony",
@@ -1065,9 +1065,9 @@
    ],
    "calendar": "https://app.discotech.me/los-angeles/reframe-studios",
    "how": "discotech venue page via search (no prices)",
-   "listed": 6,
+   "listed": 7,
    "recurring": 0,
-   "lastChecked": "2026-11-24"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Regent Theater",
@@ -1076,11 +1076,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://www.songkick.com/venues/36035-regent-theater/calendar",
-   "how": "songkick first 5; Strawberry Fuzz x Plague Vendor 11/27 seen on consequence.net only (unconfirmed)",
-   "listed": 31,
+   "calendar": "https://www.livenation.com/venue/KovZpZAJ6daA/the-regent-theater-events",
+   "how": "Live Nation venue page (TM links, times); gametime for prices",
+   "listed": 32,
    "recurring": 0,
-   "lastChecked": "2026-11-24"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Rose Bowl Stadium",
@@ -1971,11 +1971,11 @@
    "kinds": [
     "theater"
    ],
-   "calendar": "https://www.todaytix.com/los-angeles/shows/47589-bonnie-and-clyde",
-   "how": "todaytix Bonnie & Clyde page fetched via search result; cultureoc season announcement confirms Rent Apr 7 and Bonnie & Clyde Jun 9",
+   "calendar": "https://www.lagunaplayhouse.com/",
+   "how": "cultureoc season announcement (Rent, Bonnie & Clyde)",
    "listed": 2,
    "recurring": 0,
-   "lastChecked": "2026-11-25"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Marina Green Park",
@@ -1985,10 +1985,10 @@
     "concert"
    ],
    "calendar": "https://www.songkick.com/venues/73421-marina-green",
-   "how": "songkick shows 0 upcoming; Keyshia Cole show not confirmed",
+   "how": "songkick 0 upcoming; listed Keyshia Cole show unconfirmed",
    "listed": 1,
    "recurring": 0,
-   "lastChecked": "2026-11-25"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Musco Center for the Arts",
@@ -2708,11 +2708,11 @@
    "kinds": [
     "volunteer"
    ],
-   "calendar": null,
-   "how": "so far found via coastkeeper.org",
+   "calendar": "https://www.coastkeeper.org/cleanup-oc/",
+   "how": "coastkeeper.org cleanup page read",
    "listed": 1,
    "recurring": 0,
-   "lastChecked": "2026-11-19"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "San Diego Civic Theatre",
@@ -2907,10 +2907,10 @@
    "region": "",
    "kinds": [],
    "calendar": null,
-   "how": "not a venue (Balboa = swing dance style, covered by social series); shows went to Balboa Theatre",
+   "how": "not a venue (swing dance style); nothing to check",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": "2026-11-19"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Cal Coast Credit Union Amphitheater",
@@ -2918,10 +2918,10 @@
    "region": "",
    "kinds": [],
    "calendar": "https://seatgeek.com/venues/cal-coast-credit-union-open-air-theatre-at-sdsu/tickets",
-   "how": "seatgeek venue page (SDSU Open Air Theatre) fetched",
+   "how": "seatgeek venue page via search",
    "listed": 2,
    "recurring": 0,
-   "lastChecked": "2026-11-25"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Catch One",
@@ -2985,11 +2985,11 @@
    "city": "Los Angeles",
    "region": "Los Angeles",
    "kinds": [],
-   "calendar": "https://songkick.com/venues/41564-hollywood-forever-cemetery",
-   "how": "songkick cemetery (41564) + Masonic Lodge (37123) pages via WebFetch; TM job sometimes files Masonic Lodge shows under Lodge Room",
+   "calendar": "https://www.songkick.com/venues/37123-masonic-lodge-at-hollywood-forever",
+   "how": "Songkick Masonic Lodge page via search",
    "listed": 6,
    "recurring": 0,
-   "lastChecked": "2026-11-21"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "La Jolla Playhouse",
@@ -3020,11 +3020,11 @@
    "city": "",
    "region": "",
    "kinds": [],
-   "calendar": "https://songkick.com/venues/4594105-pacific-amphitheatre-at-the-oc-fair",
-   "how": "songkick shows 0 upcoming",
+   "calendar": "https://ocfair.com/",
+   "how": "no 2027 OC Fair lineup yet; re-check in spring",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": "2026-11-25"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Petco Park",
@@ -3043,7 +3043,7 @@
    "region": "",
    "kinds": [],
    "calendar": null,
-   "how": "named in the refresh instructions; nothing listed yet | 11-19: Searches found only axs/dice venue pages; dice fetch failed, no dated events retrieved",
+   "how": "fetch blocked 2026-11-29 (tried gametime/axs/official from search); named in the refresh instructions; nothing listed yet | 11-19: Searches found on",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-11-19"
@@ -3065,10 +3065,10 @@
    "region": "",
    "kinds": [],
    "calendar": null,
-   "how": "duplicate of San Diego Civic Theatre (shows listed under that name)",
+   "how": "duplicate of San Diego Civic Theatre (check that one)",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": "2026-11-18"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Snapdragon Stadium",
@@ -3111,10 +3111,10 @@
    "region": "",
    "kinds": [],
    "calendar": null,
-   "how": "duplicate of TIME Nightclub (shows listed under that name)",
+   "how": "duplicate of TIME Nightclub (check that one)",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": "2026-11-18"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Improv (Corona)",
@@ -3138,10 +3138,10 @@
     "concert"
    ],
    "calendar": "https://cap.ucla.edu/calendar",
-   "how": "fetch blocked 11/23; Duplicate of 'The Nimoy' — shows are listed under that venue name | 11-19: Duplicate of The Nimoy; skipped",
+   "how": "duplicate of The Nimoy (check that one)",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": "2026-11-19"
+   "lastChecked": "2026-11-29"
   },
   {
    "name": "Cal Coast Credit Union Open Air Theatre",
@@ -3165,11 +3165,11 @@
     "comedy",
     "theater"
    ],
-   "calendar": "https://sandiegotheatres.org/calendar?venue=227",
-   "how": "sandiegotheatres.org calendar fetch works (first 8 events; Load More not paged)",
-   "listed": 48,
+   "calendar": "https://sandiegotheatres.org/calendar?venue=228",
+   "how": "sandiegotheatres.org calendar fetch works (Load More not paged)",
+   "listed": 46,
    "recurring": 0,
-   "lastChecked": "2026-11-19"
+   "lastChecked": "2026-11-29"
   }
  ],
  "sources": [

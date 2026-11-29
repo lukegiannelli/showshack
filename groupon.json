@@ -1,1 +1,15 @@
-{"note":"Groupon deals for comedy clubs the Shack lists. Filled on Sundays by the morning refresh (scripts/refresh-extra.md). venues: {<venue name exactly as in events.json>: {t: what you get, p: Groupon price in $, v: listed value in $, u: the deal page, until: last valid day or null, chk: day last confirmed, fine: short fine print}}. The app shows a deal on that venue's comedy shows until it's 14 days past chk or past until.","checked":null,"venues":{}}
+{
+ "note": "Groupon deals for comedy clubs the Shack lists. Filled on Sundays by the morning refresh (scripts/refresh-extra.md). venues: {<venue name exactly as in events.json>: {t: what you get, p: Groupon price in $, v: listed value in $, u: the deal page, until: last valid day or null, chk: day last confirmed, fine: short fine print}}. The app shows a deal on that venue's comedy shows until it's 14 days past chk or past until.",
+ "checked": "2026-11-29",
+ "venues": {
+  "Brea Improv": {
+   "t": "2 GA tickets (Dec 31, 2026 show)",
+   "p": 14,
+   "v": 51.2,
+   "u": "https://www.groupon.com/deals/gl-brea-improv-standup-comedy-orange-county-ca-2026",
+   "until": "2027-01-01",
+   "chk": "2026-11-29",
+   "fine": "21+ with ID; 2-item min each; reserve at 714-482-0700; Dec 31 show only"
+  }
+ }
+}
