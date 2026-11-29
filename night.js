@@ -616,11 +616,13 @@ function rSetRide(id,k){const m=LS.get("shack-rsvp-ride",{})||{};if(k===undefine
 // seats on a live link (#21): each car with seats left and who's riding (first names only, like "I'm in")
 function seatsHTML(p,list){return ridesOf(p).map(x=>{const k=rideKey(x),who=(list||[]).filter(r=>r.ride===k).map(r=>r.name),left=x.s-who.length;
   return `<span class="nv-car"><span><b>${esc(x.n)}</b> · ${left>0?`${left} of ${x.s} seat${x.s>1?"s":""} left`:"full"}${x.f?` · from ${esc(x.f)}`:""}</span>${who.length?`<small>Riding: ${esc(who.join(", "))}</small>`:""}</span>`;}).join("");}
+// a driver who says "I'm in" under the same first name as their car: don't offer them a seat in their own car
 function pickHTML(p,id,list){const R=ridesOf(p);if(!p||!R.length||!rMine(id))return "";const mine=rMyRide(id),gone=typeof mine==="string"&&!R.some(x=>rideKey(x)===mine);
+  const nm=s=>String(s||"").trim().toLowerCase(),drv=R.find(x=>nm(x.n)===nm(rMine(id)));
   return `<div class="nv-pick" role="group" aria-label="How you're getting there"><p>${gone?"Your car changed in the plan. Pick a ride again:":"How are you getting there?"}</p>
-    ${R.map(x=>{const k=rideKey(x),n=(list||[]).filter(r=>r.ride===k).length,me=mine===k,full=!me&&n>=x.s;
+    ${R.filter(x=>x!==drv).map(x=>{const k=rideKey(x),n=(list||[]).filter(r=>r.ride===k).length,me=mine===k,full=!me&&n>=x.s;
       return `<button type="button" data-seat="${esc(k)}" aria-pressed="${me}"${full?" disabled":""}>🚗 Riding with ${esc(x.n)} <span class="nv-st">${me?"your seat":full?"full":`${x.s-n} of ${x.s} left`}</span></button>`;}).join("")}
-    <button type="button" data-seat="" aria-pressed="${mine===null}">🙋 Getting there myself</button></div>`;}
+    <button type="button" data-seat="" aria-pressed="${mine===null}">${drv?"🚗 I'm driving":"🙋 Getting there myself"}</button></div>`;}
 function rsvpHTML(id,list,p){const mine=rMine(id),me=window.SHACK_ME&&SHACK_ME(),def=LS.get("shack-rsvp-name","")||(me&&me.name)||"";
   const names=(list||[]).map(r=>r.name);
   return `${names.length?`<p class="nv-who"><b>🙌 ${names.length} in</b> ${esc(names.join(", "))}</p>`:`<p class="nv-who">Nobody's said they're in yet. Be the first.</p>`}
