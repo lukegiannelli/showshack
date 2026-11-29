@@ -60,7 +60,7 @@ const STEPS=[
      return lab("Food")+row("food","Food",[[0,"Skip"],[15,"Quick bite ~$15"],[30,"Sit-down ~$30"],[60,"Nice dinner ~$60"]].map(([v,l])=>chip("food",v,l,f===v)).join(""))+
      lab("Drinks each")+row("drinks","Drinks each",[[0,"None"],[1,"1"],[2,"2"],[3,"3"],[4,"4+"]].map(([v,l])=>chip("drinks",v,l,d===v)).join(""))+
      `<input class="ob-in ob-bob" name="bud" type="number" inputmode="numeric" min="0" step="10" placeholder="Monthly fun budget $ (optional)" aria-label="Monthly fun budget in dollars" value="${+pr.budget>0?E(pr.budget):""}">`+acts("haul")}},
-  {k:"ob_6_done",h:"Washed up on shore",p:"You're set. Change any of this later in Plan a night on Saved.",
+  {k:"ob_6_done",h:"Washed up on shore",p:"You're set. Change any of this later on the You tab.",
    sea:()=>{const pr=prefs(),st=startLabel(),tn=typedNames();
      const mus=linkRes&&linkRes.ok?`${E(linkRes.title||"Your link")}${linkRes.artists?` · ${linkRes.artists} artists`:""}`:linkJob?"Reading your link…":tn.length?E(tn.slice(0,3).join(", "))+(tn.length>3?` +${tn.length-3}`:""):"";
      const home={drive:`Sober driver · ${+pr.mpg>0?+pr.mpg:25} mpg`,ride:"Rideshare",transit:"Transit"}[pr.home||"drive"];
