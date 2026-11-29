@@ -171,26 +171,30 @@ const NM=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f
 // search → "Alert me": adds the name to your typed artists, which the daily reminders job already pings on ("Just announced")
 const watching=n=>!!(M&&M.typed.some(x=>NM(x)===NM(n)));
 function watch(n){n=String(n||"").trim().slice(0,80);if(!n||watching(n))return false;M=M||blank();M.typed=[n,...M.typed];save();changed();return true;}
-window.SHACK_MUSIC={sectionHTML,matches,ids:()=>matches().all||new Set(),watch,watching};
+window.SHACK_MUSIC={sectionHTML,matches,ids:()=>matches().all||new Set(),watch,watching,addLink,addTyped:list=>{M=M||blank();M.typed=[...new Set([...M.typed,...list])].slice(0,200);save();changed();}};
 
 /* ===== actions ===== */
 document.addEventListener("submit",async ev=>{const f=ev.target.closest("[data-mus]");if(!f)return;ev.preventDefault();ev.stopPropagation();const k=f.dataset.mus;
   if(k==="typed"){M=M||blank();M.typed=splitTyped(f.a.value);save();changed();
     msg=M?`✓ Saved. Using ${plural(ART.length,"artist")}, ${plural(matches().mine.length,"show")} by them coming up.`:"Cleared.";redraw();return;}
   if(k!=="link"||adding)return;
-  const raw=f.p.value.trim(),link=(/https?:\/\/\S+/.exec(raw)||[raw])[0];
-  if(!link){msg="Paste a link first.";redraw();return;}
-  if(M&&M.links.some(l=>l.u&&keyOf(l.u)===keyOf(link))){msg="That one's already added. Tap ↻ Update all now to re-read it.";redraw();return;}
+  const r=await addLink(f.p.value);msg=r.msg;if(r.ok)f.p.value="";redraw();},true);
+// add one public link: used by the form above and by the welcome walkthrough (onboard.js). Resolves {ok, msg, title, artists, shows}.
+async function addLink(raw){raw=String(raw||"").trim();const link=(/https?:\/\/\S+/.exec(raw)||[raw])[0];
+  if(!link)return {ok:false,msg:"Paste a link first."};
+  if(M&&M.links.some(l=>l.u&&keyOf(l.u)===keyOf(link)))return {ok:true,dup:true,msg:"That one's already added. Tap ↻ Update all now to re-read it."};
+  if(adding)return {ok:false,msg:"Still reading the last link. Try again in a moment."};
   adding=true;msg="";redraw();
   try{const j=await readLink(link);
-    if(j.error){msg=j.error;}
-    else if(!(j.artists||[]).length){msg="We couldn't find any artists in that link.";}
-    else{M=M||blank();M.links=M.links.filter(l=>l.u&&keyOf(l.u)!==keyOf(link));   // old unrefreshable lists give way
-      M.links.push({u:link,src:srcOf(link),t:j.title||""});keep(link,j);save();changed();
-      const r=matches();msg=`✓ Added ${j.title?`“${j.title}”`:NAME[srcOf(link)]}: ${plural(j.artists.length,"artist")}${j.songs?` from ${plural(j.songs,"song")}`:""}. ${plural(r.mine.length,"show")} by your artists coming up.${j.note&&/only|first/.test(j.note)?" "+j.note:""}`;
-      f.p.value="";}
-  }catch(e){msg="Something went wrong. Try again.";}
-  finally{adding=false;redraw();}},true);
+    if(j.error)return {ok:false,msg:j.error};
+    if(!(j.artists||[]).length)return {ok:false,msg:"We couldn't find any artists in that link."};
+    M=M||blank();M.links=M.links.filter(l=>l.u&&keyOf(l.u)!==keyOf(link));   // old unrefreshable lists give way
+    M.links.push({u:link,src:srcOf(link),t:j.title||""});keep(link,j);save();changed();
+    const r=matches();
+    return {ok:true,title:j.title||NAME[srcOf(link)],artists:j.artists.length,shows:r.mine.length,
+      msg:`✓ Added ${j.title?`“${j.title}”`:NAME[srcOf(link)]}: ${plural(j.artists.length,"artist")}${j.songs?` from ${plural(j.songs,"song")}`:""}. ${plural(r.mine.length,"show")} by your artists coming up.${j.note&&/only|first/.test(j.note)?" "+j.note:""}`};
+  }catch(e){return {ok:false,msg:"Something went wrong. Try again."};}
+  finally{adding=false;redraw();}}
 document.addEventListener("click",ev=>{
   if(ev.target.closest("[data-mymusic]")){ev.preventDefault();if(window.BUI&&BUI.openMine)BUI.openMine();return;}
   if(ev.target.closest("[data-mus-art]")){ev.preventDefault();showArt=showArt?false:120;redraw();return;}

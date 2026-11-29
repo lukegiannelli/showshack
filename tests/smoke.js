@@ -51,14 +51,28 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
       ok(`No script errors on Home at ${vp.width}px`, !p._errs.length, p._errs.join(" | "));
       await p.context().close();
     }
-    // 2. Welcome walkthrough: first visit only, skippable, never over a shared link
+    // 2. Welcome walkthrough: first visit only, fills Plan a night, never over a shared link
     { const p = await page(br);
       ok("Walkthrough opens on a first visit", !!(await p.$("dialog.ob[open]")));
-      await p.click("[data-ob=next]"); await p.click("[data-ob=next]"); await p.click("[data-ob=next]");
-      await p.fill(".ob-in", "Test Person"); await p.click("[data-ob=name]"); await p.waitForTimeout(500);
-      ok("Friend code dice shows a code", /lucky armadillo/.test(await p.textContent("#obCode")));
-      await p.click("[data-ob=next]"); await p.click("[data-ob=finish]"); await p.waitForTimeout(400);
-      ok("Walkthrough closes and saves the name", !(await p.$("dialog.ob")) && /Test Person/.test(await p.evaluate(() => localStorage.getItem("shack-me-pending"))));
+      // slides cross-fade and answers bob on the water, so wait out the fade and don't wait for "stable"
+      const tap = async sel => { await p.waitForTimeout(320); await p.click(sel, { force: true }); };
+      await tap("[data-ob=hello]");
+      await p.waitForTimeout(320); await p.fill(".ob-sea [name=a]", "Khruangbin"); await tap("[data-ob=music]");
+      await tap(".ob-sea [data-ob=next]");                                     // skip the start point (no network here)
+      await tap('[data-pick=drive][data-v="30"]'); await tap(".ob-sea [data-ob=next]");
+      await tap('[data-pick=car][data-v="3"]'); await tap(".ob-sea [data-ob=next]");
+      await tap('[data-pick=home][data-v="drive"]'); await p.fill(".ob-sea [name=mpg]", "32"); await tap("[data-ob=ride]");
+      await tap('[data-pick=food][data-v="30"]'); await tap('[data-pick=drinks][data-v="2"]'); await p.fill(".ob-sea [name=bud]", "200"); await tap("[data-ob=haul]");
+      await p.waitForTimeout(320);
+      const pr = await p.evaluate(() => JSON.parse(localStorage.getItem("radar-prefs") || "{}"));
+      ok("Walkthrough fills Plan a night (drive, carpool, MPG, food, drinks, budget)",
+        pr.maxDrive === 30 && pr.car === 3 && pr.mpg === 32 && pr.food === 30 && pr.drinks === 2 && pr.budget === 200, JSON.stringify(pr));
+      ok("Plan a night box shows the answers", (await p.inputValue("#carSel")) === "3" && (await p.inputValue("#mpgIn")) === "32");
+      const sum = await p.textContent(".ob-sum");
+      ok("Walkthrough summary lists the answers", /Khruangbin/.test(sum) && /3 people/.test(sum) && /\$200/.test(sum), sum);
+      await tap("[data-ob=finish]"); await p.waitForTimeout(400);
+      ok("Walkthrough closes and saves typed artists", !(await p.$("dialog.ob")) && /Khruangbin/.test(await p.evaluate(() => localStorage.getItem("shack-music"))));
+      ok("No script errors in the walkthrough", !p._errs.length, p._errs.join(" | "));
       await p.reload(); await p.waitForTimeout(1500);
       ok("Walkthrough doesn't come back", !(await p.$("dialog.ob[open]")));
       await p.context().close(); }
