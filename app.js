@@ -129,11 +129,15 @@ function venueKey(e){return (e.venue||"")+" · "+(e.city||"");}
 // "Been here": venues you've marked, plus venues of starred shows whose date has passed (remembered when you star them).
 const BEEN=new Set(); let starVen={};
 try{(JSON.parse(SH.store.raw("radar-been")||"[]")).forEach(k=>BEEN.add(k));starVen=JSON.parse(SH.store.raw("radar-starven")||"{}")||{};}catch(e){}
+// stamping by hand. Taking a venue out also tells your starred shows there to stop stamping it again (o.no),
+// otherwise syncBeen() below puts it straight back on the next redraw. Stamping it again lifts that.
+function stampVenue(k){BEEN.add(k);for(const o of Object.values(starVen))if(o&&o.v===k)delete o.no;saveBeen();}
+function unstampVenue(k){BEEN.delete(k);for(const o of Object.values(starVen))if(o&&o.v===k)o.no=1;saveBeen();}
 function saveBeen(){try{SH.store.put("radar-been",JSON.stringify([...BEEN]));SH.store.put("radar-starven",JSON.stringify(starVen));}catch(e){}}
 function syncBeen(up){const today=new Date().toISOString().slice(0,10);let ch=false;
   for(const e of up||[]){const k=skey(e);if(state.stars.has(k)&&(!starVen[k]||!starVen[k].t||!starVen[k].kd)){starVen[k]={v:venueKey(e),d:String(e.end||e.start).slice(0,10),t:String(e.title||"").slice(0,100),kd:e.kind};ch=true;}}
   for(const [k,o] of Object.entries(starVen)){if(!state.stars.has(k)&&o.d>=today){delete starVen[k];ch=true;continue;}
-    if(o.d<today&&state.stars.has(k)&&!BEEN.has(o.v)){BEEN.add(o.v);ch=true;}}
+    if(o.d<today&&state.stars.has(k)&&!o.no&&!BEEN.has(o.v)){BEEN.add(o.v);ch=true;}}
   if(ch)saveBeen();}
 function buildVenues(upcoming){
   upcoming=upcoming.filter(e=>!PLACEISH.has(e.kind));
@@ -526,7 +530,7 @@ document.getElementById("list").addEventListener("click",ev=>{
   const vf=ev.target.closest("[data-vflip]");
   if(vf){const c=vf.closest(".vcard");c.classList.remove("turn");c.classList.toggle("flipped");void c.offsetWidth;c.classList.add("turn");return;}
   const bn=ev.target.closest("[data-been]");
-  if(bn){const k=bn.dataset.been;BEEN.has(k)?BEEN.delete(k):BEEN.add(k);saveBeen();const c=bn.closest(".vcard");render();
+  if(bn){const k=bn.dataset.been;BEEN.has(k)?unstampVenue(k):stampVenue(k);render();
     const again=[...document.querySelectorAll(".vcard")].find(x=>x.querySelector(`[data-been="${CSS.escape(k)}"]`));
     if(again){again.querySelector(".vmore").hidden=false;again.classList.add("open");again.querySelector("[data-vmore]").setAttribute("aria-expanded","true");}return;}
   const pin=ev.target.closest("[data-pinv]");

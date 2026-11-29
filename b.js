@@ -621,7 +621,7 @@ const PLOG=ld("shack-plog",{});let PASS=null;try{SH.store.del("shack-want");}cat
 const PSHOWS=ld("shack-pshows",{});let PSEL="",PALL=false;
 const savePshows=()=>{try{SH.store.put("shack-pshows",JSON.stringify(PSHOWS));}catch(e){}};
 function pastShows(k){const today=todayStr(),mine=(PSHOWS[k]||[]).map(x=>({...x,own:1}));
-  const starred=Object.entries(starVen).filter(([sk,o])=>o&&o.v===k&&o.d<today&&state.stars.has(sk)).map(([sk,o])=>({t:o.t||"A show you starred",d:o.d,star:1,id:sk}));
+  const starred=Object.entries(starVen).filter(([sk,o])=>o&&o.v===k&&o.d<today&&!o.no&&state.stars.has(sk)).map(([sk,o])=>({t:o.t||"A show you starred",d:o.d,star:1,id:sk}));
   return [...mine,...starred.filter(x=>!mine.some(m=>m.d===x.d&&m.t===x.t))].sort((a,b)=>b.d.localeCompare(a.d));}
 const NIMP=new Set(ld("shack-nimp",[]));
 // past nights stamp their shows into the passport, unless you said the night didn't happen (night log in night.js).
@@ -835,7 +835,7 @@ $("list").addEventListener("click",ev=>{if(screen!=="venues")return;
   if(ev.target.closest("[data-vfx]")){ev.stopPropagation();VF.t="";VF.f.clear();VF.rg="";render();return;}
   const vm=ev.target.closest("[data-vmore]");if(vm){const k=vm.closest(".vf").querySelector("[data-pinv]")?.dataset.pinv;if(k&&isPinned(k)&&newCount(venueInfo(k))){markSeen(k);setTimeout(()=>{const c=vm.closest(".vcard");c.classList.remove("hasnew");const t=c.querySelector(".bnew");if(t)t.remove();syncFollowDot();},0);}return;}
   const pn=ev.target.closest("[data-pinv]");if(pn){const k=pn.dataset.pinv;if(!isPinned(k))markSeen(k);else undoToast(`Unfollowed ${k.split(" · ")[0]}`,()=>{togglePin(k);markSeen(k);render();syncFollowDot();});return;}
-  const bnn=ev.target.closest("[data-been]");if(bnn&&BEEN.has(bnn.dataset.been)){const k=bnn.dataset.been;undoToast(`Took ${k.split(" · ")[0]} out of your passport`,()=>{BEEN.add(k);saveBeen();render();});}
+  const bnn=ev.target.closest("[data-been]");if(bnn&&BEEN.has(bnn.dataset.been)){const k=bnn.dataset.been;undoToast(`Took ${k.split(" · ")[0]} out of your passport`,()=>{stampVenue(k);render();});}   // runs before app.js takes it out
   const mp=ev.target.closest("[data-vmap]");if(mp){ev.stopPropagation();focusVenue(mp.dataset.vmap);return;}
   const vv=ev.target.closest("[data-venue]");if(vv){ev.stopPropagation();openVenueShows(vv.dataset.venue);return;}
   const pc=ev.target.closest("[data-pcmp]");if(pc){ev.stopPropagation();comparLink(pc);return;}
@@ -885,7 +885,7 @@ $("list").addEventListener("change",ev=>{const f=ev.target.closest("[data-prest]
 document.addEventListener("click",ev=>{if(ev.target.closest("#bYouPass"))passClicks2(ev);},true);
 document.addEventListener("submit",ev=>{const f=ev.target.closest("[data-pform]");if(!f)return;ev.preventDefault();
   const k=f.dataset.pform,t=f.elements.t.value.trim().slice(0,100),d=f.elements.d.value;if(!t||!/^\d{4}-\d\d-\d\d$/.test(d)||d>todayStr())return;
-  (PSHOWS[k]=PSHOWS[k]||[]).push({t,d,id:Date.now().toString(36)});BEEN.add(k);saveBeen();savePshows();prender();
+  (PSHOWS[k]=PSHOWS[k]||[]).push({t,d,id:Date.now().toString(36)});stampVenue(k);savePshows();prender();
   setTimeout(()=>{const i=document.querySelector("#bYouPass .bplog-f input[name=t]");if(i)i.focus({preventScroll:true});},30);});
 /* ---- "Share my year": a 1080×1350 image in the app's neon style (stats, stamps, latest shows) ---- */
 async function yearImage(ns,top){try{const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
