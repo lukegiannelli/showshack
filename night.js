@@ -228,8 +228,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-ncal]");
 // inject "+ My night" into flip-card backs, full cards, and map-sheet rows as they appear
 function inject(root){
   root.querySelectorAll(".bfb-foot:not([data-nx])").forEach(f=>{f.dataset.nx=1;const full=f.querySelector("[data-full]");if(full)full.insertAdjacentHTML("afterend",addBtn(full.dataset.full,false,full.dataset.nd));});
-  root.querySelectorAll("article.card[id] .links.wide:not([data-nx])").forEach(l=>{l.dataset.nx=1;const c=l.closest("article.card");if(!/^[ep]-/.test(c.id))return;const ac=c.querySelector(".addcal[data-nd]");l.insertAdjacentHTML("beforeend",addBtn(c.id,true,ac&&ac.dataset.nd));
-    const e=evById(c.id),pv=e&&window.SHACK_PV?window.SHACK_PV(e):"";if(pv)l.insertAdjacentHTML("beforeend",pv+'<p class="bpv-note" hidden></p>');});
+  root.querySelectorAll("article.card[id] .links.wide:not([data-nx])").forEach(l=>{l.dataset.nx=1;const c=l.closest("article.card");if(!/^[ep]-/.test(c.id))return;const ac=c.querySelector(".addcal[data-nd]");l.insertAdjacentHTML("beforeend",addBtn(c.id,true,ac&&ac.dataset.nd));});
   root.querySelectorAll(".bms-a:not([data-nx])").forEach(a=>{a.dataset.nx=1;const c=a.querySelector("[data-card]");if(c)a.insertAdjacentHTML("beforeend",addBtn(c.dataset.card,false,c.dataset.nd));});}
 let iq=0;new MutationObserver(()=>{if(iq)return;iq=1;queueMicrotask(()=>{iq=0;inject(document.body);});}).observe(document.body,{childList:true,subtree:true});
 

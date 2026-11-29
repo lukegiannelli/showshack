@@ -5,7 +5,7 @@
 /* chips, selects and pill buttons: at least 44 tall */
 html.ui-b .chip,html.ui-b .bsubs .chip,html.ui-b .bvf2 .chip,html.ui-b .bft-row .chip,html.ui-b .bn-nights .chip,html.ui-b .bmap-chips .chip{min-height:44px;height:auto}
 html.ui-b select{min-height:44px}
-html.ui-b .bfb-acts>a,html.ui-b .bfb-acts>button,html.ui-b .bfb-full,html.ui-b .nadd,html.ui-b .ncal,html.ui-b .bpv,html.ui-b .share,html.ui-b .listenbtn,
+html.ui-b .bfb-acts>a,html.ui-b .bfb-acts>button,html.ui-b .bfb-full,html.ui-b .nadd,html.ui-b .ncal,html.ui-b .share,html.ui-b .listenbtn,
 html.ui-b .nightbtn,html.ui-b .links.wide a,html.ui-b .bms-a a,html.ui-b .bms-a button,html.ui-b .bms-night a,html.ui-b .bms-night button,html.ui-b .bpass-share,
 html.ui-b .bvmap,html.ui-b .vbeen,html.ui-b .vall,html.ui-b .bn-row button,html.ui-b .bn-go button,html.ui-b .bnc-act>button,html.ui-b .bn-flipb,
 html.ui-b .rpop-go button,html.ui-b .bset-acts>*,html.ui-b .shack-share,html.ui-b .getbtn,html.ui-b .spc-act a,html.ui-b .spc-act button,html.ui-b .bplog-f button,
@@ -26,7 +26,7 @@ html.ui-b .bn-trash,html.ui-b .bnc-del{width:44px;height:44px}
 html.ui-b .bplog-del,html.ui-b .bplog-x,html.ui-b .binfo-x,html.ui-b .nv-x,html.ui-b .rpop-x,html.ui-b .bms-x{width:44px;height:44px}
 html.ui-b .bft-ppl button{min-width:44px;min-height:44px}
 /* inline text links inside sentences: taller hit area, same look */
-html.ui-b .vlink,html.ui-b .bn-sumlink,html.ui-b .bn-lnk,html.ui-b .vlogadd,html.ui-b .spc-book a,html.ui-b .bpv-note a{padding-block:12px;margin-block:-12px;display:inline}
+html.ui-b .vlink,html.ui-b .bn-sumlink,html.ui-b .bn-lnk,html.ui-b .vlogadd,html.ui-b .spc-book a {padding-block:12px;margin-block:-12px;display:inline}
 
 /* keyboard focus: one clear ring everywhere */
 html.ui-b :is(button,a,[role="button"],select,input,textarea,summary):focus-visible{outline:2px solid #FFC66B;outline-offset:2px}
@@ -60,7 +60,7 @@ html.ui-b .bseg button{height:44px}
 html.ui-b .vcard .vf .vpin.bfollow{min-height:44px;margin:5px 4px 0 0}
 html.ui-b .bfc .bfb-foot .bfb-hint{min-height:44px;padding:0 6px!important}
 html.ui-b #list article.card.open .addcal{height:auto;min-height:44px}
-html.ui-b .vlink,html.ui-b .bn-sumlink,html.ui-b .bn-lnk,html.ui-b .vlogadd,html.ui-b .spc-book a,html.ui-b .bpv-note a{padding-block:15px;margin-block:-15px}
+html.ui-b .vlink,html.ui-b .bn-sumlink,html.ui-b .bn-lnk,html.ui-b .vlogadd,html.ui-b .spc-book a {padding-block:15px;margin-block:-15px}
 
 /* ---- card front: compact Tickets button + banners that never cover the date or title ----
    The 44px rule above (.tix) used a negative top margin that pulled the stub's Tickets button up over the month.

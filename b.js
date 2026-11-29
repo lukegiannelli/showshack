@@ -71,7 +71,7 @@ function undoToast(msg,fn){setTimeout(()=>{if(window.NIGHT&&NIGHT.toast)NIGHT.to
 /* ---- offline banner: what still works without a connection, and a quick "back online" ---- */
 (()=>{const off=document.createElement("div");off.className="boff";off.setAttribute("role","status");document.body.appendChild(off);let t=0;
   function net(){clearTimeout(t);if(navigator.onLine===false){const m=window.SHACK_META&&SHACK_META.lastRun?new Date(SHACK_META.lastRun).toLocaleDateString("en-US",{month:"short",day:"numeric"}):"";
-      off.className="boff on";off.textContent=`📴 You're offline. Showing the shows saved on this phone${m?` (list from ${m})`:""}. Maps, prices and previews need a connection.`;}
+      off.className="boff on";off.textContent=`📴 You're offline. Showing the shows saved on this phone${m?` (list from ${m})`:""}. Maps and prices need a connection.`;}
     else if(off.classList.contains("on")){off.className="boff on back";off.textContent="✓ Back online";t=setTimeout(()=>{off.className="boff";},2200);}}
   addEventListener("online",net);addEventListener("offline",net);net();})();
 /* ---- just announced: shows venues just added, newest first. fresh.json "new" = the day each show was announced
@@ -92,26 +92,6 @@ function bFreshPicks(up,skip){if(!FRESH)return [];const S=freshMap(),since=isoDa
 
 /* ---- flip cards: real event cards in a row; tap flips to the details right there ---- */
 const LISTEN=q=>[["YouTube Music","https://music.youtube.com/search?q="],["Spotify","https://open.spotify.com/search/"],["Apple Music","https://music.apple.com/us/search?term="],["SoundCloud","https://soundcloud.com/search/people?q="]].map(([n,u])=>`<a href="${u+encodeURIComponent(q)}" target="_blank" rel="noopener">${n}</a>`).join("");
-/* ---- artist preview: a 30-second clip from Apple's free iTunes Search API (no key; falls back to JSONP if fetch is blocked) ---- */
-const MUSIC_K=new Set(["concert","club","festival"]);
-const artistQ=e=>String(e.title||"").replace(/\s*\(.*?\)\s*/g," ").split(/:| & Friends| w\/ | with | \+ | - | – | \| /i)[0].trim();
-const pvNorm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
-const PVC={};let PV={a:null,btn:null};
-function itunes(q){if(PVC[q])return PVC[q];const u="https://itunes.apple.com/search?media=music&entity=song&limit=8&country=US&term="+encodeURIComponent(q);
-  return PVC[q]=fetch(u).then(r=>r.ok?r.json():Promise.reject()).catch(()=>new Promise(res=>{const cb="shackIt"+Math.random().toString(36).slice(2);const sc=document.createElement("script");
-    const done=j=>{res(j);try{delete window[cb];}catch(e){}sc.remove();};window[cb]=done;sc.onerror=()=>done(null);sc.src=u+"&callback="+cb;document.head.appendChild(sc);setTimeout(()=>done(null),7000);}))
-    .then(j=>{const want=pvNorm(q),hits=((j&&j.results)||[]).filter(r=>r.previewUrl&&(pvNorm(r.artistName)===want||pvNorm(r.artistName).startsWith(want)||want.startsWith(pvNorm(r.artistName))));return hits[0]||null;});}
-function pvStop(){if(PV.a){PV.a.pause();PV.a=null;}if(PV.btn){PV.btn.classList.remove("on");PV.btn.innerHTML=PV.btn.dataset.lbl;PV.btn=null;}}
-async function pvPlay(btn,e){if(PV.btn===btn){pvStop();return;}pvStop();btn.dataset.lbl=btn.dataset.lbl||btn.innerHTML;btn.textContent="Finding a preview…";
-  const q=artistQ(e),t=await itunes(q);const note=btn.parentNode.parentNode.querySelector(".bpv-note")||btn.closest(".bfc-b,article.card")?.querySelector(".bpv-note");
-  if(!t){btn.innerHTML=btn.dataset.lbl;if(note){note.hidden=false;note.textContent=`No preview found for ${q}.`;}return;}
-  try{SH.audio.solo();const a=new Audio(t.previewUrl);a.volume=.9;await a.play();PV={a,btn};btn.classList.add("on");btn.textContent="⏸︎ Stop preview";
-    a.onended=pvStop;if(note){note.hidden=false;note.innerHTML=`♪ “${esc(t.trackName)}” · ${esc(t.artistName)} · <a href="${esc(t.trackViewUrl||"#")}" target="_blank" rel="noopener">Apple Music preview ↗</a>`;}}
-  catch(err){btn.innerHTML=btn.dataset.lbl;if(note){note.hidden=false;note.textContent="Couldn't play the preview. Check your connection.";}}}
-document.addEventListener("click",ev=>{const b=ev.target.closest("[data-apv]");if(!b)return;ev.stopPropagation();ev.preventDefault();
-  const e=(state._up||[]).find(x=>hid(x)===b.dataset.apv)||(state.events||[]).find(x=>hid(x)===b.dataset.apv);if(e)pvPlay(b,e);},true);
-document.addEventListener("visibilitychange",()=>{if(document.hidden)pvStop();});
-window.SHACK_PV=e=>MUSIC_K.has(e.kind)&&!!artistQ(e)?`<button type="button" class="bpv" data-apv="${esc(hid(e))}">▶&#xFE0E; 30s preview</button>`:"";
 function backSide(e){const pi=priceInfo(e),d=parseDay(e.start);
   const tix=safeUrl(e.url),dest=encodeURIComponent((e.venue||"")+", "+(e.city||""));
   const maps=`https://www.google.com/maps/dir/?api=1${origin&&origin.address?"&origin="+encodeURIComponent(origin.address):""}&destination=${dest}&travelmode=driving`;
@@ -123,8 +103,7 @@ function backSide(e){const pi=priceInfo(e),d=parseDay(e.start);
     <div class="bfb-price">${esc(pr)}</div>
     ${note?`<p class="bfb-note">${esc(note)}</p>`:""}
     <div class="bfb-acts">${tix?`<a class="bfb-main" href="${esc(tix)}" target="_blank" rel="noopener">${tixWord(e,pi)} ↗</a>`:""}<a href="${maps}" target="_blank" rel="noopener">Directions</a>
-      ${window.SHACK_PV(e)}${lq?`<button type="button" class="bfb-listen" aria-expanded="false"><span class="lt">Listen on…</span></button>`:""}<button type="button" data-share="${esc(skey(e))}">Share</button></div>
-    <p class="bpv-note" hidden></p>
+      ${lq?`<button type="button" class="bfb-listen" aria-expanded="false"><span class="lt">Listen on…</span></button>`:""}<button type="button" data-share="${esc(skey(e))}">Share</button></div>
     ${lq?`<div class="bfb-lm" hidden>${LISTEN(lq)}</div>`:""}
     <div class="bfb-foot"><button type="button" class="bfb-full" data-full="${esc(hid(e))}" data-nd="${esc(e.start||"")}">Full card</button><button type="button" class="bfb-hint">Flip back ↻</button></div>`;}
 function flipCardHtml(e,tag){const front=cardHtml(e).replace(/^\s*<article id="[^"]*"/,'<article').replace(/class="card( flipped)?"/,'class="card"');
