@@ -6003,6 +6003,492 @@ null
 20
 ],
 "hu": "2026-11-26"
+},
+{
+"n": "Chauncey's",
+"c": "burger",
+"city": "Solana Beach",
+"a": "221 Highway 101",
+"t": [
+"~3 min walk from Belly Up Tavern"
+],
+"lat": 32.99379,
+"lon": -117.27241,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30"
+},
+{
+"n": "Karl Strauss Brewing Company",
+"c": "burger",
+"city": "Costa Mesa",
+"t": [
+"~14 min walk from Segerstrom Concert Hall"
+],
+"lat": 33.68952,
+"lon": -117.89572,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30"
+},
+{
+"n": "Raku Sushi & Teriyaki",
+"c": "sushi",
+"city": "Costa Mesa",
+"t": [
+"~5 min walk from Segerstrom Concert Hall"
+],
+"lat": 33.69469,
+"lon": -117.88383,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "92704",
+"u": "https://ramenmura.us/"
+},
+{
+"n": "Portable Planets",
+"c": "dessert",
+"city": "Costa Mesa",
+"t": [
+"~5 min walk from Segerstrom Concert Hall"
+],
+"lat": 33.69475,
+"lon": -117.88383,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "92704"
+},
+{
+"n": "Thai Juan On",
+"c": "thai",
+"city": "San Juan Capistrano",
+"a": "31878 Del Obispo Street",
+"t": [
+"~10 min walk from The Coach House"
+],
+"lat": 33.49739,
+"lon": -117.65968,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "92675",
+"u": "https://www.thaijuanon.com"
+},
+{
+"n": "19 Sports Bar & Grill",
+"c": "burger",
+"city": "San Juan Capistrano",
+"t": [
+"~15 min walk from The Coach House"
+],
+"lat": 33.49601,
+"lon": -117.65356,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"u": "http://www.19sportsbar.com/"
+},
+{
+"n": "El Café Real",
+"c": "tacos",
+"city": "San Juan Capistrano",
+"t": [
+"~3 min walk from The Coach House"
+],
+"lat": 33.50199,
+"lon": -117.6614,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30"
+},
+{
+"n": "Panholic",
+"c": "korean",
+"city": "Brea",
+"a": "955 East Birch Street",
+"t": [
+"~3 min walk from Brea Improv"
+],
+"lat": 33.91898,
+"lon": -117.88656,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30"
+},
+{
+"n": "Sunmery Coffee",
+"c": "dessert",
+"city": "Brea",
+"t": [
+"~4 min walk from Brea Improv"
+],
+"lat": 33.91905,
+"lon": -117.88606,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30"
+},
+{
+"n": "Kalbi Social Club",
+"c": "korean",
+"city": "Brea",
+"t": [
+"~4 min walk from Brea Improv"
+],
+"lat": 33.91499,
+"lon": -117.88827,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30"
+},
+{
+"n": "Desi Aroma",
+"c": "pizza",
+"city": "Ontario",
+"a": "9659 #103 Milliken Avenue",
+"t": [
+"~11 min walk from Ontario Improv"
+],
+"lat": 34.07803,
+"lon": -117.55778,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "91730",
+"u": "https://thedesiaroma.com/"
+},
+{
+"n": "Kura Revolving Sushi Bar",
+"c": "sushi",
+"city": "Ontario",
+"a": "9659 #104-105 Milliken Avenue",
+"t": [
+"~11 min walk from Ontario Improv"
+],
+"lat": 34.07811,
+"lon": -117.5578,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "91730",
+"u": "https://kurasushi.com/locations/rancho-cucamonga-ca/#"
+},
+{
+"n": "The Melt",
+"c": "burger",
+"city": "Irvine",
+"t": [
+"~2 min walk from Irvine Improv"
+],
+"lat": 33.65093,
+"lon": -117.74339,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30"
+},
+{
+"n": "Alley",
+"c": "dessert",
+"city": "Irvine",
+"t": [
+"~2 min walk from Irvine Improv"
+],
+"lat": 33.65176,
+"lon": -117.74563,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30"
+},
+{
+"n": "Savor Pizza & Wine",
+"c": "pizza",
+"city": "Anaheim",
+"a": "1855 South Harbor Boulevard",
+"t": [
+"~5 min walk from House of Blues Anaheim"
+],
+"lat": 33.8016,
+"lon": -117.91582,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "92802",
+"u": "https://www.savorpizzaandwine.com/"
+},
+{
+"n": "Mi Casa Mexicana",
+"c": "tacos",
+"city": "Anaheim",
+"a": "630 West Orangewood Avenue",
+"t": [
+"~13 min walk from House of Blues Anaheim"
+],
+"lat": 33.79575,
+"lon": -117.91657,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "92802",
+"u": "https://micasamexicana.com/"
+},
+{
+"n": "Tacos y Pupusas",
+"c": "tacos",
+"city": "Anaheim",
+"a": "214 Katella Avenue",
+"t": [
+"~13 min walk from House of Blues Anaheim"
+],
+"lat": 33.80299,
+"lon": -117.90537,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30"
+},
+{
+"n": "Blue C Sushi",
+"c": "sushi",
+"city": "Los Angeles",
+"a": "6374 Sunset Boulevard",
+"t": [
+"~2 min walk from Blue Note Los Angeles"
+],
+"lat": 34.09764,
+"lon": -118.32855,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "90028"
+},
+{
+"n": "Trejo‘s Cantina",
+"c": "tacos",
+"city": "Los Angeles",
+"a": "1556 North Cahuenga Boulevard",
+"t": [
+"~2 min walk from Blue Note Los Angeles"
+],
+"lat": 34.09955,
+"lon": -118.32897,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "90028",
+"u": "https://www.trejostacos.com/hollywood"
+},
+{
+"n": "Doheny Room",
+"c": "burger",
+"city": "West Hollywood",
+"a": "9077 Santa Monica Boulevard",
+"t": [
+"~2 min walk from Troubadour"
+],
+"lat": 34.08169,
+"lon": -118.38923,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "90069",
+"u": "https://www.sbe.com/nightlife/locations/doheny-room-west-hollywood/"
+},
+{
+"n": "Farmers Table Little Italy",
+"c": "diner",
+"city": "San Diego",
+"a": "550 West Date Street",
+"t": [
+"~3 min walk from Music Box"
+],
+"lat": 32.72323,
+"lon": -117.16814,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "92101"
+},
+{
+"n": "Sol Agave",
+"c": "tacos",
+"city": "Los Angeles",
+"a": "800 West Olympic Boulevard",
+"t": [
+"~9 min walk from Teragram Ballroom"
+],
+"lat": 34.04504,
+"lon": -118.26523,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"u": "https://www.solagave.com/los-angeles"
+},
+{
+"n": "Redwhite Boneless Ramen",
+"c": "ramen",
+"city": "Los Angeles",
+"a": "630 West 6th Street",
+"t": [
+"~10 min walk from Teragram Ballroom"
+],
+"lat": 34.04912,
+"lon": -118.25613,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "90017",
+"u": "https://redwhiteusa.com/"
+},
+{
+"n": "The Corner Drafthouse",
+"c": "burger",
+"city": "San Diego",
+"a": "495 Laurel Street",
+"t": [
+"~13 min walk from The Casbah"
+],
+"lat": 32.73124,
+"lon": -117.16047,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "92101",
+"u": "https://thecornerdrafthouse.com/"
+},
+{
+"n": "Extraordinary Desserts",
+"c": "dessert",
+"city": "San Diego",
+"a": "2870 4th Avenue",
+"t": [
+"~14 min walk from The Casbah"
+],
+"lat": 32.73538,
+"lon": -117.16143,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "92103",
+"u": "https://extraordinarydesserts.com"
+},
+{
+"n": "SUGARFISH Hollywood",
+"c": "sushi",
+"city": "Los Angeles",
+"a": "6115 West Sunset Boulevard",
+"t": [
+"~3 min walk from Hollywood Palladium"
+],
+"lat": 34.09822,
+"lon": -118.32251,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "90028",
+"u": "https://sugarfishsushi.com/our-locations/hollywood/"
+},
+{
+"n": "Hollywood Burgers",
+"c": "burger",
+"city": "Los Angeles",
+"a": "6250 Hollywood Boulevard",
+"t": [
+"~5 min walk from Hollywood Palladium"
+],
+"lat": 34.1015,
+"lon": -118.32599,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "90028",
+"u": "https://www.hollywood-burger.com/"
+},
+{
+"n": "Tommy Pastrami",
+"c": "burger",
+"city": "Santa Ana",
+"t": [
+"~7 min walk from The Observatory"
+],
+"lat": 33.69675,
+"lon": -117.91877,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30"
+},
+{
+"n": "Nguyen's Kitchen",
+"c": "pho",
+"city": "Santa Ana",
+"t": [
+"~7 min walk from The Observatory"
+],
+"lat": 33.69641,
+"lon": -117.91877,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30"
+},
+{
+"n": "Palms n' Patties",
+"c": "burger",
+"city": "Santa Ana",
+"t": [
+"~12 min walk from The Observatory"
+],
+"lat": 33.69469,
+"lon": -117.92583,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30"
+},
+{
+"n": "El Charro Taco Shop",
+"c": "tacos",
+"city": "San Diego",
+"a": "3445 Midway Drive",
+"t": [
+"~7 min walk from SOMA"
+],
+"lat": 32.75052,
+"lon": -117.21357,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "92110"
+},
+{
+"n": "Mike’s Red Tacos",
+"c": "tacos",
+"city": "San Diego",
+"a": "3365 Rosecrans Street",
+"t": [
+"~8 min walk from SOMA"
+],
+"lat": 32.7486,
+"lon": -117.20603,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "92110",
+"u": "https://www.mikesredtacos.com"
+},
+{
+"n": "Phil's BBQ",
+"c": "burger",
+"city": "San Diego",
+"a": "3750 Sports Arena Boulevard",
+"t": [
+"~9 min walk from SOMA"
+],
+"lat": 32.75484,
+"lon": -117.21589,
+"geo": "osm",
+"src": "osm",
+"added": "2026-11-30",
+"zip": "92110",
+"u": "https://philsbbq.com/"
 }
 ]
 }
