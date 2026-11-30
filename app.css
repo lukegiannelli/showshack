@@ -166,7 +166,8 @@ header .shack-share:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rg
 .month.pickh{color:var(--accent)}
 .who{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--accent);text-transform:uppercase}
 .links button.rm{font:600 13px var(--body);padding:6px 12px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
-@media (prefers-reduced-motion:no-preference){.ev{transition:border-color .15s}.ev:hover{border-color:var(--muted)}}
+/* hover outline only where a real pointer hovers: on phones :hover sticks to the last-tapped card and drew a light outline */
+@media (prefers-reduced-motion:no-preference) and (hover:hover){.ev{transition:border-color .15s}.ev:hover{border-color:var(--muted)}}
 .viewbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .alertbar{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;padding:10px 12px;font-size:13.5px;cursor:pointer;text-align:left;color:var(--ink);font-family:var(--body);width:100%}
 .alertbar b{color:var(--accent)}

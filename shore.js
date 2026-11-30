@@ -50,20 +50,31 @@ void main(){
   vec3 col;
   vec2 sunP=vec2(.5*uAsp,hzY+mix(.09,-.04,s));
   hzY+=uTilt.x*(p.x/uAsp-.5)*.05;
+  /* a slow swell along the horizon so a tilted sea reads as water, not a ruler line */
+  hzY+=.0022*sin(p.x*5.+uT*.6)+.0012*sin(p.x*11.-uT*.9);
   sandY+=uTilt.y*.03;
+  float px=1.5/uRes.y;
   float up=uv.y-hzY;
-  float glow=exp(-max(up,0.)*mix(3.2,6.5,s));
-  if(uv.y>hzY){col=mix(space(p,uT),skyCol(up,s),glow);
-  }else{float dy=hzY-uv.y;
+  vec3 skyC=vec3(0.),seaC=vec3(0.);
+  if(up>-px){float glow=exp(-max(up,0.)*mix(3.2,6.5,s));skyC=mix(space(p,uT),skyCol(max(up,0.),s),glow);}
+  if(up<px){float dy=max(hzY-uv.y,0.);
     vec3 refl=skyCol(dy*1.6,s)*.62;
     refl+=space(vec2(p.x,hzY+dy*2.+.3),uT)*.35*(1.-smoothstep(0.,.3,dy));
-    float wav=sin(p.y*140./(dy+.25)+n(vec2(p.x*6.,p.y*30.+uT*.4))*6.+uT*1.4);
+    /* sun glitter: smooth drifting sines (value noise here drew square bricks), and the ripples fade to their average
+       brightness where they get finer than the screen can draw, which is what made the horizon look stair-stepped */
+    float k=140./(dy+.25);
+    float wob=sin(p.x*7.+uT*.5)*1.6+sin(p.x*17.-uT*.8+dy*40.)*.8+sin(p.x*31.+uT*1.1)*.35;
+    float wav=sin(p.y*k+wob+uT*1.4);
+    float cpp=(k+p.y*k/(dy+.25))/6.2832/uRes.y;
+    float gl=mix(.16,smoothstep(.3,1.,wav),1.-smoothstep(.12,.32,cpp));
     float path=exp(-pow((p.x-sunP.x)/(.07+dy*.5),2.));
-    refl+=vec3(1.,.74,.45)*path*smoothstep(.3,1.,wav)*(.55-.4*s)*(1.-smoothstep(0.,.4,dy));
-    col=refl;}
+    refl+=vec3(1.,.74,.45)*path*gl*(.55-.4*s)*(1.-smoothstep(0.,.4,dy));
+    seaC=refl;}
+  float edge=smoothstep(-px,px,up);
+  col=mix(seaC,skyC,edge);
   float sd=length(p-sunP);
   col+=vec3(1.,.72,.42)*(.35*exp(-sd*6.))*(1.-.5*s);
-  col=mix(col,vec3(1.,.86,.6),smoothstep(.075,.068,sd)*step(hzY,uv.y)*(1.-.35*s));
+  col=mix(col,vec3(1.,.86,.6),smoothstep(.075,.068,sd)*edge*(1.-.35*s));
   /* shore */
   float dw=uv.y-sandY;
   vec3 dry=mix(vec3(.60,.40,.36),vec3(.33,.20,.25),s);
