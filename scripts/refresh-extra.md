@@ -162,3 +162,30 @@ fairs") and `seasonal` summer series (shown as "Back next summer" until next yea
 Food trucks (`c: "truck"`) and speakeasies (`c: "speak"`) live in `afters.json` with the other spots. Trucks carry `area` = `{"r": miles, "t": "where they usually park"}`:
 the app shows a rough area, not an exact pin. Only add a truck when a source names its usual corner; never one that
 roams a whole city. Put the year of the newest source in its tags when it's older than this year.
+
+## New-show sweeps: platforms & civic calendars (every run, about 6 tool calls)
+
+Most of our shows come from Ticketmaster and venue calendars, which miss DIY nights, club nights, pop-ups and free city
+events. `venue-sources.json` → `sources` lists the wider sources (DICE, Resident Advisor, 19hz, Tixr/Posh, Eventbrite,
+Bandsintown, LA Cultural Affairs, OC Parks). Each run:
+
+1. Pick the **one** source with the oldest `lastChecked` (null = never, goes first). Skip Insomniac and Coachella here;
+   they have their own handling.
+2. Same FETCH RULE as above: WebSearch for it (e.g. `dice.fm los angeles events this week`, `ra.co los angeles events`,
+   `19hz socal listings`, `culture.lacity.gov events december`), then WebFetch only URLs from those results.
+3. Look at the next 30 days. Add at most **8** shows per run, Orange County first, then LA, then the rest. A show counts only if:
+   - it's public and ticketed or free-and-open (no private parties, no "address sent after purchase" unless the area is named),
+   - it's a real night out: music, comedy, dance, art, community. Skip webinars, networking mixers, classes, MLM, anything
+     without a venue,
+   - the date and time are confirmed on the **ticket seller's event page** (a DICE, RA, Tixr, Posh or Eventbrite event
+     page counts) or the venue's own page. 19hz and Bandsintown are for *finding* only; never take a time or price from them.
+4. Check events.json for the same venue + date first (including `tm-auto`); don't add duplicates.
+5. If the show is at a venue that isn't in `venue-sources.json`, add the venue too (`lastChecked` null) so the venue sweep
+   picks it up. Coordinates come only from the geocoder/OpenStreetMap, never typed in.
+6. Set that source's `lastChecked` to today and put a short result in its `how`, e.g. "3 added (2 OC), 1 duplicate skipped".
+7. In the FINISH line: "Sweep: DICE LA, 3 added".
+
+New venues added on 2026-12-01 (The Smell, Permanent Records Roadhouse, Genghis Cohen, DiPiazza's, Sawdust, Great Park
+Live, UCI Claire Trevor, CSUF Clayes) have `lastChecked` null, so the normal venue sweep reads them first. Genghis Cohen
+may have closed: if its official site shows nothing current, set `listed` 0 and say so in `how`. Don't add any show from
+before you've seen it on an official or ticket-seller page.

@@ -81,12 +81,25 @@ const touchy=matchMedia("(pointer:coarse)").matches;
 function draw(dir){if(!el)return;const s=STEPS[step],n=STEPS.length;track(s.k);
   if(shore)shore.setSun(step/(n-1));
   const sky=el.querySelector(".ob-sky"),sea=el.querySelector(".ob-sea");
-  const paint=()=>{sky.innerHTML=`<h1 class="ob-h" id="obH">${s.h}</h1><p class="ob-p">${s.p}</p>`;sea.innerHTML=s.sea();sea.scrollTop=0;
+  const paint=()=>{sky.innerHTML=`<h1 class="ob-h" id="obH">${s.h}</h1><p class="ob-p">${s.p}</p>`;sea.innerHTML=s.sea();sea.scrollTop=0;fit();
     sky.classList.remove("out");sea.classList.remove("out");
     if(!touchy){const f=sea.querySelector(".ob-in");if(f&&step)setTimeout(()=>f.focus({preventScroll:true}),200);}};
   if(dir){sky.classList.add("out");sea.classList.add("out");setTimeout(paint,220);}else paint();
   el.querySelector(".ob-dots").innerHTML=Array.from({length:n},(_,i)=>`<i class="${i===step?"on":i<step?"done":""}"></i>`).join("");
   el.querySelector("[data-ob=back]").hidden=step===0;}
+// Slides with more answers raise the horizon so every button sits on the water, never under the sand or off-screen.
+// The sky keeps room for the question, plus room for the sun while it's still up (it sinks as you go).
+function fit(){if(!el)return;const sky=el.querySelector(".ob-sky"),sea=el.querySelector(".ob-sea"),H=el.clientHeight;if(!H)return;
+  const kids=[...sea.children].filter(k=>k.offsetParent);const last=kids[kids.length-1];if(!last)return;
+  const need=last.offsetTop+last.offsetHeight+6,bot=H-(sea.offsetTop+sea.offsetHeight);
+  const sk=[...sky.children].reduce((a,k)=>a+k.offsetHeight,0)+12;
+  const sunUp=.09-.13*(step/(STEPS.length-1))+.078,room=Math.max(.035,Math.min(.11,sunUp+.02));
+  el.style.setProperty("--room",(room*100).toFixed(2)+"%");
+  const base=shore&&shore.base?shore.base():(innerWidth/innerHeight<.8?.56:.46);
+  const topMin=(sky.offsetTop+sk)/H+room, topFit=(H-bot-need)/H-.02;   // horizon as a share from the top
+  let top=Math.min(1-base,topFit);top=Math.max(top,topMin,.22);
+  const v=top>=1-base-1e-3?null:1-top;
+  if(shore&&shore.setHz)shore.setHz(v);else el.style.setProperty("--hz",((v==null?1-base:top)*100).toFixed(2)+"%");}
 function go(i){const was=step;step=Math.max(0,Math.min(STEPS.length-1,i));draw(step-was||1);}
 
 function pick(b){const g=b.dataset.pick,v=b.dataset.v;
@@ -123,7 +136,8 @@ async function act(a,btn){const sea=el.querySelector(".ob-sea"),val=n=>{const i=
   if(a==="finish"||a==="signin"){close();if(a==="signin"&&window.SHACK_YOU)SHACK_YOU.open("signin");return;}
   if(a==="skipall"){track("ob_skip");close();return;}}
 
-function close(){if(!el)return;try{SH.store.put(DONE,"1");}catch(e){}el.classList.add("out");const d=el,sh=shore;el=null;shore=null;
+let fitT=0;const refit=()=>{clearTimeout(fitT);fitT=setTimeout(fit,120);};
+function close(){if(!el)return;removeEventListener("resize",refit);try{SH.store.put(DONE,"1");}catch(e){}el.classList.add("out");const d=el,sh=shore;el=null;shore=null;
   document.documentElement.classList.remove("ob-on");setTimeout(()=>{if(sh)sh.destroy();d.close&&d.close();d.remove();},260);}
 function open(){if(el)return;step=0;linkJob=null;linkRes=null;el=document.createElement("dialog");el.className="ob";el.setAttribute("aria-labelledby","obH");
   el.innerHTML=`<div class="ob-top"><button type="button" class="ob-back" data-ob="back" aria-label="Back">←</button><div class="ob-dots" aria-hidden="true"></div><button type="button" class="ob-x" data-ob="skipall">Skip all</button></div>
@@ -136,6 +150,7 @@ function open(){if(el)return;step=0;linkJob=null;linkRes=null;el=document.create
   el.addEventListener("submit",ev=>{ev.preventDefault();const g=el.querySelector(".ob-sea .ob-go");if(g)act(g.dataset.ob,g);});
   el.addEventListener("focusin",ev=>{if(touchy&&ev.target.matches(".ob-in"))setTimeout(()=>ev.target.scrollIntoView({block:"center",behavior:"smooth"}),300);});
   el.addEventListener("cancel",ev=>{ev.preventDefault();close();});
+  addEventListener("resize",refit);
   if(el.showModal)el.showModal();else el.setAttribute("open","");draw(0);}
 
 window.SHACK_ONBOARD={open};
