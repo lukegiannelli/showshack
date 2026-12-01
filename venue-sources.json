@@ -1,6 +1,6 @@
 {
  "about": "Every venue the Show Shack covers, in one place. The daily refresh routine sweeps the venues checked longest ago (null = never) and writes back lastChecked, calendar and how. Add a venue here and the refresh picks it up.",
- "updated": "2026-11-28",
+ "updated": "2026-12-01",
  "venues": [
   {
    "name": "Acrisure Arena",
@@ -3170,18 +3170,182 @@
    "listed": 45,
    "recurring": 0,
    "lastChecked": "2026-11-29"
+  },
+  {
+   "name": "Genghis Cohen",
+   "city": "Los Angeles",
+   "region": "Los Angeles",
+   "kinds": [
+    "concert"
+   ],
+   "calendar": "https://genghiscohen.com/",
+   "how": "Added 2026-12-01, not swept yet. Still open is UNCONFIRMED: newest listings found were 2025. Confirm on the official site before adding any show; if nothing current, set listed 0 and say so.",
+   "listed": 0,
+   "recurring": 0,
+   "lastChecked": null
+  },
+  {
+   "name": "Permanent Records Roadhouse",
+   "city": "Los Angeles",
+   "region": "Los Angeles",
+   "kinds": [
+    "concert",
+    "comedy",
+    "club"
+   ],
+   "calendar": "https://dice.fm/venue/permanent-records-roadhouse-olyg",
+   "how": "Added 2026-12-01, not swept yet. Cypress Park bar + record store, ~100 cap. Tickets on DICE; also permanentrecordsla.com.",
+   "listed": 0,
+   "recurring": 0,
+   "lastChecked": null
+  },
+  {
+   "name": "The Smell",
+   "city": "Los Angeles",
+   "region": "Los Angeles",
+   "kinds": [
+    "concert"
+   ],
+   "calendar": "https://thesmell.org/",
+   "how": "Added 2026-12-01, not swept yet. All-ages, alcohol-free DIY venue in DTLA; mostly $5-15 at the door. Official site is the calendar.",
+   "listed": 0,
+   "recurring": 0,
+   "lastChecked": null
+  },
+  {
+   "name": "Cal State Fullerton Clayes Performing Arts Center",
+   "city": "Fullerton",
+   "region": "Orange County",
+   "kinds": [
+    "theater",
+    "concert",
+    "dance"
+   ],
+   "calendar": "https://www.fullerton.edu/arts/events",
+   "how": "Added 2026-12-01, not swept yet. College of the Arts calendar; tickets on artstickets.fullerton.edu. Meng Concert Hall, Little Theatre, Recital Hall.",
+   "listed": 0,
+   "recurring": 0,
+   "lastChecked": null
+  },
+  {
+   "name": "DiPiazza's",
+   "city": "Long Beach",
+   "region": "Orange County",
+   "kinds": [
+    "concert",
+    "openmic"
+   ],
+   "calendar": "https://dipiazzas.com/",
+   "how": "Added 2026-12-01, not swept yet. 5205 E Pacific Coast Hwy. Local bands, jazz jams, Tuesday open mic (Eventbrite). Age limits vary by show.",
+   "listed": 0,
+   "recurring": 0,
+   "lastChecked": null
+  },
+  {
+   "name": "Great Park Live",
+   "city": "Irvine",
+   "region": "Orange County",
+   "kinds": [
+    "concert",
+    "festival"
+   ],
+   "calendar": "https://www.greatparklive.com/",
+   "how": "Added 2026-12-01, not swept yet. Outdoor amphitheater at the Great Park (former FivePoint Amphitheatre site). Pacific Symphony SummerFest plays here. City of Irvine also lists shows.",
+   "listed": 0,
+   "recurring": 0,
+   "lastChecked": null
+  },
+  {
+   "name": "Sawdust Art Festival",
+   "city": "Laguna Beach",
+   "region": "Orange County",
+   "kinds": [
+    "art",
+    "festival"
+   ],
+   "calendar": "https://sawdustartfestival.org/",
+   "how": "Added 2026-12-01, not swept yet. Summer festival (2026: June 26-Sept 6) and Winter Fantasy (listings say Nov 20-Dec 20 2026, Fri-Sun 11-7, not yet seen on the official page). 935 Laguna Canyon Rd.",
+   "listed": 0,
+   "recurring": 0,
+   "lastChecked": null
+  },
+  {
+   "name": "UC Irvine Claire Trevor School of the Arts",
+   "city": "Irvine",
+   "region": "Orange County",
+   "kinds": [
+    "theater",
+    "concert",
+    "art",
+    "dance"
+   ],
+   "calendar": "https://www.arts.uci.edu/calendar",
+   "how": "Added 2026-12-01, not swept yet. Student/faculty theater, dance, music and Beall Center shows; many free or cheap. Venues: Claire Trevor Theatre, Winifred Smith Hall, Irvine Barclay.",
+   "listed": 0,
+   "recurring": 0,
+   "lastChecked": null
   }
  ],
  "sources": [
   {
    "name": "Insomniac events (raves, Factory 93, Dreamstate)",
    "calendar": "https://www.insomniac.com/events/",
-   "how": "filter to Southern California; venue is on each event page"
+   "how": "filter to Southern California; venue is on each event page",
+   "lastChecked": null
   },
   {
    "name": "Coachella / Stagecoach",
    "calendar": "https://www.coachella.com/",
-   "how": "festival dates + pass sales"
+   "how": "festival dates + pass sales",
+   "lastChecked": null
+  },
+  {
+   "name": "DICE: Los Angeles",
+   "calendar": "https://dice.fm/browse/losangeles-5982e13c613de866017c3e3a",
+   "how": "Platform sweep (see scripts/refresh-extra.md). Use it to FIND shows; confirm each on the ticket seller's event page or the venue's own page. Strong on indie, club and DIY nights; a DICE event page counts as the ticket seller.",
+   "lastChecked": null
+  },
+  {
+   "name": "Resident Advisor: Los Angeles",
+   "calendar": "https://ra.co/events/us/losangeles",
+   "how": "Platform sweep (see scripts/refresh-extra.md). Use it to FIND shows; confirm each on the ticket seller's event page or the venue's own page. Underground electronic. Skip events with no venue name (\"secret location\") unless the area is given.",
+   "lastChecked": null
+  },
+  {
+   "name": "19hz: Southern California electronic listings",
+   "calendar": "https://19hz.info/",
+   "how": "Platform sweep (see scripts/refresh-extra.md). Use it to FIND shows; confirm each on the ticket seller's event page or the venue's own page. Near-complete SoCal/LA electronic listings; links out to ticket pages.",
+   "lastChecked": null
+  },
+  {
+   "name": "Tixr and Posh: SoCal parties and pop-ups",
+   "calendar": "https://www.tixr.com/",
+   "how": "Platform sweep (see scripts/refresh-extra.md). Use it to FIND shows; confirm each on the ticket seller's event page or the venue's own page. Search 'tixr <city> events' / 'posh.vip <city>'. Only public, ticketed events with a venue.",
+   "lastChecked": null
+  },
+  {
+   "name": "Eventbrite: Orange County music and community",
+   "calendar": "https://www.eventbrite.com/d/ca--santa-ana/events/",
+   "how": "Platform sweep (see scripts/refresh-extra.md). Use it to FIND shows; confirm each on the ticket seller's event page or the venue's own page. Very noisy: skip webinars, business mixers, classes, MLM, anything without a real venue.",
+   "lastChecked": null
+  },
+  {
+   "name": "Bandsintown: OC and LA",
+   "calendar": "https://www.bandsintown.com/c/santa-ana-ca",
+   "how": "Platform sweep (see scripts/refresh-extra.md). Use it to FIND shows; confirm each on the ticket seller's event page or the venue's own page. Artist-driven; good for small venues we don't list yet. Never take a time from it.",
+   "lastChecked": null
+  },
+  {
+   "name": "LA Dept of Cultural Affairs calendar",
+   "calendar": "https://culture.lacity.gov/",
+   "how": "Civic sweep: free city-run concerts, festivals, gallery nights and library events across LA. Official page, so it can confirm dates/times itself.",
+   "lastChecked": null
+  },
+  {
+   "name": "OC Parks events",
+   "calendar": "https://www.ocparks.com/",
+   "how": "Civic sweep: free concerts, movie nights and park events at OC regional parks. Official page.",
+   "lastChecked": null
   }
  ]
 }
