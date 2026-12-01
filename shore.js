@@ -68,20 +68,16 @@ void main(){
   /* light catching the crest of each swell */
   float crestL=exp(-pow(up*420.,2.))*(.5+.5*sin(p.x*60.+uT*1.7));
   col+=mix(vec3(1.,.82,.6),vec3(1.,.6,.7),s)*crestL*(.35+.5*path)*(1.-.4*s);
-  /* the sun: a gradient disc (butter on top, hot pink at the waterline) with drifting bands cut through its lower half,
-     a slow breathing bloom, and the swells lapping across its foot */
+  /* the sun: a soft gradient disc (warm butter on top, blush at the waterline) with a slow breathing glow,
+     and the swells lapping across its foot */
   float sd=length(p-sunP);
-  float breathe=.92+.08*sin(uT*.6);
-  col+=vec3(1.,.42,.55)*exp(-sd*3.2)*.22*breathe*(1.-.4*s);
-  col+=vec3(1.,.72,.42)*exp(-sd*9.)*.38*breathe*(1.-.5*s);
-  vec2 sq=(p-sunP)/.078;
-  float disc=smoothstep(1.,.95,length(sq));
-  float bt=fract(sq.y*4.2+uT*.12);
-  float gap=mix(0.,.5,smoothstep(.15,-1.,sq.y));
-  disc*=mix(1.,smoothstep(gap,gap+.05,bt),step(sq.y,.15));
-  vec3 sunC=mix(vec3(1.,.36,.56),vec3(1.,.95,.62),smoothstep(-.95,.75,sq.y));
-  sunC+=vec3(.25,.2,.1)*exp(-dot(sq-vec2(0.,.35),sq-vec2(0.,.35))*2.5);
-  col=mix(col,sunC,disc*(1.-wet)*(1.-.3*s));
+  float breathe=.94+.06*sin(uT*.6);
+  col+=vec3(1.,.5,.55)*exp(-sd*3.4)*.16*breathe*(1.-.4*s);
+  col+=vec3(1.,.72,.45)*exp(-sd*10.)*.3*breathe*(1.-.5*s);
+  vec2 sq=(p-sunP)/.076;
+  float disc=smoothstep(1.,.9,length(sq));
+  vec3 sunC=mix(vec3(1.,.62,.58),vec3(1.,.9,.64),smoothstep(-.9,.7,sq.y));
+  col=mix(col,sunC,disc*(1.-wet)*(.9-.3*s));
   /* shore */
   float dw=uv.y-sandY;
   vec3 dry=mix(vec3(.60,.40,.36),vec3(.33,.20,.25),s);
