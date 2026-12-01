@@ -6016,7 +6016,48 @@ null
 "lon": -117.27241,
 "geo": "osm",
 "src": "osm",
-"added": "2026-11-30"
+"added": "2026-11-30",
+"gid": "ChIJD2NGdBIP3IAReqX37s4qbpI",
+"h": "Till 9 PM, 10 PM Fri–Sat, closed Mon",
+"til": 22.0,
+"hs": "g",
+"wk": [
+[
+0,
+660,
+1260
+],
+[
+2,
+660,
+1260
+],
+[
+3,
+660,
+1260
+],
+[
+4,
+660,
+1260
+],
+[
+5,
+660,
+1320
+],
+[
+6,
+660,
+1320
+]
+],
+"gp": [
+20,
+30
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Karl Strauss Brewing Company",
@@ -6029,7 +6070,49 @@ null
 "lon": -117.89572,
 "geo": "osm",
 "src": "osm",
-"added": "2026-11-30"
+"added": "2026-11-30",
+"gid": "ChIJHc8Mgjnf3IARprKfi1LvBJs",
+"h": "Till 9 PM, 10 PM Fri–Sat",
+"til": 22.0,
+"hs": "g",
+"wk": [
+[
+0,
+690,
+1260
+],
+[
+1,
+690,
+1260
+],
+[
+2,
+690,
+1260
+],
+[
+3,
+690,
+1260
+],
+[
+4,
+690,
+1260
+],
+[
+5,
+690,
+1320
+],
+[
+6,
+690,
+1320
+]
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Raku Sushi & Teriyaki",
@@ -6044,7 +6127,53 @@ null
 "src": "osm",
 "added": "2026-11-30",
 "zip": "92704",
-"u": "https://ramenmura.us/"
+"u": "https://ramenmura.us/",
+"gid": "ChIJb6T5E6nf3IARXFMMXvtHPgA",
+"h": "Till 10 PM",
+"til": 22.0,
+"hs": "g",
+"wk": [
+[
+0,
+690,
+1320
+],
+[
+1,
+660,
+1320
+],
+[
+2,
+660,
+1320
+],
+[
+3,
+660,
+1320
+],
+[
+4,
+660,
+1320
+],
+[
+5,
+660,
+1320
+],
+[
+6,
+690,
+1320
+]
+],
+"gp": [
+10,
+30
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Portable Planets",
@@ -6058,7 +6187,49 @@ null
 "geo": "osm",
 "src": "osm",
 "added": "2026-11-30",
-"zip": "92704"
+"zip": "92704",
+"gid": "ChIJf7CB1dHf3IARw31_1B4LcyQ",
+"h": "Till 8 PM",
+"til": 20.0,
+"hs": "g",
+"wk": [
+[
+0,
+660,
+1200
+],
+[
+1,
+660,
+1200
+],
+[
+2,
+660,
+1200
+],
+[
+3,
+660,
+1200
+],
+[
+4,
+660,
+1200
+],
+[
+5,
+660,
+1200
+],
+[
+6,
+660,
+1200
+]
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Thai Juan On",
@@ -6088,7 +6259,53 @@ null
 "geo": "osm",
 "src": "osm",
 "added": "2026-11-30",
-"u": "http://www.19sportsbar.com/"
+"u": "http://www.19sportsbar.com/",
+"gid": "ChIJqxd6OPLx3IAR3zThdmJbkWI",
+"h": "Till 10 PM",
+"til": 22.0,
+"hs": "g",
+"wk": [
+[
+0,
+420,
+1320
+],
+[
+1,
+420,
+1320
+],
+[
+2,
+420,
+1320
+],
+[
+3,
+420,
+1320
+],
+[
+4,
+420,
+1320
+],
+[
+5,
+420,
+1320
+],
+[
+6,
+420,
+1320
+]
+],
+"gp": [
+10,
+20
+],
+"hu": "2026-12-01"
 },
 {
 "n": "El Café Real",
@@ -6101,7 +6318,53 @@ null
 "lon": -117.6614,
 "geo": "osm",
 "src": "osm",
-"added": "2026-11-30"
+"added": "2026-11-30",
+"gid": "ChIJrz4ddgnx3IARzMWsldug0HY",
+"h": "Till 3 PM, 4 PM Fri–Sun",
+"til": 16.0,
+"hs": "g",
+"wk": [
+[
+0,
+360,
+960
+],
+[
+1,
+360,
+900
+],
+[
+2,
+360,
+900
+],
+[
+3,
+360,
+900
+],
+[
+4,
+360,
+900
+],
+[
+5,
+360,
+960
+],
+[
+6,
+360,
+960
+]
+],
+"gp": [
+10,
+20
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Panholic",
@@ -6115,7 +6378,48 @@ null
 "lon": -117.88656,
 "geo": "osm",
 "src": "osm",
-"added": "2026-11-30"
+"added": "2026-11-30",
+"gid": "ChIJuS2oSf_V3IAR5oyGOSccYTY",
+"h": "Till 8 PM, closed Wed",
+"til": 20.0,
+"hs": "g",
+"wk": [
+[
+0,
+660,
+1200
+],
+[
+1,
+660,
+1200
+],
+[
+2,
+660,
+1200
+],
+[
+4,
+660,
+1200
+],
+[
+5,
+660,
+1200
+],
+[
+6,
+660,
+1200
+]
+],
+"gp": [
+10,
+20
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Sunmery Coffee",
@@ -6141,7 +6445,53 @@ null
 "lon": -117.88827,
 "geo": "osm",
 "src": "osm",
-"added": "2026-11-30"
+"added": "2026-11-30",
+"gid": "ChIJjaXVQ_DV3IAR5tbhnLaKfUs",
+"h": "Till 10 PM, 11 PM Fri–Sat",
+"til": 23.0,
+"hs": "g",
+"wk": [
+[
+0,
+660,
+1320
+],
+[
+1,
+660,
+1320
+],
+[
+2,
+660,
+1320
+],
+[
+3,
+660,
+1320
+],
+[
+4,
+660,
+1320
+],
+[
+5,
+660,
+1380
+],
+[
+6,
+660,
+1380
+]
+],
+"gp": [
+40,
+70
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Desi Aroma",
@@ -6157,7 +6507,78 @@ null
 "src": "osm",
 "added": "2026-11-30",
 "zip": "91730",
-"u": "https://thedesiaroma.com/"
+"u": "https://thedesiaroma.com/",
+"gid": "ChIJ5xZQs4A1w4ARO2Kx9WVY8z8",
+"h": "Till 10 PM, 10:30 PM Fri–Sat, closed Mon",
+"til": 22.5,
+"hs": "g",
+"wk": [
+[
+0,
+660,
+900
+],
+[
+0,
+990,
+1320
+],
+[
+2,
+660,
+900
+],
+[
+2,
+990,
+1320
+],
+[
+3,
+660,
+900
+],
+[
+3,
+990,
+1320
+],
+[
+4,
+660,
+900
+],
+[
+4,
+990,
+1320
+],
+[
+5,
+660,
+900
+],
+[
+5,
+990,
+1350
+],
+[
+6,
+660,
+900
+],
+[
+6,
+990,
+1350
+]
+],
+"gp": [
+10,
+20
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Kura Revolving Sushi Bar",
@@ -6173,7 +6594,53 @@ null
 "src": "osm",
 "added": "2026-11-30",
 "zip": "91730",
-"u": "https://kurasushi.com/locations/rancho-cucamonga-ca/#"
+"u": "https://kurasushi.com/locations/rancho-cucamonga-ca/#",
+"gid": "ChIJiaVge4Q1w4ARX7AHaaglDD8",
+"h": "Till 9:30 PM, 10 PM Sun, 10:30 PM Fri–Sat",
+"til": 22.5,
+"hs": "g",
+"wk": [
+[
+0,
+630,
+1320
+],
+[
+1,
+660,
+1290
+],
+[
+2,
+660,
+1290
+],
+[
+3,
+660,
+1290
+],
+[
+4,
+660,
+1290
+],
+[
+5,
+660,
+1350
+],
+[
+6,
+630,
+1350
+]
+],
+"gp": [
+20,
+60
+],
+"hu": "2026-12-01"
 },
 {
 "n": "The Melt",
@@ -6199,7 +6666,9 @@ null
 "lon": -117.74563,
 "geo": "osm",
 "src": "osm",
-"added": "2026-11-30"
+"added": "2026-11-30",
+"hu": "2026-12-01",
+"gmiss": 1
 },
 {
 "n": "Savor Pizza & Wine",
@@ -6215,7 +6684,53 @@ null
 "src": "osm",
 "added": "2026-11-30",
 "zip": "92802",
-"u": "https://www.savorpizzaandwine.com/"
+"u": "https://www.savorpizzaandwine.com/",
+"gid": "ChIJ_Xdo1uvX3IAR-kIdUhI5E-c",
+"h": "Till 10 PM",
+"til": 22.0,
+"hs": "g",
+"wk": [
+[
+0,
+360,
+1320
+],
+[
+1,
+360,
+1320
+],
+[
+2,
+360,
+1320
+],
+[
+3,
+360,
+1320
+],
+[
+4,
+360,
+1320
+],
+[
+5,
+360,
+1320
+],
+[
+6,
+360,
+1320
+]
+],
+"gp": [
+20,
+30
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Mi Casa Mexicana",
@@ -6231,7 +6746,53 @@ null
 "src": "osm",
 "added": "2026-11-30",
 "zip": "92802",
-"u": "https://micasamexicana.com/"
+"u": "https://micasamexicana.com/",
+"gid": "ChIJTfUZ9ObX3IARYd28ml03IBk",
+"h": "Till 10 PM, 11 PM Fri–Sat",
+"til": 23.0,
+"hs": "g",
+"wk": [
+[
+0,
+660,
+1320
+],
+[
+1,
+660,
+1320
+],
+[
+2,
+660,
+1320
+],
+[
+3,
+660,
+1320
+],
+[
+4,
+660,
+1320
+],
+[
+5,
+660,
+1380
+],
+[
+6,
+660,
+1380
+]
+],
+"gp": [
+10,
+20
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Tacos y Pupusas",
@@ -6260,7 +6821,48 @@ null
 "geo": "osm",
 "src": "osm",
 "added": "2026-11-30",
-"zip": "90028"
+"zip": "90028",
+"gid": "ChIJGygYPyW_woARYOZKuiQKbCs",
+"h": "Till 8 PM, 5:30 PM Sat, closed Sun",
+"til": 20.0,
+"hs": "g",
+"wk": [
+[
+1,
+660,
+1200
+],
+[
+2,
+660,
+1200
+],
+[
+3,
+660,
+1200
+],
+[
+4,
+660,
+1200
+],
+[
+5,
+660,
+1200
+],
+[
+6,
+720,
+1050
+]
+],
+"gp": [
+10,
+20
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Trejo‘s Cantina",
@@ -6292,7 +6894,11 @@ null
 "src": "osm",
 "added": "2026-11-30",
 "zip": "90069",
-"u": "https://www.sbe.com/nightlife/locations/doheny-room-west-hollywood/"
+"u": "https://www.sbe.com/nightlife/locations/doheny-room-west-hollywood/",
+"gid": "ChIJ37eqk6i-woARdLl5F95psPI",
+"h": "Temporarily closed",
+"til": 0,
+"hu": "2026-12-01"
 },
 {
 "n": "Farmers Table Little Italy",
@@ -6307,7 +6913,10 @@ null
 "geo": "osm",
 "src": "osm",
 "added": "2026-11-30",
-"zip": "92101"
+"zip": "92101",
+"gid": "ChIJDRTDQBZV2YARInyCzRdJpus",
+"gone": 1,
+"hu": "2026-12-01"
 },
 {
 "n": "Sol Agave",
@@ -6338,7 +6947,78 @@ null
 "src": "osm",
 "added": "2026-11-30",
 "zip": "90017",
-"u": "https://redwhiteusa.com/"
+"u": "https://redwhiteusa.com/",
+"gid": "ChIJA0fkVdPHwoAROoGESch1TgQ",
+"h": "Till midnight, 1 AM Fri–Sat",
+"til": 25.0,
+"hs": "g",
+"wk": [
+[
+0,
+690,
+1440
+],
+[
+1,
+690,
+900
+],
+[
+1,
+1020,
+1440
+],
+[
+2,
+690,
+900
+],
+[
+2,
+1020,
+1440
+],
+[
+3,
+690,
+900
+],
+[
+3,
+1020,
+1440
+],
+[
+4,
+690,
+900
+],
+[
+4,
+1020,
+1440
+],
+[
+5,
+690,
+900
+],
+[
+5,
+1020,
+1500
+],
+[
+6,
+690,
+1500
+]
+],
+"gp": [
+20,
+30
+],
+"hu": "2026-12-01"
 },
 {
 "n": "The Corner Drafthouse",
@@ -6370,7 +7050,49 @@ null
 "src": "osm",
 "added": "2026-11-30",
 "zip": "92103",
-"u": "https://extraordinarydesserts.com"
+"u": "https://extraordinarydesserts.com",
+"gid": "ChIJc7zR9MdU2YARk5MLergidlk",
+"h": "Till 9 PM, 10 PM Fri–Sat",
+"til": 22.0,
+"hs": "g",
+"wk": [
+[
+0,
+540,
+1260
+],
+[
+1,
+600,
+1260
+],
+[
+2,
+600,
+1260
+],
+[
+3,
+600,
+1260
+],
+[
+4,
+600,
+1260
+],
+[
+5,
+600,
+1320
+],
+[
+6,
+540,
+1320
+]
+],
+"hu": "2026-12-01"
 },
 {
 "n": "SUGARFISH Hollywood",
@@ -6386,7 +7108,53 @@ null
 "src": "osm",
 "added": "2026-11-30",
 "zip": "90028",
-"u": "https://sugarfishsushi.com/our-locations/hollywood/"
+"u": "https://sugarfishsushi.com/our-locations/hollywood/",
+"gid": "ChIJ-dvc3ze_woARBWPWwkEYbS4",
+"h": "Till 10 PM",
+"til": 22.0,
+"hs": "g",
+"wk": [
+[
+0,
+690,
+1320
+],
+[
+1,
+690,
+1320
+],
+[
+2,
+690,
+1320
+],
+[
+3,
+690,
+1320
+],
+[
+4,
+690,
+1320
+],
+[
+5,
+690,
+1320
+],
+[
+6,
+690,
+1320
+]
+],
+"gp": [
+30,
+70
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Hollywood Burgers",
@@ -6402,7 +7170,48 @@ null
 "src": "osm",
 "added": "2026-11-30",
 "zip": "90028",
-"u": "https://www.hollywood-burger.com/"
+"u": "https://www.hollywood-burger.com/",
+"gid": "ChIJuyOoqzm_woARsYmUbiy2M-8",
+"h": "Till 8:30 PM, closed Mon",
+"til": 20.5,
+"hs": "g",
+"wk": [
+[
+0,
+510,
+1230
+],
+[
+2,
+510,
+1230
+],
+[
+3,
+510,
+1230
+],
+[
+4,
+510,
+1230
+],
+[
+5,
+510,
+1230
+],
+[
+6,
+510,
+1230
+]
+],
+"gp": [
+10,
+20
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Tommy Pastrami",
@@ -6428,7 +7237,53 @@ null
 "lon": -117.91877,
 "geo": "osm",
 "src": "osm",
-"added": "2026-11-30"
+"added": "2026-11-30",
+"gid": "ChIJUzo3OknZ3IARq5oS5itNlAs",
+"h": "Till midnight, 1 AM Thu–Sat",
+"til": 25.0,
+"hs": "g",
+"wk": [
+[
+0,
+600,
+1440
+],
+[
+1,
+600,
+1440
+],
+[
+2,
+600,
+1440
+],
+[
+3,
+600,
+1440
+],
+[
+4,
+600,
+1500
+],
+[
+5,
+600,
+1500
+],
+[
+6,
+600,
+1500
+]
+],
+"gp": [
+10,
+20
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Palms n' Patties",
@@ -6441,7 +7296,53 @@ null
 "lon": -117.92583,
 "geo": "osm",
 "src": "osm",
-"added": "2026-11-30"
+"added": "2026-11-30",
+"gid": "ChIJY9iVBYgn3YARJmsNbx8oG-0",
+"h": "Till 10 PM",
+"til": 22.0,
+"hs": "g",
+"wk": [
+[
+0,
+660,
+1320
+],
+[
+1,
+660,
+1320
+],
+[
+2,
+660,
+1320
+],
+[
+3,
+660,
+1320
+],
+[
+4,
+660,
+1320
+],
+[
+5,
+660,
+1320
+],
+[
+6,
+660,
+1320
+]
+],
+"gp": [
+10,
+20
+],
+"hu": "2026-12-01"
 },
 {
 "n": "El Charro Taco Shop",
@@ -6456,7 +7357,23 @@ null
 "geo": "osm",
 "src": "osm",
 "added": "2026-11-30",
-"zip": "92110"
+"zip": "92110",
+"gid": "ChIJqarh6_uq3oARh6tch9MoSNs",
+"h": "Open 24 hours",
+"til": 30,
+"hs": "g",
+"wk": [
+[
+0,
+0,
+10080
+]
+],
+"gp": [
+10,
+20
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Mike’s Red Tacos",
@@ -6472,7 +7389,53 @@ null
 "src": "osm",
 "added": "2026-11-30",
 "zip": "92110",
-"u": "https://www.mikesredtacos.com"
+"u": "https://www.mikesredtacos.com",
+"gid": "ChIJv4Pg-pir3oAR4vhmV3Ba8Bs",
+"h": "Till 11 PM, midnight Fri–Sat",
+"til": 24.0,
+"hs": "g",
+"wk": [
+[
+0,
+600,
+1380
+],
+[
+1,
+600,
+1380
+],
+[
+2,
+600,
+1380
+],
+[
+3,
+600,
+1380
+],
+[
+4,
+600,
+1380
+],
+[
+5,
+600,
+1440
+],
+[
+6,
+600,
+1440
+]
+],
+"gp": [
+10,
+20
+],
+"hu": "2026-12-01"
 },
 {
 "n": "Phil's BBQ",
@@ -6488,7 +7451,53 @@ null
 "src": "osm",
 "added": "2026-11-30",
 "zip": "92110",
-"u": "https://philsbbq.com/"
+"u": "https://philsbbq.com/",
+"gid": "ChIJ7THPXPeq3oARSc2LId_Icwg",
+"h": "Till 10 PM",
+"til": 22.0,
+"hs": "g",
+"wk": [
+[
+0,
+660,
+1320
+],
+[
+1,
+660,
+1320
+],
+[
+2,
+660,
+1320
+],
+[
+3,
+660,
+1320
+],
+[
+4,
+660,
+1320
+],
+[
+5,
+660,
+1320
+],
+[
+6,
+660,
+1320
+]
+],
+"gp": [
+20,
+30
+],
+"hu": "2026-12-01"
 }
 ]
 }
