@@ -1,5 +1,7 @@
 /* first-time walkthrough (onboard.js): a dusk shoreline (shore.js). The question is written in the sky, the answers float
-   on the sea. --hz is the horizon's distance from the top, set by shore.js to match the picture (54%, or 44% on tall phones). */
+   on the sea. --hz is the horizon's distance from the top, set by shore.js to match the picture (54%, or 44% on tall phones);
+   onboard.js raises it on slides with more answers so the main button always sits on screen. If a slide still can't fit
+   (tiny screens), the answers scroll and the main button stays pinned at the bottom. */
 html.ob-on{overflow:hidden}
 .ob{--ob-ink:#fbf1ea;--ob-mute:#ead5dc;--ob-sun:#ffc66b;--ob-coral:#f0805e;--ob-float:rgba(26,10,34,.42);--ob-foam:rgba(255,236,220,.34);
   --ob-shade:rgba(18,8,30,.55);--hz:54%;
@@ -24,7 +26,7 @@ html.ob-on{overflow:hidden}
 .ob-dots i.on{background:var(--ob-sun)}
 
 /* the sky: words sit high, clear of the sun just above the horizon */
-.ob-sky{position:absolute;z-index:1;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 54px);height:calc(var(--hz) - 11% - env(safe-area-inset-top,0px) - 54px);
+.ob-sky{position:absolute;z-index:1;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 54px);height:calc(var(--hz) - var(--room,11%) - env(safe-area-inset-top,0px) - 54px);
   display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;pointer-events:none}
 .ob-h{margin:0;max-width:14ch;font:400 clamp(36px,10vw,64px)/1.06 var(--head,"Shrikhand",Georgia,serif);text-wrap:balance;padding-bottom:.06em;
   background:linear-gradient(100deg,var(--ob-sun) 0%,var(--ob-coral) 45%,#f06a9e 72%,#b89cff 100%);
@@ -33,7 +35,7 @@ html.ob-on{overflow:hidden}
 .ob-p{margin:0;max-width:36ch;font-size:clamp(15px,4vw,17px);line-height:1.5;color:var(--ob-mute);text-wrap:pretty;text-shadow:0 0 12px var(--ob-shade),0 0 2px var(--ob-shade)}
 
 /* the sea: answers float on the water between the horizon and the sand */
-.ob-sea{position:absolute;z-index:1;left:0;right:0;top:calc(var(--hz) + 2.5%);bottom:calc(12% + env(safe-area-inset-bottom,0px));margin:0;
+.ob-sea{position:absolute;z-index:1;left:0;right:0;top:calc(var(--hz) + 2%);bottom:calc(14px + env(safe-area-inset-bottom,0px));margin:0;
   display:flex;flex-direction:column;align-items:center;gap:12px;overflow-y:auto;overscroll-behavior:contain;pointer-events:none;scrollbar-width:none}
 .ob-sea>*{pointer-events:auto;width:100%;max-width:420px;flex:none}
 .ob-sky,.ob-sea{transition:opacity .3s,transform .3s}
@@ -59,6 +61,7 @@ html.ob-on{overflow:hidden}
 .ob-chip small{font:400 11px/1.2 var(--mono,monospace);opacity:.8;margin-top:2px}
 .ob-chip[aria-pressed="true"]{background:linear-gradient(100deg,var(--ob-sun),var(--ob-coral));color:#2a1220;border-color:transparent}
 .ob-acts{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.ob-sea>.ob-acts:last-child{position:sticky;bottom:0;z-index:1}
 .ob-go{border:0;border-radius:999px;padding:15px 22px;font:700 17px var(--body,system-ui);color:#2a1220;cursor:pointer;
   background:linear-gradient(100deg,var(--ob-sun),var(--ob-coral));box-shadow:0 10px 34px rgba(240,128,94,.38)}
 .ob-go:disabled{opacity:.6}

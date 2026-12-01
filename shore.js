@@ -50,20 +50,38 @@ void main(){
   vec3 col;
   vec2 sunP=vec2(.5*uAsp,hzY+mix(.09,-.04,s));
   hzY+=uTilt.x*(p.x/uAsp-.5)*.05;
+  /* the horizon is water, not a ruler: slow rolling swells plus a choppy ripple riding on them */
+  float swell=.0045*sin(p.x*9.+uT*.75)+.003*sin(p.x*19.3-uT*1.15+1.3)+.003*(n(vec2(p.x*30.,uT*.9))-.5)*2.+.0018*sin(p.x*53.+uT*2.1);
+  hzY+=swell;
   sandY+=uTilt.y*.03;
   float up=uv.y-hzY;
   float glow=exp(-max(up,0.)*mix(3.2,6.5,s));
-  if(uv.y>hzY){col=mix(space(p,uT),skyCol(up,s),glow);
-  }else{float dy=hzY-uv.y;
-    vec3 refl=skyCol(dy*1.6,s)*.62;
-    refl+=space(vec2(p.x,hzY+dy*2.+.3),uT)*.35*(1.-smoothstep(0.,.3,dy));
-    float wav=sin(p.y*140./(dy+.25)+n(vec2(p.x*6.,p.y*30.+uT*.4))*6.+uT*1.4);
-    float path=exp(-pow((p.x-sunP.x)/(.07+dy*.5),2.));
-    refl+=vec3(1.,.74,.45)*path*smoothstep(.3,1.,wav)*(.55-.4*s)*(1.-smoothstep(0.,.4,dy));
-    col=refl;}
+  vec3 skyC=mix(space(p,uT),skyCol(max(up,0.),s),glow);
+  float dy=max(hzY-uv.y,0.);
+  vec3 refl=skyCol(dy*1.6,s)*.62;
+  refl+=space(vec2(p.x,hzY+dy*2.+.3),uT)*.35*(1.-smoothstep(0.,.3,dy));
+  float wav=sin(p.y*140./(dy+.25)+n(vec2(p.x*6.,p.y*30.+uT*.4))*6.+uT*1.4);
+  float path=exp(-pow((p.x-sunP.x)/(.07+dy*.5),2.));
+  refl+=mix(vec3(1.,.74,.45),vec3(1.,.48,.62),smoothstep(0.,.25,dy))*path*smoothstep(.3,1.,wav)*(.6-.4*s)*(1.-smoothstep(0.,.4,dy));
+  float wet=smoothstep(.0035,-.0035,up);
+  col=mix(skyC,refl,wet);
+  /* light catching the crest of each swell */
+  float crestL=exp(-pow(up*420.,2.))*(.5+.5*sin(p.x*60.+uT*1.7));
+  col+=mix(vec3(1.,.82,.6),vec3(1.,.6,.7),s)*crestL*(.35+.5*path)*(1.-.4*s);
+  /* the sun: a gradient disc (butter on top, hot pink at the waterline) with drifting bands cut through its lower half,
+     a slow breathing bloom, and the swells lapping across its foot */
   float sd=length(p-sunP);
-  col+=vec3(1.,.72,.42)*(.35*exp(-sd*6.))*(1.-.5*s);
-  col=mix(col,vec3(1.,.86,.6),smoothstep(.075,.068,sd)*step(hzY,uv.y)*(1.-.35*s));
+  float breathe=.92+.08*sin(uT*.6);
+  col+=vec3(1.,.42,.55)*exp(-sd*3.2)*.22*breathe*(1.-.4*s);
+  col+=vec3(1.,.72,.42)*exp(-sd*9.)*.38*breathe*(1.-.5*s);
+  vec2 sq=(p-sunP)/.078;
+  float disc=smoothstep(1.,.95,length(sq));
+  float bt=fract(sq.y*4.2+uT*.12);
+  float gap=mix(0.,.5,smoothstep(.15,-1.,sq.y));
+  disc*=mix(1.,smoothstep(gap,gap+.05,bt),step(sq.y,.15));
+  vec3 sunC=mix(vec3(1.,.36,.56),vec3(1.,.95,.62),smoothstep(-.95,.75,sq.y));
+  sunC+=vec3(.25,.2,.1)*exp(-dot(sq-vec2(0.,.35),sq-vec2(0.,.35))*2.5);
+  col=mix(col,sunC,disc*(1.-wet)*(1.-.3*s));
   /* shore */
   float dw=uv.y-sandY;
   vec3 dry=mix(vec3(.60,.40,.36),vec3(.33,.20,.25),s);
@@ -106,9 +124,11 @@ function mount(host){
   const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cv=document.createElement("canvas");cv.className="ob-fx";cv.setAttribute("aria-hidden","true");host.prepend(cv);
   const gl=cv.getContext("webgl",{alpha:false,antialias:false,powerPreference:"low-power"});
-  const api={ok:false,setSun(){},splashAt(){},tilt(){},destroy(){cv.remove();}};
-  const setHz=hz=>host.style.setProperty("--hz",((1-hz)*100).toFixed(1)+"%");
-  setHz(innerWidth/innerHeight<.8?.56:.46);
+  const setHz=hz=>host.style.setProperty("--hz",((1-hz)*100).toFixed(2)+"%");
+  const base0=()=>innerWidth/innerHeight<.8?.56:.46;
+  // horizon height (share of the screen below it). null = the default for this screen shape
+  const api={ok:false,setSun(){},splashAt(){},tilt(){},base:base0,setHz(v){setHz(v==null?base0():v);},destroy(){cv.remove();}};
+  setHz(base0());
   if(!gl){host.classList.add("ob-nogl");return api;}
   let pr;
   try{const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;};
@@ -120,10 +140,10 @@ function mount(host){
   const al=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
   const U=k=>gl.getUniformLocation(pr,k),uRes=U("uRes"),uHz=U("uHz"),uT=U("uT"),uSun=U("uSun"),uAsp=U("uAsp"),uR=U("uR"),uTilt=U("uTilt");
 
-  let W=1,H=1,asp=1,scale=.5;
+  let W=1,H=1,asp=1,scale=.5,base=.56,want=null,hzCur=.56,hzGoal=.56;
   function size(){const q=Math.min(devicePixelRatio||1,2)*scale;W=Math.max(2,Math.round(innerWidth*q));H=Math.max(2,Math.round(innerHeight*q));
     cv.width=W;cv.height=H;asp=W/H;gl.viewport(0,0,W,H);gl.uniform2f(uRes,W,H);gl.uniform1f(uAsp,asp);
-    const hz=asp<.8?.56:.46;gl.uniform1f(uHz,hz);setHz(hz);if(still)draw();}
+    base=asp<.8?.56:.46;if(want==null){hzCur=hzGoal=base;}gl.uniform1f(uHz,hzCur);setHz(hzCur);if(still)draw();}
 
   let t=0,last=performance.now(),sunT=0,sunGoal=0,raf=0,alive=true,lastSpl=0,prev=null;
   const R=[...Array(NR)].map(()=>[0,0,-9,0]);let ri=0;
@@ -139,7 +159,9 @@ function mount(host){
     if(scale>.34&&checked<180){checked++;if(ms>26)slow++;if(checked===180&&slow>90){scale=.34;size();}}
     const tx=Math.max(-1,Math.min(1,grav.x)),ty=Math.max(-1,Math.min(1,grav.y+.1));
     lean.vx+=((tx-lean.x)*14-lean.vx*2.6)*dt;lean.vy+=((ty-lean.y)*14-lean.vy*2.6)*dt;lean.x+=lean.vx*dt;lean.y+=lean.vy*dt;
-    sunT+=(sunGoal-sunT)*Math.min(1,dt*2.4);draw();raf=requestAnimationFrame(frame);}
+    sunT+=(sunGoal-sunT)*Math.min(1,dt*2.4);
+    if(Math.abs(hzGoal-hzCur)>1e-4){hzCur+=(hzGoal-hzCur)*Math.min(1,dt*5);if(Math.abs(hzGoal-hzCur)<=1e-4)hzCur=hzGoal;gl.uniform1f(uHz,hzCur);setHz(hzCur);}
+    draw();raf=requestAnimationFrame(frame);}
 
   // ripples follow the cursor / finger on the water; a tap drops one exactly where you tapped
   const onMove=e=>{const q=toA(e.clientX,e.clientY);if(prev){const dt=Math.max(t-prev.t,1/120),sp=Math.hypot(q.x-prev.x,q.y-prev.y)/dt;
@@ -157,6 +179,8 @@ function mount(host){
   if(still){t=4;draw();}else raf=requestAnimationFrame(frame);
 
   api.ok=true;
+  api.base=()=>base;
+  api.setHz=v=>{want=v;hzGoal=v==null?base:v;if(still){hzCur=hzGoal;gl.uniform1f(uHz,hzCur);setHz(hzCur);draw();}};
   api.setSun=v=>{sunGoal=Math.max(0,Math.min(1,v));if(still){sunT=sunGoal;draw();}};
   // must be called straight from a tap (iOS only asks for motion inside one)
   api.tilt=()=>{if(still||typeof DeviceOrientationEvent==="undefined")return;
