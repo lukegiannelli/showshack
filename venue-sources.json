@@ -131,7 +131,7 @@
    ],
    "calendar": "https://gametime.co/pappy-and-harriets-pioneertown-palace-tickets/venues/pappy_and_harriets_pioneertown_palace",
    "how": "gametime venue page (partial); TM venue page stale",
-   "listed": 54,
+   "listed": 55,
    "recurring": 0,
    "lastChecked": "2026-11-29"
   },
@@ -413,7 +413,7 @@
     "club"
    ],
    "calendar": "https://academy.la",
-   "how": "fetch blocked 2026-11-30; earlier: fetch blocked 2026-11-29 (tried gametime/axs/official from search); songkick venue page (first 5 only); Tchami 12/30 unconfirmed",
+   "how": "fetch blocked 2026-12-01; gametime venue page fetched but showed no events; not confirmed this run",
    "listed": 19,
    "recurring": 0,
    "lastChecked": "2026-11-24"
@@ -440,7 +440,7 @@
    ],
    "calendar": "https://www.centertheatregroup.org/",
    "how": "broadwayworld list only (CTG pages not in search results); The Surge 1/15-17/27 unconfirmed",
-   "listed": 4,
+   "listed": 5,
    "recurring": 0,
    "lastChecked": "2026-11-29"
   },
@@ -478,11 +478,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://www.bluenotejazz.com/la/",
-   "how": "gametime venue page via search (looked stale); official site JS",
+   "calendar": "https://gametime.co/blue-note-la-tickets/venues/blue_note_la",
+   "how": "gametime venue page fetched via search, current, shows 7:00 & 9:30 PM sets and from-prices (resale, far above TM $19); only Isaiah Rashad was missing",
    "listed": 53,
    "recurring": 0,
-   "lastChecked": "2026-11-24"
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "BMO Stadium",
@@ -681,7 +681,7 @@
    ],
    "calendar": "https://www.geffenplayhouse.org/tickets/2026-2027-season/",
    "how": "official season page: dates only",
-   "listed": 4,
+   "listed": 5,
    "recurring": 0,
    "lastChecked": "2026-11-29"
   },
@@ -708,7 +708,7 @@
    ],
    "calendar": "https://gold-diggers.com/",
    "how": "search results stale (2025/Aug-Oct 2026 only); dice page fetched was 2025 event; nothing verified",
-   "listed": 6,
+   "listed": 5,
    "recurring": 0,
    "lastChecked": "2026-11-27"
   },
@@ -773,7 +773,7 @@
    ],
    "calendar": "https://www.livenation.com/venue/rZ7HnEZ178sj4/hollywood-improv-the-main-room-events",
    "how": "livenation venue page lists dated shows + times, no prices",
-   "listed": 26,
+   "listed": 24,
    "recurring": 0,
    "lastChecked": "2026-11-29"
   },
@@ -813,10 +813,10 @@
     "concert"
    ],
    "calendar": "https://www.thekiaforum.com/events",
-   "how": "fetch blocked 2026-11-30; earlier: fetch blocked 2026-11-29 (tried gametime/axs/official from search); songkick venue page via WebFetch (first 5 of 32); tickpick event pages via searc",
+   "how": "AXS venue page (axs.com/venues/101627) fetched but lists no events; try ticketmaster/vividseats venue pages from search next",
    "listed": 30,
    "recurring": 0,
-   "lastChecked": "2026-11-21"
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "LA County beaches (rotates)",
@@ -855,7 +855,7 @@
    ],
    "calendar": "https://gametime.co/largo-at-the-coronet-tickets/venues/largo_at_the_coronet",
    "how": "gametime venue page via search; all 8 PM",
-   "listed": 20,
+   "listed": 19,
    "recurring": 0,
    "lastChecked": "2026-11-29"
   },
@@ -868,7 +868,7 @@
    ],
    "calendar": "https://gametime.co/laugh-factory-los-angeles-tickets/venues/laugh_factory_hollywood",
    "how": "Gametime page is nav-only (no events via WebFetch); Songkick shows 0 upcoming; Eventbrite organizer 18525142576 exists (weekly All-Stars) but not fetched. Nothing verified.",
-   "listed": 3,
+   "listed": 4,
    "recurring": 0,
    "lastChecked": "2026-11-26"
   },
@@ -1142,11 +1142,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://songkick.com/venues/34391-shrine-expo-hall/calendar",
-   "how": "vividseats venue page, 14 events with times; added 4 non-music-listed-before shows, filled 6 times; prices left null (resale, beyond 60d); skipped Red Bull Home",
+   "calendar": "https://www.axs.com/venues/114364",
+   "how": "AXS venue page fetched but had no event listings (JS); seatgeek page gave Drain 7 PM and DJ D.O.D 9 PM but seatgeek is not an allowed time source, so not applied; other acts not found",
    "listed": 12,
    "recurring": 0,
-   "lastChecked": "2026-11-30"
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "SoFi Stadium",
@@ -1156,10 +1156,10 @@
     "concert"
    ],
    "calendar": "https://songkick.com/venues/4351030-sofi-stadium",
-   "how": "songkick venue page via search",
+   "how": "search only; results show only the 4 listed shows (Bigbang, Stray Kids, Zach Bryan, Slipknot); nothing new found",
    "listed": 4,
    "recurring": 0,
-   "lastChecked": "2026-11-24"
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "Soho Dance LA",
@@ -1273,11 +1273,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://www.theford.com/",
-   "how": "search shows 2026 season page only; no 2027 season found",
+   "calendar": "https://www.theford.com/tickets-and-events/calendar",
+   "how": "theford.com homepage says season over (thank you for unforgettable season); no 2027 lineup yet",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": "2026-11-27"
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "The Glass House",
@@ -1314,7 +1314,7 @@
    ],
    "calendar": "https://groundlings.com/shows",
    "how": "groundlings.com/shows fetched OK; no prices; weekly shows listed by schedule only",
-   "listed": 30,
+   "listed": 29,
    "recurring": 0,
    "lastChecked": "2026-11-27"
   },
@@ -1326,10 +1326,10 @@
     "comedy"
    ],
    "calendar": "https://gametime.co/the-ice-house-tickets/venues/ice_house_comedy",
-   "how": "gametime venue page via search result (no prices shown; page partly stale); comedy.tickets not fetched",
+   "how": "gametime venue page from search lists dates/times, no prices",
    "listed": 12,
    "recurring": 0,
-   "lastChecked": "2026-11-25"
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "The Mayan",
@@ -1461,7 +1461,7 @@
    ],
    "calendar": "https://ucbcomedy.com/shows/los-angeles/",
    "how": "thecomedybureau page stale (2023); no usable schedule",
-   "listed": 5,
+   "listed": 4,
    "recurring": 0,
    "lastChecked": "2026-11-27"
   },
@@ -1537,11 +1537,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://songkick.com/venues/3497989-zebulon/calendar",
-   "how": "songkick calendar p1 (61 events to 2027-02-25) for dates/titles; vividseats venue page gave times for Nirosta Steel, Dermot Henry, Small Brown Bike; official/di",
-   "listed": 13,
+   "calendar": "https://zebulon.la/",
+   "how": "zebulon.la/info (from search) has no per-show times; only 'doors 8pm unless noted', tickets via DICE https://dice.fm/venue/zebulon-y8bv. Per-show DICE pages not surfaced in search; no times filled",
+   "listed": 12,
    "recurring": 0,
-   "lastChecked": "2026-11-30"
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "4th Street Market",
@@ -1631,7 +1631,7 @@
    ],
    "calendar": "https://www.meetup.com/behind-the-lids-healing-collective/",
    "how": "Meetup page shows next 4 events only (Nov 25-30, $35, 1733 Monrovia Ave #L); Somatic Dance still running (Wed Nov 25 6 PM); 11/29 and 12/11 still not visible.",
-   "listed": 3,
+   "listed": 2,
    "recurring": 1,
    "lastChecked": "2026-11-26"
   },
@@ -1644,7 +1644,7 @@
    ],
    "calendar": "https://gametime.co/brea-improv-comedy-club-tickets/venues/brea_improv_comedy_club",
    "how": "gametime venue page fetched (stale cache, ends 4/25/27); only seen-checks, no prices used; Rocky LaPorte postponed TBD not added",
-   "listed": 63,
+   "listed": 66,
    "recurring": 0,
    "lastChecked": "2026-11-30"
   },
@@ -1697,7 +1697,7 @@
    ],
    "calendar": "https://www.vividseats.com/the-comedy-and-magic-club-tickets/venue/13209",
    "how": "theater.guide venue page (via search) read; prices are from-prices there; Dave Nihill 3/17 shows 7:30 vs listed 8:00, left as is",
-   "listed": 21,
+   "listed": 22,
    "recurring": 0,
    "lastChecked": "2026-11-30"
   },
@@ -1710,7 +1710,7 @@
    ],
    "calendar": "https://gametime.co/constellation-room-tickets/venues/constellation_room",
    "how": "gametime venue page via search result",
-   "listed": 26,
+   "listed": 25,
    "recurring": 0,
    "lastChecked": "2026-11-25"
   },
@@ -1852,11 +1852,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://gametime.co/house-of-blues-tickets/venues/house_of_blues_anaheim",
-   "how": "gametime venue page read (partial schedule); Kings of Queen 11-25, Nightmare of You 12-06 and others not seen there",
+   "calendar": "https://www.ticketmaster.com/house-of-blues-anaheim-billets-anaheim/venue/74096",
+   "how": "ticketmaster venue page from search returned a stale cached 2025 list; nothing usable",
    "listed": 53,
    "recurring": 0,
-   "lastChecked": "2026-11-25"
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "Huntington Beach beach (spot on RSVP)",
@@ -1919,11 +1919,11 @@
     "concert",
     "theater"
    ],
-   "calendar": "https://songkick.com/venues/30441-irvine-barclay-theatre",
-   "how": "songkick venue page read; new shows from tickpick search results",
-   "listed": 18,
+   "calendar": "https://www.thebarclay.org",
+   "how": "WebSearch of tickpick event pages gives date/time; one new show found",
+   "listed": 19,
    "recurring": 0,
-   "lastChecked": "2026-11-25"
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "Irvine Improv",
@@ -1932,11 +1932,11 @@
    "kinds": [
     "comedy"
    ],
-   "calendar": "https://www.songkick.com/venues/11526-irvine-improv",
-   "how": "songkick venue page fetches but shows only first 5 events (101 total); /calendar URL not in search results so not fetched; consequence.net has no titles. No new shows found",
+   "calendar": "https://www.livenation.com/event/rZ7HnEZ1AfJpjd/mike-epps",
+   "how": "livenation per-date event pages give times; gametime venue page has times for all shows but not allowed for time-fill",
    "listed": 61,
    "recurring": 0,
-   "lastChecked": "2026-11-26"
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "La Mirada Theatre",
@@ -2196,7 +2196,7 @@
    ],
    "calendar": "https://www.scr.org/plays/productions/26-27-season/a-christmas-carol/",
    "how": "production page fetches fine; gives times but no prices",
-   "listed": 6,
+   "listed": 7,
    "recurring": 0,
    "lastChecked": "2026-11-26"
   },
@@ -2736,10 +2736,10 @@
     "social"
    ],
    "calendar": null,
-   "how": "so far found via google.com",
+   "how": "Search found only mapquest/meetup/danceus; nothing to confirm or change",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-11-19"
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "Silvergate Three Stars Masonic",
@@ -2761,11 +2761,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://www.songkick.com/venues/49641-soda-bar/calendar",
-   "how": "songkick venue page lists only first 5 shows via WebFetch; gametime/dice not checked",
-   "listed": 14,
+   "calendar": "https://app.discotech.me/events/38284688-kumo-99-cali-26-at-soda-bar",
+   "how": "Official sodabarmusic.com never appeared in search; only songkick/bandsintown. Discotech event page gave Kumo 99 time only.",
+   "listed": 13,
    "recurring": 0,
-   "lastChecked": "2026-11-27"
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "SOMA",
@@ -2844,7 +2844,7 @@
    ],
    "calendar": "https://www.vividseats.com/the-casbah-san-diego-tickets/venue/291",
    "how": "vividseats venue page WebFetch page 1 lists 25 shows to Jan 18 2027 with from-prices; page 2 not fetched (no search-result URL); casbahsd.com not tried",
-   "listed": 37,
+   "listed": 36,
    "recurring": 0,
    "lastChecked": "2026-11-28"
   },
@@ -2857,7 +2857,7 @@
    ],
    "calendar": "https://www.theoldglobe.org/whats-on/",
    "how": "broadwayworld Old Globe page lists only past shows through 11/21; tickpick shows Holy Moses 5/26. No new dated shows found; Grinch/Scrooge dates unconfirmed.",
-   "listed": 3,
+   "listed": 5,
    "recurring": 0,
    "lastChecked": "2026-11-28"
   },
@@ -2884,7 +2884,7 @@
    ],
    "calendar": "https://songkick.com/venues/493071-viejas-arena-at-aztec-bowl-san-diego-state-university",
    "how": "ticketmaster venue page fetched but showed stale 2025-26 sports only; no concert changes confirmed",
-   "listed": 11,
+   "listed": 10,
    "recurring": 0,
    "lastChecked": "2026-11-27"
   },
@@ -3010,10 +3010,10 @@
     "sound"
    ],
    "calendar": null,
-   "how": "eventbrite search gave no Looma-specific page",
+   "how": "eventbrite/humanitix sound-bath searches gave no Looma-specific page",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": "2026-11-19"
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "Pacific Amphitheatre",
@@ -3088,11 +3088,11 @@
    "kinds": [
     "club"
    ],
-   "calendar": "https://www.ticketfairy.com/events-in-san-diego/spin-nightclub",
-   "how": "ticketfairy venue page for Spin Nightclub (San Diego) lists one upcoming show",
+   "calendar": "https://songkick.com/venues/4366611-spin-nightclub",
+   "how": "songkick venue page lists only Mashbit 2026-12-11; ticketfairy/tixel pages not fetched; only technoairlines (disallowed) turned up for that date",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": "2026-11-26"
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "The Continental Room & Programme Skate & Sound (Fullerton)",
@@ -3179,10 +3179,10 @@
     "concert"
    ],
    "calendar": "https://genghiscohen.com/",
-   "how": "Added 2026-12-01, not swept yet. Still open is UNCONFIRMED: newest listings found were 2025. Confirm on the official site before adding any show; if nothing current, set listed 0 and say so.",
+   "how": "Search returned only old songkick/jambase/bandsintown (2022-2025); no current listings found, still open UNCONFIRMED; listed 0",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": null
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "Permanent Records Roadhouse",
@@ -3194,7 +3194,7 @@
     "club"
    ],
    "calendar": "https://dice.fm/venue/permanent-records-roadhouse-olyg",
-   "how": "Added 2026-12-01, not swept yet. Cypress Park bar + record store, ~100 cap. Tickets on DICE; also permanentrecordsla.com.",
+   "how": "fetch blocked 2026-12-01; DICE venue page fetch failed (client_error); search showed event pages (Scarlet Rae 12/5, Jackson and the Janks 12/14, L",
    "listed": 0,
    "recurring": 0,
    "lastChecked": null
@@ -3207,10 +3207,10 @@
     "concert"
    ],
    "calendar": "https://thesmell.org/",
-   "how": "Added 2026-12-01, not swept yet. All-ages, alcohol-free DIY venue in DTLA; mostly $5-15 at the door. Official site is the calendar.",
+   "how": "Search returned only songkick/bandsintown/old articles; no official calendar or ticket-seller page surfaced.",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": null
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "Cal State Fullerton Clayes Performing Arts Center",
@@ -3221,11 +3221,11 @@
     "concert",
     "dance"
    ],
-   "calendar": "https://www.fullerton.edu/arts/events",
-   "how": "Added 2026-12-01, not swept yet. College of the Arts calendar; tickets on artstickets.fullerton.edu. Meng Concert Hall, Little Theatre, Recital Hall.",
+   "calendar": "https://artstickets.fullerton.edu",
+   "how": "search returned only old (2025) artstickets event pages; no current season found",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": null
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "DiPiazza's",
@@ -3236,10 +3236,10 @@
     "openmic"
    ],
    "calendar": "https://dipiazzas.com/",
-   "how": "Added 2026-12-01, not swept yet. 5205 E Pacific Coast Hwy. Local bands, jazz jams, Tuesday open mic (Eventbrite). Age limits vary by show.",
+   "how": "songkick venue page (via search) shows 0 upcoming, last past show 2026-11-28; official site not fetched; recheck",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": null
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "Great Park Live",
@@ -3249,11 +3249,11 @@
     "concert",
     "festival"
    ],
-   "calendar": "https://www.greatparklive.com/",
-   "how": "Added 2026-12-01, not swept yet. Outdoor amphitheater at the Great Park (former FivePoint Amphitheatre site). Pacific Symphony SummerFest plays here. City of Irvine also lists shows.",
+   "calendar": "https://www.pacificsymphony.org/great-park-live",
+   "how": "Pacific Symphony page fetched: no dated 2027 shows/times (only Joyce Yang Plays Grieg undated); 2027 lineup not confirmed",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": null
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "Sawdust Art Festival",
@@ -3263,11 +3263,11 @@
     "art",
     "festival"
    ],
-   "calendar": "https://sawdustartfestival.org/",
-   "how": "Added 2026-12-01, not swept yet. Summer festival (2026: June 26-Sept 6) and Winter Fantasy (listings say Nov 20-Dec 20 2026, Fri-Sun 11-7, not yet seen on the official page). 935 Laguna Canyon Rd.",
+   "calendar": "https://sawdustartfestival.org/festivals/winter/",
+   "how": "Search only; found just a 2025 Winter Fantasy listing (Nov 21 2025, 11 AM); no 2026 dates confirmed on official page",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": null
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "UC Irvine Claire Trevor School of the Arts",
@@ -3280,10 +3280,10 @@
     "dance"
    ],
    "calendar": "https://www.arts.uci.edu/calendar",
-   "how": "Added 2026-12-01, not swept yet. Student/faculty theater, dance, music and Beall Center shows; many free or cheap. Venues: Claire Trevor Theatre, Winifred Smith Hall, Irvine Barclay.",
+   "how": "arts.uci.edu Dance category page showed only events to Feb 2026 (stale); search for the calendar month pages next run",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": null
+   "lastChecked": "2026-12-01"
   }
  ],
  "sources": [
@@ -3302,8 +3302,8 @@
   {
    "name": "DICE: Los Angeles",
    "calendar": "https://dice.fm/browse/losangeles-5982e13c613de866017c3e3a",
-   "how": "Platform sweep (see scripts/refresh-extra.md). Use it to FIND shows; confirm each on the ticket seller's event page or the venue's own page. Strong on indie, club and DIY nights; a DICE event page counts as the ticket seller.",
-   "lastChecked": null
+   "how": "Platform sweep (see scripts/refresh-extra.md). Use it to FIND shows; confirm each on the ticket seller's event page or the venue's own page. Strong on indie, club and DIY nights; a DICE event page counts as the ticket seller. || 12/01: 0 added; dice.fm browse pages refused by WebFetch, try search for individual DICE event pages",
+   "lastChecked": "2026-12-01"
   },
   {
    "name": "Resident Advisor: Los Angeles",
