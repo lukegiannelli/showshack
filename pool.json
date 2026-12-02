@@ -31,7 +31,53 @@
 "lat": 33.66509,
 "lon": -117.8644,
 "geo": "amenity",
-"a": "4251 MacArthur Blvd"
+"a": "4251 MacArthur Blvd",
+"gid": "ChIJhwM6t1ne3IARe_H52Wmrhio",
+"h": "Till midnight, 10 PM Mon–Tue, Sun",
+"til": 24.0,
+"hs": "g",
+"wk": [
+[
+0,
+570,
+1320
+],
+[
+1,
+660,
+1320
+],
+[
+2,
+660,
+1320
+],
+[
+3,
+660,
+1440
+],
+[
+4,
+660,
+1440
+],
+[
+5,
+660,
+1440
+],
+[
+6,
+720,
+1440
+]
+],
+"gp": [
+10,
+40
+],
+"hu": "2026-12-02"
 },
 {
 "n": "CueZone Billiards & Snooker Club",
@@ -193,7 +239,9 @@
 "lat": 33.77381,
 "lon": -117.97816,
 "geo": "place",
-"a": "8851 Garden Grove Blvd"
+"a": "8851 Garden Grove Blvd",
+"hu": "2026-12-02",
+"gmiss": 1
 },
 {
 "n": "Billiards Phi Hong",
@@ -246,7 +294,53 @@
 "lat": 33.71284,
 "lon": -117.86732,
 "geo": "amenity",
-"a": "2531 S Main St"
+"a": "2531 S Main St",
+"gid": "ChIJJU5OLvnZ3IARF8p98J2_7uY",
+"h": "Till 2 AM, midnight Sat",
+"til": 26.0,
+"hs": "g",
+"wk": [
+[
+0,
+600,
+1560
+],
+[
+1,
+600,
+1560
+],
+[
+2,
+600,
+1560
+],
+[
+3,
+600,
+1560
+],
+[
+4,
+600,
+1560
+],
+[
+5,
+600,
+1560
+],
+[
+6,
+600,
+1440
+]
+],
+"gp": [
+20,
+30
+],
+"hu": "2026-12-02"
 },
 {
 "n": "Good Times Billiards",
@@ -288,7 +382,9 @@
 "lat": 33.76779,
 "lon": -118.17115,
 "geo": "place",
-"a": "1711 E Broadway"
+"a": "1711 E Broadway",
+"hu": "2026-12-02",
+"gmiss": 1
 },
 {
 "n": "Scratch Billiards",
@@ -1333,7 +1429,53 @@
 "a": "1310 S Euclid St",
 "lat": 33.85903,
 "lon": -117.94171,
-"geo": "place"
+"geo": "place",
+"gid": "ChIJLXSxOxwq3YARoJQdZJMT0pc",
+"h": "Till 2 AM",
+"til": 26.0,
+"hs": "g",
+"wk": [
+[
+0,
+360,
+1560
+],
+[
+1,
+360,
+1560
+],
+[
+2,
+360,
+1560
+],
+[
+3,
+360,
+1560
+],
+[
+4,
+360,
+1560
+],
+[
+5,
+360,
+1560
+],
+[
+6,
+360,
+1560
+]
+],
+"gp": [
+10,
+20
+],
+"hu": "2026-12-02"
 },
 {
 "n": "Titan Bowl & Billiards",
