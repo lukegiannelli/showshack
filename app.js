@@ -737,12 +737,13 @@ budgetIn.addEventListener("keydown",e=>{if(e.key==="Enter")budgetIn.blur();});
 document.getElementById("budgetBar").onclick=()=>{state.kind="starred";state.when="any";document.querySelectorAll("#kindRow .chip").forEach(c=>c.setAttribute("aria-pressed",String(c.id==="kindRow-starred")));document.querySelectorAll("#whenRow .chip").forEach(c=>c.setAttribute("aria-pressed",String(c.id==="whenRow-any")));savePrefs();setView("list");window.scrollTo({top:0,behavior:"smooth"});};
 const drinkSel=document.getElementById("drinkSel");drinkSel.value=String(state.drinks??0);drinkSel.onchange=()=>{state.drinks=+drinkSel.value;savePrefs();render();};
 [mpgIn,gasIn].forEach(i=>i.addEventListener("blur",()=>{costCommit();mpgIn.value=state.mpg;gasIn.value=state.gas.toFixed(2);}));
-/* alerts on starred shows */
-function updateAlertBar(){const bar=document.getElementById("alertBar");
+/* alerts on starred shows: price drops / just on sale. They live on the You tab's bulletin board (you.js), not as a bar
+   on Saved, so each one can be read and dismissed. This only works out the list and tells You it changed. */
+function updateAlertBar(){
   const hits=[...state.events,...state.picks.map(p=>({...p,added:true}))].filter(e=>state.stars.has(skey(e))&&alertOf(e).length&&(e.end||e.start)>=todayStr());
-  if(!hits.length){bar.hidden=true;return;}
-  bar.hidden=false;bar.innerHTML=`${ni("bell")} <span><b>${hits.length} update${hits.length>1?"s":""}</b> on your starred shows: ${hits.slice(0,3).map(e=>esc(e.title)+" ("+alertOf(e).map(a=>a.t).join(", ")+")").join(" · ")}${hits.length>3?" …":""}</span>`;
-  bar.onclick=()=>{state.kind="starred";document.querySelectorAll("#kindRow .chip").forEach(c=>c.setAttribute("aria-pressed",String(c.id==="kindRow-starred")));savePrefs();setView("list");};}
+  const say=(e,a)=>a.c==="sale"?"Just went on sale":"Price "+(a.c==="down"?"dropped":"went up")+": $"+Math.round(e.priceWas)+" → $"+Math.round(e.priceFrom);
+  window.SHACK_BULLETIN=hits.flatMap(e=>alertOf(e).map(a=>({id:skey(e)+"|"+a.t,hid:hid(e),title:e.title,t:say(e,a),c:a.c,start:e.start})));
+  document.dispatchEvent(new Event("shack-bulletin"));}
 /* the map lives in b.js (Leaflet); the old SVG map that used to render here is gone */
 /* Hivemind808 insights (owner only) */
 function median(a){if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;}

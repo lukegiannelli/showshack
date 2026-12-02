@@ -28,7 +28,7 @@ $("bHome").appendChild($("disco"));
 document.querySelector("section.add").insertAdjacentHTML("afterend",`<section class="bplanglobe" id="bPlanGlobe" aria-label="Plan a random night"><div class="bdisco-h"><h2 class="bsec">Spin up a whole night</h2><p></p></div></section>`);
 function placeBall(s){const d=$("disco"),to=s==="budget"?$("bPlanGlobe"):s==="home"?$("bHome"):null;if(!d||!to)return;
   if(d.parentNode!==to)to.appendChild(d);if(window.DISCO)DISCO.set(s==="budget"?"globe":"disco");}
-document.querySelector(".wrap").insertBefore($("budgetBar"),$("alertBar"));
+{const w=document.querySelector(".wrap"),m=$("bMap");w.insertBefore($("budgetBar"),m&&m.parentNode===w?m:null);}
 const bStart=document.createElement("button");bStart.type="button";bStart.className="chip bstart";bStart.textContent="Set your start point for drive times";tools.appendChild(bStart);
 // the start point lives on You now (with the rest of the Plan-a-night settings)
 const goStart=()=>{if(window.SHACK_YOU)SHACK_YOU.open("start");};
@@ -209,7 +209,7 @@ function openFresh(){backTo=null;openIds.clear();cur="fresh";state.view="list";s
   flags.hidden=true;$("bFilt").setAttribute("aria-expanded","false");show("results");}
 function openMine(){backTo=null;openIds.clear();cur="mymusic";state.view="list";state.venue="all";state.kind="mymusic";state.sub=null;state.genre="all";state.when="any";state.surprise=null;
   flags.hidden=true;$("bFilt").setAttribute("aria-expanded","false");show("results");}
-window.BUI={show,goHome,openMine,get screen(){return screen;}};
+window.BUI={show,goHome,openMine,openCard:id=>openCard(id),get screen(){return screen;}};
 function goHome(){backTo=null;const q=$("q");if(q&&q.value){q.value="";state.q="";const c=$("qClear");if(c)c.hidden=true;}state.venue="all";state.kind="all";state.sub=null;state.genre="all";state.view="list";show("home");}
 $("bSavSeg").addEventListener("click",ev=>{const b=ev.target.closest("[data-sv]");if(!b||b.dataset.sv===screen)return;
   const t=document.querySelector(`#bTabs [data-tab="${b.dataset.sv}"]`);if(t)t.click();});

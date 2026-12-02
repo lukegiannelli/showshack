@@ -29,6 +29,7 @@ addEventListener("submit",ev=>{if(navigator.onLine)return;if(!ev.target.closest(
 function youHTML(){const u=C.user,owner=SH.store.raw("shack-owner")==="1";
   return `<div class="btitle byou-title"><h1 id="bYouH">You</h1><p class="byou-hi">${u?`Hey, <span id="bYouName">${E((window.SHACK_ME&&SHACK_ME()||{}).full||"there")}</span>`:"Make the Shack yours"}</p></div>
     ${u?"":`<p class="bset-p byou-lede">Everything works without an account. Sign in (just your email, free) to sync across devices, get reminders and see friends.</p>`}
+    ${bbSec()}
     ${nightsSec()}
     ${recapSec()}
     ${passSec()}
@@ -44,6 +45,25 @@ function youHTML(){const u=C.user,owner=SH.store.raw("shack-owner")==="1";
     </details>
     ${u&&(admin||owner)?`<section class="byou-sec byou-adm"><h3>📊 Owner: Hivemind808 &amp; review</h3>${insHTML()}<div id="bAdm">${admHTML(owner)}</div></section>`:""}
     <div class="bset-acts byou-foot"><button type="button" data-yset>⚙ Settings &amp; your data</button></div><p class="bset-p byou-priv"><a href="privacy.html">Privacy</a></p>`;}
+/* ===== bulletin board: updates on your starred shows (price drops, just on sale), worked out in app.js.
+   Each note stays until you clear it (×); a new change on the same show is a new note. The You tab gets a dot until you have opened You. */
+const BBK="shack-bb-gone",BBS="shack-bb-seen";
+const bbGone=()=>new Set(SH.store.get(BBK,[])||[]);
+const bbItems=()=>{const g=bbGone();return (window.SHACK_BULLETIN||[]).filter(x=>!g.has(x.id));};
+function bbHide(ids){const g=[...bbGone(),...ids];SH.store.set(BBK,[...new Set(g)].slice(-150));bbDot();
+  const sec=$("bYouBB");if(sec)sec.outerHTML=bbSec()||"";}
+function bbDot(){const t=$("bYouTab"),seen=new Set(SH.store.get(BBS,[])||[]);if(t)t.classList.toggle("bdot",bbItems().some(x=>!seen.has(x.id)));}
+function bbSeen(){const xs=bbItems();if(!xs.length)return;SH.store.set(BBS,[...new Set([...(SH.store.get(BBS,[])||[]),...xs.map(x=>x.id)])].slice(-150));bbDot();}
+function bbSec(){const xs=bbItems();if(!xs.length)return "";
+  const d=s=>{const x=new Date(String(s||"").slice(0,10)+"T12:00");return isNaN(x)?"":x.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});};
+  return `<section class="byou-sec bbb" id="bYouBB" aria-labelledby="bYouBBH"><div class="bbb-h"><h3 id="bYouBBH">📌 Bulletin board</h3>${xs.length>1?`<button type="button" class="bbb-all" data-bb-all>Clear all</button>`:""}</div>
+    <ul class="bbb-list">${xs.map(x=>`<li class="bbb-note bbb-${E(x.c)}"><button type="button" class="bbb-go" data-bb-go="${E(x.hid)}"><b>${E(x.title)}</b><span>${E(x.t)}${x.start?` · ${E(d(x.start))}`:""}</span></button><button type="button" class="bbb-x" data-bb-x="${E(x.id)}" aria-label="Clear this note about ${E(x.title)}">×</button></li>`).join("")}</ul></section>`;}
+document.addEventListener("shack-bulletin",()=>{const d=$("bYou");if(d&&d.open){const sec=$("bYouBB"),h=bbSec();if(sec)sec.outerHTML=h;else if(h)redrawYou();bbSeen();}bbDot();});
+document.addEventListener("click",ev=>{
+  const x=ev.target.closest("[data-bb-x]");if(x){bbHide([x.dataset.bbX]);return;}
+  if(ev.target.closest("[data-bb-all]")){bbHide(bbItems().map(i=>i.id));return;}
+  const go=ev.target.closest("[data-bb-go]");if(go){const id=go.dataset.bbGo,t=document.querySelector('#bTabs [data-tab="saved"]');if(t)t.click();
+    if(window.BUI&&BUI.openCard)setTimeout(()=>BUI.openCard(id),80);}});
 // Nights out: "5 planned · 3 played", plus ONE question about your latest past night you haven't answered (last 2 weeks)
 const isoDay=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function nightStats(){const L=window.NIGHT&&NIGHT.nlog?NIGHT.nlog():{},xs=Object.values(L),m=isoDay(new Date()).slice(0,7);
@@ -100,7 +120,7 @@ function mountPlan(d){const h=d.querySelector("#bYouPlan");if(h)planEls().forEac
 function paintYou(d){parkPlan();d.querySelector(".binfo-in").innerHTML=youHTML();mountPlan(d);}
 // the budget bar opens your starred shows: leave You for Saved
 document.addEventListener("click",ev=>{if(ev.target.closest("#bYou #budgetBar"))setTimeout(()=>{const t=document.querySelector('#bTabs [data-tab="saved"]');if(t)t.click();},0);});
-function openYou(focus){const d=youPage();paintYou(d);
+function openYou(focus){const d=youPage();paintYou(d);bbSeen();
   if(!d.open){const cur=document.querySelector("#bTabs [data-tab][aria-current]");d._prev=cur?cur.dataset.tab:"";d._y=window.scrollY;
     document.querySelectorAll("#bTabs [aria-current]").forEach(b=>b.removeAttribute("aria-current"));const t=$("bYouTab");if(t)t.setAttribute("aria-current","page");
     document.documentElement.classList.add("b-you");d.show();}
@@ -121,6 +141,7 @@ window.SHACK_YOU={open:openYou};
 // bottom tab + header gear → You / Settings
 const tabs=$("bTabs");
 if(tabs&&!$("bYouTab")){tabs.insertAdjacentHTML("beforeend",`<button type="button" id="bYouTab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>You</button>`);}
+bbDot();
 document.addEventListener("click",ev=>{
   if(ev.target.closest("#bYouTab,[data-yopen]")){ev.preventDefault();ev.stopPropagation();openYou();return;}
   if(ev.target.closest("[data-ypass]")){ev.preventDefault();ev.stopPropagation();openYou("pass");return;}
