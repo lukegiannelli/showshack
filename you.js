@@ -46,13 +46,13 @@ function youHTML(){const u=C.user,owner=SH.store.raw("shack-owner")==="1";
     ${u&&(admin||owner)?`<section class="byou-sec byou-adm"><h3>📊 Owner: Hivemind808 &amp; review</h3>${insHTML()}<div id="bAdm">${admHTML(owner)}</div></section>`:""}
     <div class="bset-acts byou-foot"><button type="button" data-yset>⚙ Settings &amp; your data</button></div><p class="bset-p byou-priv"><a href="privacy.html">Privacy</a></p>`;}
 /* ===== bulletin board: updates on your starred shows (price drops, just on sale), worked out in app.js.
-   Each note stays until you clear it (×); a new change on the same show is a new note. The You tab gets a dot until you have opened You. */
+   Each note stays until you clear it (×); a new change on the same show is a new note. The You tab gets a dot for an unseen price drop (not price rises or on-sale notes) until you open You. */
 const BBK="shack-bb-gone",BBS="shack-bb-seen";
 const bbGone=()=>new Set(SH.store.get(BBK,[])||[]);
 const bbItems=()=>{const g=bbGone();return (window.SHACK_BULLETIN||[]).filter(x=>!g.has(x.id));};
 function bbHide(ids){const g=[...bbGone(),...ids];SH.store.set(BBK,[...new Set(g)].slice(-150));bbDot();
   const sec=$("bYouBB");if(sec)sec.outerHTML=bbSec()||"";}
-function bbDot(){const t=$("bYouTab"),seen=new Set(SH.store.get(BBS,[])||[]);if(t)t.classList.toggle("bdot",bbItems().some(x=>!seen.has(x.id)));}
+function bbDot(){const t=$("bYouTab"),seen=new Set(SH.store.get(BBS,[])||[]);if(t)t.classList.toggle("bdot",bbItems().some(x=>x.c==="down"&&!seen.has(x.id)));}
 function bbSeen(){const xs=bbItems();if(!xs.length)return;SH.store.set(BBS,[...new Set([...(SH.store.get(BBS,[])||[]),...xs.map(x=>x.id)])].slice(-150));bbDot();}
 function bbSec(){const xs=bbItems();if(!xs.length)return "";
   const d=s=>{const x=new Date(String(s||"").slice(0,10)+"T12:00");return isNaN(x)?"":x.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});};
