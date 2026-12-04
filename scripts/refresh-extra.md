@@ -96,6 +96,9 @@ The "Ticketmaster prices" GitHub Action also adds shows we're missing at venues 
 - Before you add a show, look for a `tm-auto` show at the same venue on the same date. If there is one, it's the same
   night: update that entry (title, time, price, url to the official event page) instead of adding a second one.
   Keep its `id`, `src` and `tmId`.
+- Exception: comedy clubs' early + late sets. The Ticketmaster job can add a late set (same headliner, start time
+  an hour or more apart) on a night we already list. Two shows with different times are two shows: match on time
+  too, and never merge one set into the other.
 - If the venue's own calendar doesn't have a `tm-auto` show (and the date is within the next 60 days), it may be a
   private or rental event. Leave it, but mention it in your note so Luke can check.
 

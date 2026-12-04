@@ -148,7 +148,18 @@ def fetch_all():
 # venue (so a show we have under a different title can't be added twice), one show per venue per night, music, comedy
 # and theater only, no parking/VIP/package listings. Added shows carry "src": "tm-auto" and "tmId"; the daily refresh
 # updates them instead of adding its own copy (scripts/refresh-extra.md).
-ADD_MAX, ADD_PER_VENUE = 60, 10   # per run; it runs every morning, so the backlog fills in over a few days
+ADD_MAX, ADD_PER_VENUE = 120, 20   # per run; it runs every morning, so the backlog fills in over a few days
+# Comedy clubs run early + late sets. A night we already list can get a second comedy show from Ticketmaster only when
+# its start is at least SET_GAP minutes from every show we list there that night, and all of those have a known time.
+SET_GAP = 60
+CLOCK_RE = re.compile(r"(\d{1,2})(?::(\d\d))?\s*([ap])\.?\s?m\b", re.I)
+def minutes(s):
+    """'9:30 PM' -> 1290. With 'Doors 7 PM · show 8 PM' the last time (the show) wins. None when there's no clock time."""
+    ms = CLOCK_RE.findall(str(s or ""))
+    if not ms:
+        return None
+    h, m, ap = ms[-1]
+    return (int(h) % 12 + (12 if ap.lower() == "p" else 0)) * 60 + int(m or 0)
 JUNK = re.compile(r"\b(parking|vip|packages?|upgrades?|add[- ]?ons?|gift ?cards?|vouchers?|tailgate|suites?|premium seat|"
                   r"club access|lounge access|camping|shuttle|lockers?|season pass|meet ?(and|&) ?greets?|soundcheck|merch|"
                   r"fast ?lane|early entry|cabanas?)\b", re.I)
@@ -228,9 +239,18 @@ def add_missing(data, tm, today):
         if not mine:
             continue
         (vname, vcity), v = max(mine, key=lambda x: x[1]["n"])
-        if (norm(vname), d) in taken or per_venue.get(vname, 0) >= ADD_PER_VENUE:
+        if per_venue.get(vname, 0) >= ADD_PER_VENUE:
             continue
-        if any(title_ok(o, t) for o in by_date.get(d, [])):   # same show listed under another venue name
+        second = False
+        if (norm(vname), d) in taken:   # we list something there that night: only a separate comedy set gets in
+            night = [o for o in by_date.get(d, []) if norm(o.get("venue")) == norm(vname)]
+            tmin = minutes(clock(t.get("time") or ""))
+            ours = [minutes(o.get("time")) for o in night]
+            if k != "comedy" or tmin is None or not night or None in ours or any(abs(m - tmin) < SET_GAP for m in ours):
+                continue
+            second = True
+        # same show listed under another venue name (a second set's own early show at this venue doesn't count)
+        if any(title_ok(o, t) for o in by_date.get(d, []) if not (second and norm(o.get("venue")) == norm(vname))):
             continue
         title = t["name"].strip()
         artists = ", ".join(a for a in t["artists"] if norm(a) != norm(title)) or None
