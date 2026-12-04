@@ -58,6 +58,36 @@ Every show card says "✓ Listing checked <date>" from the show's `updatedAt`, a
 - For the community kinds (dance, contact, sound, drum, social, art, volunteer, openmic), set `updatedAt` to today only
   when you saw the listing itself today.
 
+## Weak spots: keep the list honest (every run)
+
+Added Dec 4, 2026 after an audit. These override anything softer in the main prompt.
+
+- **`lastChecked` means "read today", nothing else.** Set a venue's `lastChecked` to today only if an agent actually
+  read its calendar or a ticket seller's page for it this run. A venue that wasn't searched, ran out of tool calls,
+  or only got a search with no page read keeps its old `lastChecked`, and its `how` starts with
+  "not reached <today>". That way tomorrow's run picks it up first. (Dec 4: Yogalution, Enjoy Yoga and a Costa Mesa
+  studio were skipped but marked checked.) FINISH line: "N read, M blocked, K not reached".
+- **Shows that vanished.** For each venue read today, list its upcoming shows in the next 60 days that the calendar no
+  longer shows and that have no `tmId` / `priceSrc` "ticketmaster". Do one WebSearch per show (at most 5 a run). If
+  an official or ticket-seller page still has it, set `updatedAt` to today. If not, don't delete it: put it in the
+  note for Luke as "possibly cancelled: <title>, <venue>, <date>".
+- **Price "to" with "from".** When you change `priceFrom`, also look at `priceTo`: if it's now lower than
+  `priceFrom`, set it to null (or the new highest price if you saw one). The tidy step fixes leftovers, but don't
+  make them.
+- **Resale outliers.** Gametime and other resale "from" prices over $300 at a room under ~1,500 capacity (clubs,
+  comedy clubs, small theaters) usually mean the show is sold out at face value. Don't write the price; put it in the
+  note, and set `status` "sold out" only if the official page says so.
+- **Google-search links (about 3 tool calls).** About 70 upcoming shows link to a Google search (the URL RULE
+  fallback). Each run, replace up to 10 of them, nearest date first, with the official or ticket-seller event page
+  from a WebSearch result. If none exists, leave the Google link.
+- **Missing prices (about 4 tool calls).** About 1,200 upcoming shows have no price. Each run, fill up to 20 in the
+  next 30 days, nearest first, Orange County first, using the same price rules (seller's number, never invented).
+- In the FINISH line, add "W weak spots fixed" (links + prices + vanished shows checked).
+
+The Ticketmaster job also runs `scripts/tidy.py` after every refresh. It merges same-night duplicates (one copy with
+no time or only "Doors"), swaps banned-site links for the Google fallback, clears prices taken from banned sites, and
+drops backwards "to" prices. So never re-add a show it merged.
+
 ## Shows the Ticketmaster job added (every run)
 
 The "Ticketmaster prices" GitHub Action also adds shows we're missing at venues we already list. Those carry
