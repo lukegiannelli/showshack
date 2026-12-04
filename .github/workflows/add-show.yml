@@ -5,12 +5,14 @@ on:
 permissions:
   contents: write
   issues: write
-concurrency: { group: events-json, cancel-in-progress: false }
 jobs:
   add:
     # Only the repo owner's issues labeled add-show get published.
     if: github.event.issue.user.login == github.repository_owner && (startsWith(github.event.issue.title, 'Add:') || contains(github.event.issue.labels.*.name, 'add-show'))
     runs-on: ubuntu-latest
+    # Job-level, not workflow-level: a run whose job is skipped (bot commits, other issues) never joins the queue,
+    # so it can't push out a real run that's waiting there (that's how geocoder runs got cancelled).
+    concurrency: { group: events-json, cancel-in-progress: false }
     steps:
       - uses: actions/checkout@v4
         with: { ssh-key: "${{ secrets.BOT_DEPLOY_KEY }}" }   # deploy key: can push past the main ruleset

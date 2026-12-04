@@ -10,12 +10,14 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: { group: events-json, cancel-in-progress: false }
 jobs:
   prices:
     # Bot commits (show-shack-bot) don't start push-triggered jobs, so jobs can't trigger each other in a loop.
     if: github.event_name != 'push' || github.event.head_commit.author.name != 'show-shack-bot'
     runs-on: ubuntu-latest
+    # Job-level, not workflow-level: a run whose job is skipped (bot commits, other issues) never joins the queue,
+    # so it can't push out a real run that's waiting there (that's how geocoder runs got cancelled).
+    concurrency: { group: events-json, cancel-in-progress: false }
     env:
       TZ: America/Los_Angeles
       TM_API_KEY: ${{ secrets.TM_API_KEY }}
@@ -30,9 +32,11 @@ jobs:
           for i in 1 2 3 4; do
             git fetch -q origin main && git reset -q --hard origin/main
             python3 scripts/tm_prices.py events.json
+            TIDY=$(python3 scripts/tidy.py events.json)   # duplicates + banned sources (see the script's header)
+            echo "$TIDY"
             git diff --quiet events.json && { echo "No price changes."; exit 0; }
             git add events.json
-            git commit -q -m "Ticketmaster prices: $(python3 -c "import json;print(json.load(open('events.json')).get('tmNote',''))")"
+            git commit -q -m "Ticketmaster prices: $(python3 -c "import json;print(json.load(open('events.json')).get('tmNote',''))") · $TIDY"
             git push origin HEAD:main && exit 0
             sleep 10
           done

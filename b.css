@@ -4,12 +4,11 @@
 .ui-b .controls,.ui-b .shack-meta{display:none!important}
 
 /* which blocks each screen shows */
-.ui-b header,.ui-b #getApp,.ui-b #songCredit,.ui-b #bHome,.ui-b #list,.ui-b .start,.ui-b .add,.ui-b #budgetBar,.ui-b #alertBar{display:none!important}
+.ui-b header,.ui-b #getApp,.ui-b #songCredit,.ui-b #bHome,.ui-b #list,.ui-b .start,.ui-b .add,.ui-b #budgetBar{display:none!important}
 .ui-b.b-home header{display:flex!important}
 .ui-b.b-home #getApp:not([hidden]),.ui-b.b-home #songCredit:not([hidden]){display:flex!important}
 .ui-b.b-home #songCredit:not([hidden]){display:block!important}
 .ui-b.b-home #bHome{display:flex!important}
-.ui-b.b-saved #alertBar:not([hidden]){display:block!important}
 .ui-b.b-results #list,.ui-b.b-saved #list,.ui-b.b-venues #list{display:block!important}
 .ui-b.b-map #bMap{display:flex!important}
 /* the Plan-a-night water box and the monthly budget bar live on You, under the passport (you.js moves them there) */
@@ -131,7 +130,7 @@
 .ui-b .bfc-f,.ui-b .bfc-b{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:16px;overflow:hidden}
 .ui-b .bfc-b{transform:rotateY(180deg);background:var(--surface);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior:contain}
 .ui-b .bfc.on .bfc-f,.ui-b .bfc:not(.on) .bfc-b{pointer-events:none}
-.ui-b .bfc-f{cursor:pointer}
+.ui-b .bfc-f{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ui-b .bfc-f article.card{height:100%;margin:0}
 .ui-b .bfc-f article.card .flip,.ui-b .bfc-f article.card .face.front{height:100%}
 .ui-b .bfc-f .face.back,.ui-b .bfc-f .links,.ui-b .bfc-f .listenmenu,.ui-b .bfc-f .flipbar,.ui-b .bfc-f .body .note,.ui-b .bfc-f .body .tags,.ui-b .bfc-f .addcal,.ui-b .bfc-f .bmore,.ui-b .bfc-f .row{display:none!important}
@@ -908,3 +907,15 @@ html.b-you .wrap{display:none}
 .bset-theme button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:600 13.5px var(--body);cursor:pointer}
 .bset-theme button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:transparent}
 .bso-claim .blink{padding:0;min-height:0;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+/* You: bulletin board. Updates on starred shows, each one tappable (opens the show) and clearable (×) */
+.bbb-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bbb-h h3{margin:0}
+.bbb-all{border:0;background:none;color:inherit;opacity:.75;font:600 13px var(--body);padding:8px 4px;cursor:pointer}
+.bbb-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bbb-note{display:flex;align-items:stretch;border-radius:12px;background:rgba(255,255,255,.06);border-left:3px solid #FFC66B}
+.bbb-note.bbb-down{border-left-color:#7EE0B8}.bbb-note.bbb-up{border-left-color:#FF8AAE}
+.bbb-go{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.bbb-go b{font:700 14.5px var(--body);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bbb-go span{font:600 12.5px var(--mono);opacity:.85}
+.bbb-x{flex:none;width:44px;border:0;background:none;color:inherit;opacity:.7;font:400 22px/1 var(--body);cursor:pointer;border-radius:0 12px 12px 0}
+.bbb-x:hover{opacity:1}

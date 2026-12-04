@@ -267,7 +267,7 @@ def main():
     today = datetime.now(timezone.utc).astimezone().date()
     today_s = today.isoformat()
     fresh_cut = (today - timedelta(days=FRESH_DAYS)).isoformat()
-    matched = priced = changed = cancelled = dated = timed = 0
+    matched = priced = changed = cancelled = dated = timed = genred = 0
     for ev in data.get("events", []):
         if ev.get("url"):
             ev["url"] = clean_url(ev["url"])
@@ -288,6 +288,12 @@ def main():
                 c = clock(next(iter(ts)))
                 if c:
                     ev["time"], ev["timeSrc"] = c, "ticketmaster"; timed += 1
+        # missing genres on a music show: fill them from Ticketmaster's own genre label (same map as added shows).
+        # Never replaces genres we already have. Powers the genre chips and "Because you're into...".
+        if ev.get("kind") in ("concert", "club", "festival") and not ev.get("genres"):
+            gs = sorted({g for t in cands for key, g in GENRE if key in (t.get("genre", "") + " " + t.get("sub", "")).lower()})
+            if gs:
+                ev["genres"] = gs; genred += 1
         sale0 = min((t["sale0"] for t in cands if t.get("sale0")), default=None)
         if sale0 and (not ev.get("announcedAt") or sale0 < ev["announcedAt"]):
             ev["announcedAt"] = sale0   # powers "Just announced" (scripts/firstseen.py)
@@ -338,7 +344,7 @@ def main():
             ev.pop("presaleAt")
     added = add_missing(data, tm, today)
     note = (f"Ticketmaster: {len(tm)} listings checked, {matched} matched, {priced} priced, {changed} price moves, "
-            f"{cancelled} cancelled, {dated} on-sale dates fixed, {timed} missing times filled, {added} added.")
+            f"{cancelled} cancelled, {dated} on-sale dates fixed, {timed} missing times filled, {genred} genres filled, {added} added.")
     data["tmNote"], data["tmRun"] = note, datetime.now(timezone.utc).isoformat(timespec="seconds")
     n_before = len(data.get("events", []))
     s = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
