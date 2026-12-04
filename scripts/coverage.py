@@ -7,6 +7,8 @@ Needs the repo secret TM_API_KEY (the same one the price check uses). Without it
 Usage: python3 scripts/coverage.py events.json coverage.json
 """
 import json, os, re, sys, time, urllib.parse, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tm_prices import JUNK   # same add-on filter the Ticketmaster job uses
 from datetime import date, datetime, timedelta, timezone
 
 KEY = os.environ.get("TM_API_KEY", "").strip()
@@ -55,11 +57,15 @@ def main():
         if not match:
             continue
         time.sleep(0.3)
-        r = get("events.json", {"venueId": match["id"], "startDateTime": start_s, "endDateTime": end_s, "size": 1})
-        tm = (((r or {}).get("page") or {}).get("totalElements")) or 0
+        # real shows only: parking, VIP, packages and other add-ons are listed as their own "events" on Ticketmaster
+        r = get("events.json", {"venueId": match["id"], "startDateTime": start_s, "endDateTime": end_s, "size": 200})
+        items = (((r or {}).get("_embedded") or {}).get("events")) or []
+        total = (((r or {}).get("page") or {}).get("totalElements")) or 0
+        extras = sum(1 for x in items if JUNK.search(x.get("name") or ""))
+        tm = len(items) - extras if total <= len(items) else total - extras   # >200: the add-ons beyond page 1 aren't seen
         checked += 1
         if tm - ours >= 3 and tm >= ours * 1.5:
-            gaps.append({"venue": venue, "city": city, "ours": ours, "tm": tm})
+            gaps.append({"venue": venue, "city": city, "ours": ours, "tm": tm, "addons": extras})
     gaps.sort(key=lambda g: -(g["tm"] - g["ours"]))
     json.dump({"checked": today.isoformat(), "venues": checked, "gaps": gaps}, open(out, "w", encoding="utf-8"), separators=(",", ":"))
     print(f"Checked {checked} venues; {len(gaps)} look short.")
