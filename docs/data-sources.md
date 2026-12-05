@@ -17,7 +17,7 @@ ticket links are the goal once there are real users (see the pinned issue), clea
 | **Google Routes API** (`google.js`, drive times) | Drive time between stops | 🟡 Possible non-Google-map restriction (confirmed for Directions/Distance Matrix in older terms; not confirmed for Routes) | 🟡 Same | Check the current Routes terms; the OSRM fallback already exists |
 | **OpenStreetMap** (map tiles, `osm_pool.py`, Overpass, Nominatim) | The map, spots and places, geocoding a start point | 🟢 Commercial use allowed under **ODbL** with attribution. The map already shows "© OpenStreetMap contributors" | 🟢 Same | Keep attribution. Data we build from OSM (in a public repo) must stay under ODbL. Nominatim: user-triggered and moderate only, no bulk; the free tile server has its own usage policy |
 | **OSRM demo server** (fallback drive times) | Drive time when Google isn't used | 🟡 A community demo server, not meant for heavy production use (policy not confirmed) | 🟡 | Fine at tiny scale; move to a paid router if traffic grows |
-| **Open-Meteo** (weather on outdoor shows and nights) | Forecast | 🟢 Free API is **non-commercial only**, data under CC BY 4.0 (needs attribution) | 🔴 **Commercial use requires a paid plan** | Before earning: switch to the **US National Weather Service API** (public, free, commercial OK) or buy an Open-Meteo plan. Add "Weather: Open-Meteo" credit now |
+| **US National Weather Service** (api.weather.gov, since Dec 5, 2026) | Forecast for outdoor shows and nights | 🟢 US government data, public domain, free | 🟢 Commercial use fine | Done: replaced Open-Meteo, whose free plan is non-commercial |
 | **TheAudioDB** (`scripts/logos.py`, artist logos) | Logos on concert cards | 🟡 Sources disagree on commercial use; the logos themselves are artists' trademarks and artwork, uploaded by the community | 🔴 Unclear | Before earning: get written OK from TheAudioDB **or** drop logos (cards work without them) |
 | **Instagram** (`scripts/ig_watch.py`, Meta Business Discovery API) | Show announcements from venue / promoter Business accounts, reviewed before anything is added | 🟢 Uses Meta's official API, not scraping | 🟡 Meta Platform Terms apply to commercial use | Read Meta's Platform Terms before earning; keep it as an inbox, not republishing posts |
 | **Groupon** (comedy deals) | Deal titles and prices linked to Groupon | 🟢 Facts plus a link | 🟡 Could become a Groupon affiliate link | Same as other affiliate links: label "paid link" |
@@ -28,7 +28,7 @@ ticket links are the goal once there are real users (see the pinned issue), clea
 ## Before turning on affiliate links (checklist)
 
 1. **Ticketmaster:** join via Impact; read the Developer Terms of Use and the affiliate terms; wrap TM links exactly as required.
-2. **Weather:** switch to the National Weather Service, or pay Open-Meteo.
+2. ~~**Weather:** switch to the National Weather Service~~ Done Dec 5, 2026.
 3. **Artist logos:** written permission from TheAudioDB, or remove logos.
 4. **Google Places / Routes:** confirm storing hours and showing them with an OSM map is allowed; change it if not.
 5. **Scraped sources:** list each site's terms and robots.txt; drop any that forbid automated or commercial use; facts only.
