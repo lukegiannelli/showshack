@@ -9,7 +9,7 @@ Nobody is watching this run, so anything that asks for approval is effectively a
 
 **FETCH RULE — read this before STEP B and copy it word for word into every subagent's prompt.**
 `.claude/settings.json` allowing WebFetch is NOT enough. WebFetch only works without a prompt on a URL that appeared
-in a WebSearch result *in that same agent's own context*. A URL taken from a file, from venue-sources.json, or typed
+in a WebSearch result *in that same agent's own context*. A URL taken from a file, from venue-sources.json, from a link on a page you fetched (an event list, a calendar), or typed
 into a subagent's prompt fails with `PROVENANCE_REQUIRED` ("permission request not answered in time"). That is why
 every run from Nov 20–23 2026 came back "fetch blocked".
 - For every venue: WebSearch first (e.g. `<venue> <city> calendar events`, `gametime <venue> tickets venue`), then
@@ -239,6 +239,15 @@ Bandsintown, LA Cultural Affairs, OC Parks). Each run:
    they have their own handling.
 2. Same FETCH RULE as above: WebSearch for it (e.g. `dice.fm los angeles events this week`, `ra.co los angeles events`,
    `19hz socal listings`, `culture.lacity.gov events december`), then WebFetch only URLs from those results.
+   **Event pages found on a list page count as "from a file", not from a search.**
+   - On Dec 5 the Eventbrite OC list page loaded, but every event link taken from it was refused. That is a permission
+     prompt nobody answers, so the sweep added 0.
+   - For each event you want from a list page (Eventbrite, DICE, RA, Posh, Tixr, Luma), first WebSearch its exact
+     title plus the platform and city, e.g. `"Sunday Funday Family Style Band" eventbrite Lighthouse`. Then WebFetch the
+     event URL as it appears in **those** results.
+   - If the event page isn't in the results, try one more search wording, then skip it. Never paste a link from the
+     list page into WebFetch.
+   - Budget: this costs one search per event, so pick the up-to-8 best candidates from the list page before searching.
 3. Look at the next 30 days. Add at most **8** shows per run, Orange County first, then LA, then the rest. A show counts only if:
    - it's public and ticketed or free-and-open (no private parties, no "address sent after purchase" unless the area is named),
    - it's a real night out: music, comedy, dance, art, community. Skip webinars, networking mixers, classes, MLM, anything
