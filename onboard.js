@@ -158,5 +158,7 @@ window.SHACK_ONBOARD={open};
 let done=false;try{done=!!SH.store.raw(DONE);}catch(e){}
 // (index.html saves the address before the app tidies it: NIGHT_HASH / SHACK_SEARCH)
 const deep=/^#./.test(window.NIGHT_HASH||location.hash||"")||/[?&](n|night|go|get|by)=/.test(window.SHACK_SEARCH||location.search||"");
-if(window.SHACK_FIRST&&!done&&!deep)setTimeout(()=>{if(!document.querySelector("dialog[open]:modal,#nightView"))open();},700);
+// a modal already open (":modal" isn't understood by older browsers, so fall back to any open dialog)
+const modalOpen=()=>{try{return !!document.querySelector("dialog[open]:modal,#nightView");}catch(e){return !!document.querySelector("dialog[open],#nightView");}};
+if(window.SHACK_FIRST&&!done&&!deep&&!SH.isBot)setTimeout(()=>{if(!modalOpen())open();},700);
 })();

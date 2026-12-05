@@ -14,6 +14,7 @@ const ok = (name, cond, extra) => { console.log(`${cond ? "✓" : "✗"} ${name}
 async function page(br, opts = {}) {
   const ctx = await br.newContext({ viewport: opts.vp || { width: 390, height: 844 }, colorScheme: opts.scheme || "light", serviceWorkers: "block" });
   const p = await ctx.newPage(); p.setDefaultTimeout(10000); p._errs = [];
+  await p.addInitScript(() => { window.SHACK_TEST = 1; });   // be treated as a person, not a bot (core.js SH.isBot)
   p.on("pageerror", e => p._errs.push(e.message));
   await p.route("**/*", r => {
     const u = new URL(r.request().url());
@@ -79,6 +80,12 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
     { const p = await page(br, { hash: "#e-anything" });
       ok("Walkthrough stays out of a shared show link", !(await p.$("dialog.ob[open]")));
       await p.context().close(); }
+    // 2b. a crawler (no SHACK_TEST, automated browser) gets the app without the walkthrough
+    { const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" }); const p = await ctx.newPage(); p.setDefaultTimeout(10000);
+      await p.route("**/*", r => { const u = new URL(r.request().url()); if (u.origin + "/" === BASE) { let f = u.pathname === "/" ? "/index.html" : u.pathname; const fp = path.join(ROOT, decodeURIComponent(f)); return fs.existsSync(fp) ? r.fulfill({ path: fp }) : r.fulfill({ status: 404, body: "" }); } return /supabase\.co/.test(u.host) ? r.fulfill({ json: [] }) : r.abort(); });
+      await p.goto(BASE, { waitUntil: "commit" }); await p.waitForFunction(() => document.readyState === "complete").catch(() => {}); await p.waitForTimeout(1500);
+      ok("Bots and crawlers don't get the walkthrough", !(await p.$("dialog.ob[open]")) && (await p.evaluate(() => SH.isBot)));
+      await ctx.close(); }
     // 3. You page + privacy link
     { const p = await page(br, { init: returning });
       await p.click("#bYouTab"); await p.waitForTimeout(800);

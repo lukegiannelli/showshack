@@ -109,9 +109,9 @@ SH.cal={
   const ver=()=>{const m=[...document.scripts].map(s=>/\/app\.js\?v=(\d+)/.exec(s.src)).find(Boolean);return m?"app"+m[1]:"";};
   const page=()=>{if(document.documentElement.classList.contains("b-you"))return "you";const t=document.querySelector("#bTabs [data-tab][aria-current]");return t?t.dataset.tab:"";};
   const short=(u)=>String(u||"").replace(location.origin+location.pathname.replace(/[^/]*$/,""),"").replace(/\?.*$/,"").slice(0,200);
-  function report(msg,src,line){msg=String(msg||"").trim().slice(0,300);
+  function report(msg,src,line){msg=String(msg||"").trim().slice(0,300);if(SH.isBot)return;
     if(!msg||n>=5||!navigator.onLine||!live())return;
-    if(/^Script error\.?$|ResizeObserver loop|extension:\/\/|^Load failed$|^Failed to fetch$|NetworkError|AbortError/i.test(msg+" "+(src||"")))return;   // noise we can't act on
+    if(/^(uncaught )?script error\.?$|^(typeerror: )?(load failed|failed to fetch)$/i.test(msg)||/ResizeObserver loop|extension:\/\/|NetworkError|AbortError/i.test(msg+" "+(src||"")))return;   // (the anchored ones test the message alone)   // noise we can't act on
     if(src&&!/^https?:/.test(src)&&!/\.js/.test(src))return;
     const k=msg+"|"+src+"|"+line;if(sent.has(k))return;sent.add(k);n++;
     try{fetch(SH.sb.url+"/rest/v1/client_errors",{method:"POST",keepalive:true,headers:{apikey:SH.sb.key,"Content-Type":"application/json",Prefer:"return=minimal"},
@@ -143,5 +143,9 @@ SH.cal={
   document.addEventListener("click",ev=>{const b=ev.target.closest("[data-theme-set]");if(b){ev.preventDefault();set(b.dataset.themeSet);}},true);
 })();
 
+// crawlers, link previews and automation: no welcome walkthrough, no usage counts, no error reports (they skewed the
+// first week's numbers). The Chrome 79 one is a fixed user agent several crawlers use; no real browser has run it for years.
+// (window.SHACK_TEST, set by tests/smoke.js, lets the automated tests be treated as a person)
+SH.isBot=(()=>{try{if(window.SHACK_TEST)return false;return !!navigator.webdriver||/bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|headless|Chrome\/79\.0\.3945\.79 /i.test(navigator.userAgent);}catch(e){return false;}})();
 window.SH=SH;
 })();

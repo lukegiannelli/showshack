@@ -2,7 +2,7 @@
    Reuses app.js for data, filters, cards, map, venues, song, disco ball. This file only adds the
    home screen, the results bar, the bottom tabs, and moves a few existing controls into place. */
 (function(){
-if(!window.UI_B)return;
+if(!window.UI_B||typeof state==="undefined")return;   // app.js didn't load (seen once from Googlebot): nothing to lay out
 const $=id=>document.getElementById(id);
 const VIBES=[
   {k:"music",name:"Music & nightlife",c:"#FF6FE0",icon:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'},
