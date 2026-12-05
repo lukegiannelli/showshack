@@ -1,0 +1,37 @@
+name: Instagram inbox
+# Reads recent posts from the accounts in ig-watch.json (Meta Business Discovery API) and lists the ones that mention
+# a date in ig-inbox.json. Never edits events.json: the daily refresh reviews the inbox (scripts/refresh-extra.md).
+# Needs repo secrets IG_USER_ID + IG_TOKEN (docs/instagram.md). Without them it does nothing.
+on:
+  workflow_dispatch:
+  schedule: [{ cron: "52 12 * * *" }]   # ~4:52 AM PT, before the daily refresh reads the inbox
+permissions:
+  contents: write
+concurrency: { group: ig-watch, cancel-in-progress: false }
+jobs:
+  inbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: America/Los_Angeles
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ssh-key: "${{ secrets.BOT_DEPLOY_KEY }}" }
+      - run: python3 scripts/ig_watch.py --selftest
+      - run: |
+          MSG=$(python3 scripts/ig_watch.py); echo "$MSG"
+          [ -f ig-inbox.json ] || exit 0
+          git config user.name "show-shack-bot"
+          git config user.email "show-shack-bot@users.noreply.github.com"
+          cp ig-inbox.json /tmp/ig-inbox.json
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/ig-inbox.json ig-inbox.json
+            git add ig-inbox.json
+            git diff --cached --quiet && { echo "No change."; exit 0; }
+            git commit -q -m "$MSG" && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1

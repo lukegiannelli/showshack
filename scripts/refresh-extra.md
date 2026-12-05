@@ -222,3 +222,20 @@ New venues added on 2026-12-01 (The Smell, Permanent Records Roadhouse, Genghis 
 Live, UCI Claire Trevor, CSUF Clayes) have `lastChecked` null, so the normal venue sweep reads them first. Genghis Cohen
 may have closed: if its official site shows nothing current, set `listed` 0 and say so in `how`. Don't add any show from
 before you've seen it on an official or ticket-seller page.
+
+## Instagram inbox (every run, about 3 tool calls, skip if `ig-inbox.json` is missing or has no items)
+
+`ig-inbox.json` is written each morning by the Instagram workflow (docs/instagram.md): recent posts from the accounts
+in `ig-watch.json` that mention an upcoming date, with the dates, times and price it found in the caption.
+
+- Only look at items with `status` "new" whose `listed` has at least one date set to null (not on the site yet).
+- A post from the **venue's or promoter's own account** counts as an official page for that show. Add it only when
+  the caption itself names the date and the place (the account's `venue`, or a venue named in the caption). Use the
+  post's `permalink` as `url` unless a WebSearch finds a ticket page (Posh, Dice, RA, Eventbrite, the venue's site):
+  then use that and its price. Set `"src": "instagram"`, `note` "Announced on Instagram (@handle)".
+- Times and prices: only what the caption says. "Free before 10" is not a free show: leave `priceFrom` null and put
+  the words in `priceNote`. No time in the caption: `time` empty.
+- Can't tell what/where it is (teaser, recap, "save the date" with no venue): don't add it. Put it in the note for
+  Luke as "IG: @handle <date> <permalink>".
+- Write back each item's `status`: "added", "noted" or "not-a-show", so tomorrow's run skips it.
+- FINISH line: "IG: N added, M noted".

@@ -160,6 +160,14 @@ def minutes(s):
         return None
     h, m, ap = ms[-1]
     return (int(h) % 12 + (12 if ap.lower() == "p" else 0)) * 60 + int(m or 0)
+
+DOORS_RE = re.compile(r"doors?\s*(?:open\s*)?(?:at\s*)?\d{1,2}(?::\d\d)?\s*[ap]\.?\s?m\b", re.I)
+def set_minutes(s):
+    """Every show start in a time: '7:00 PM & 9:30 PM' -> [1140, 1290]; doors times don't count. [] when none.
+    (minutes() alone keeps only the last one, which let the TM job add a '7 PM' set we already list as '7 & 9'.)"""
+    ms = CLOCK_RE.findall(DOORS_RE.sub("", str(s or "")))
+    return [(int(h) % 12 + (12 if ap.lower() == "p" else 0)) * 60 + int(m or 0) for h, m, ap in ms] or \
+        ([minutes(s)] if minutes(s) is not None else [])
 JUNK = re.compile(r"\b(parking|vip|packages?|upgrades?|add[- ]?ons?|gift ?cards?|vouchers?|tailgate|suites?|premium seat|"
                   r"club access|lounge access|camping|shuttle|lockers?|season pass|meet ?(and|&) ?greets?|soundcheck|merch|"
                   r"fast ?lane|early entry|cabanas?)\b", re.I)
@@ -245,8 +253,8 @@ def add_missing(data, tm, today):
         if (norm(vname), d) in taken:   # we list something there that night: only a separate comedy set gets in
             night = [o for o in by_date.get(d, []) if norm(o.get("venue")) == norm(vname)]
             tmin = minutes(clock(t.get("time") or ""))
-            ours = [minutes(o.get("time")) for o in night]
-            if k != "comedy" or tmin is None or not night or None in ours or any(abs(m - tmin) < SET_GAP for m in ours):
+            ours = [set_minutes(o.get("time")) for o in night]
+            if k != "comedy" or tmin is None or not night or [] in ours or any(abs(m - tmin) < SET_GAP for ms in ours for m in ms):
                 continue
             second = True
         # same show listed under another venue name (a second set's own early show at this venue doesn't count)

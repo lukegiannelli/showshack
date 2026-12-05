@@ -1,0 +1,4 @@
+{
+ "about": "Instagram accounts scripts/ig_watch.py reads every morning (Business or Creator accounts only). Add one per line: handle without @, plus the venue/city/kind it usually posts for (venue null for touring promoters). See docs/instagram.md.",
+ "accounts": []
+}
