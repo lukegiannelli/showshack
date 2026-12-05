@@ -47,6 +47,39 @@ every run from Nov 20–23 2026 came back "fetch blocked".
   `priceSrc` "ticketmaster" price with a fee-inclusive one from another site unless it's lower.
 - **Don't guess.** No invented times, prices or coordinates. "Time TBA" and `null` are correct answers.
 
+## 14-day accuracy target (every run, FIRST: before any other extra job)
+
+Set by Luke, Dec 5, 2026. People use the Shack for the next two weeks, so that's where accuracy gets spent.
+
+**The target:**
+- Every show in the **next 14 days** was seen on its official or ticket-seller page in the **last 48 hours**.
+- Each of those shows has a time, a real price (not resale, not missing) and a real link (not a Google search).
+- Shows further out: re-checked at least **weekly**.
+
+**How to run it:**
+1. Run `python3 scripts/accuracy.py --venues 25` at the start. It prints the baseline and the venues with the most
+   misses in the next 14 days, worst first. **Read venue calendars in that order** before the usual rotation.
+   Venues you can't reach go to the end of the line as usual ("not reached").
+2. For each venue read, fix what the page shows for its shows in the next 14 days:
+   - `updatedAt` = today for every show still listed.
+   - Missing time.
+   - Missing price.
+   - Google-search link replaced with the official event page.
+3. **Resale prices** (`priceSrc` gametime, vividseats, stubhub, seatgeek, tickpick):
+   - When the official or primary seller page shows a face price, replace it and set `priceSrc` to that site.
+   - If the official page says sold out, set `status` "sold out" and leave the resale price in `priceNote` only.
+   - If you can't find a face price, keep the resale price. It's better than nothing, but it stays a miss.
+4. Shows in the next 14 days that the official page no longer lists follow the "Shows that vanished" rule. Raise the
+   cap for these to 10 a run.
+5. Budget: up to half of the run's tool calls go here. The other extra jobs share what's left, in their usual order.
+   If the run is short on calls, skip the Sunday/Wednesday/Monday jobs before this one.
+6. Run `python3 scripts/accuracy.py --venues 0` again at the end. Put the line in the FINISH line, e.g.
+   "14-day target: 412/750 on target (55%) · …".
+
+**Rules that still hold:**
+- Don't mark a show checked unless you saw it today. The target only counts if `updatedAt` is honest.
+- The script is read-only. A low number is information, not something to game.
+
 ## Keep "Listing checked" honest (every run, no extra tool calls)
 
 Every show card says "✓ Listing checked <date>" from the show's `updatedAt`, and shows an amber
@@ -68,7 +101,7 @@ Added Dec 4, 2026 after an audit. These override anything softer in the main pro
   "not reached <today>". That way tomorrow's run picks it up first. (Dec 4: Yogalution, Enjoy Yoga and a Costa Mesa
   studio were skipped but marked checked.) FINISH line: "N read, M blocked, K not reached".
 - **Shows that vanished.** For each venue read today, list its upcoming shows in the next 60 days that the calendar no
-  longer shows and that have no `tmId` / `priceSrc` "ticketmaster". Do one WebSearch per show (at most 5 a run). If
+  longer shows and that have no `tmId` / `priceSrc` "ticketmaster". Do one WebSearch per show (at most 5 a run; up to 10 when they fall in the next 14 days, see the 14-day target). If
   an official or ticket-seller page still has it, set `updatedAt` to today. If not, don't delete it: put it in the
   note for Luke as "possibly cancelled: <title>, <venue>, <date>".
 - **Price "to" with "from".** When you change `priceFrom`, also look at `priceTo`: if it's now lower than
