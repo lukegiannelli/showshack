@@ -580,7 +580,7 @@ function cardHtml(e){
     else if(pi.donation) priceHtml='<span class="price">Donation</span><span class="pn">pay what you can</span>';
     else if(pi.none&&e.priceNote) priceHtml=`<span class="price small">${esc(e.priceNote)}</span><span class="pn">no cover listed</span>`;
     else if(pi.none) priceHtml=`<span class="na">Not listed</span><span class="pn">${mic?"ask the venue":"check the link"}</span>`;
-    else if(pi.est) priceHtml=`<span class="price est">≈${$r(pi.lo)}–${$r(pi.hi)}</span><span class="pn">typical · not yet listed</span>`;
+    else if(pi.est) priceHtml=`<span class="price est">≈${$r(pi.lo)}–${$r(pi.hi)}<small class="estl"> est.</small></span><span class="pn">typical · not yet listed</span>`;
     else if(pi.hi!=null&&Math.round(pi.hi)>Math.round(pi.lo)) priceHtml=`<span class="price">${$r(pi.lo)}–${$r(pi.hi)}</span><span class="pn">${e.priceSrc==="ticketmaster"?`≈ ${$r(allIn(e,pi.lo))}–${$r(allIn(e,pi.hi))} with fees`:"cheapest seats listed"}</span>`;
     else priceHtml=`<span class="price">From ${$r(pi.lo)}</span><span class="pn">${e.priceSrc==="ticketmaster"?`≈ ${$r(allIn(e,pi.lo))} with fees`:"cheapest seat"}</span>`;
     if(!pi.est&&!pi.sold&&!pi.free&&!pi.none&&e.priceAsOf) priceHtml=priceHtml.replace(/<\/span>$/,` · checked ${fmtShort(e.priceAsOf)}${priceStale(e)?' · <em class="pstale">may have changed</em>':""}</span>`);

@@ -7,13 +7,18 @@ Fixes the mistakes the refresh rules forbid but that still slip through, so they
   2. Banned sources (the refresh's URL RULE): a ticket link on a banned site becomes the Google-search fallback;
      a price taken from a banned site is cleared (null is honest, the next refresh or Ticketmaster refills it).
      Affiliate wrappers (*.evyy.net ...?u=<url>) are unwrapped to the plain ticket link.
+     Also: one entry that lists both sets ("7:00 PM & 9:30 PM") plus a second entry for one of those sets ("7:00 PM",
+     usually Ticketmaster's): the single-set copy merges into the combined one (which picks up its tmId).
   3. Backwards price ranges ("$65–$55"): the refresh updated the "from" price but not the old "to"; the "to" is dropped.
+  4. Venue aliases: one room listed under two names splits it on the Venues tab (VENUE_ALIAS, official name wins).
 Never invents anything and never renames an id. Prints one summary line (used in the commit message).
 Usage: python3 scripts/tidy.py events.json"""
 import json, re, sys, urllib.parse
 
 PATH = sys.argv[1] if len(sys.argv) > 1 else "events.json"
 BANNED = ("theater.guide", "karlobag", "eventworld", "concerts50", "technoairlines", "catchmovement", "developer.songkick.com")
+# other spelling -> official name (checked against the venue's own site)
+VENUE_ALIAS = {"Cal Coast Credit Union Amphitheater": "Cal Coast Credit Union Open Air Theatre"}   # as.sdsu.edu/calcoast
 PRICE_FIELDS = ("priceFrom", "priceTo", "priceAsOf", "priceSrc", "priceWas", "priceChangedAt")
 
 
@@ -35,6 +40,18 @@ def unwrap(u):
     return inner if inner.startswith("http") else u
 
 
+CLOCK = re.compile(r"(\d{1,2})(?::(\d\d))?\s*([ap])\.?\s?m\b", re.I)
+DOORS = re.compile(r"doors?\s*(?:open\s*)?(?:at\s*)?\d{1,2}(?::\d\d)?\s*[ap]\.?\s?m\b", re.I)
+def set_times(t):   # '7:00 PM & 9:30 PM' -> {1140, 1290}; doors times don't count
+    return {(int(h) % 12 + (12 if a.lower() == "p" else 0)) * 60 + int(m or 0) for h, m, a in CLOCK.findall(DOORS.sub("", str(t or "")))}
+
+
+def merge_into(evs, keep, i, drop):
+    for k, v in evs[i].items():
+        if evs[keep].get(k) in (None, "", []) and v not in (None, "", []): evs[keep][k] = v
+    drop.add(i)
+
+
 def score(e):   # which duplicate to keep: a real (non-doors) time, then more filled fields, then the plainer id
     t = str(e.get("time") or "")
     return (bool(t) and not re.search(r"(?i)doors", t), bool(t), sum(v not in (None, "", []) for v in e.values()), -len(str(e.get("id"))))
@@ -44,7 +61,9 @@ def main():
     data = json.load(open(PATH))
     evs = data.get("events", [])
     links = prices = ranges = 0
+    venues = 0
     for e in evs:
+        if e.get("venue") in VENUE_ALIAS: e["venue"] = VENUE_ALIAS[e["venue"]]; venues += 1
         u = e.get("url") or ""
         if u:
             w = unwrap(u)
@@ -76,14 +95,18 @@ def main():
             if len(s) < 2: continue
             keep = max(s, key=lambda i: score(evs[i]))
             for i in s:
-                if i == keep: continue
-                for k, v in evs[i].items():
-                    if evs[keep].get(k) in (None, "", []) and v not in (None, "", []): evs[keep][k] = v
-                drop.add(i)
+                if i != keep: merge_into(evs, keep, i, drop)
+        # a "7 & 9" entry swallows a separate entry for one of its own sets
+        both = [i for i in idx if i not in drop and len(set_times(evs[i].get("time"))) >= 2]
+        for c in both:
+            for i in idx:
+                if i == c or i in drop or i in both: continue
+                ts = set_times(evs[i].get("time"))
+                if len(ts) == 1 and ts <= set_times(evs[c]["time"]): merge_into(evs, c, i, drop)
     if drop: data["events"] = [e for i, e in enumerate(evs) if i not in drop]
 
-    msg = f"tidy: {len(drop)} duplicates merged, {links} links fixed, {prices} banned-source prices cleared, {ranges} backwards price ranges fixed"
-    if drop or links or prices or ranges:
+    msg = f"tidy: {len(drop)} duplicates merged, {links} links fixed, {prices} banned-source prices cleared, {ranges} backwards price ranges fixed, {venues} venue names fixed"
+    if drop or links or prices or ranges or venues:
         json.dump(data, open(PATH, "w"), separators=(",", ":"), ensure_ascii=False)
     print(msg)
 
