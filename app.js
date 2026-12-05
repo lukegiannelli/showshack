@@ -540,26 +540,42 @@ document.getElementById("list").addEventListener("click",ev=>{
   const v=ev.target.closest("[data-venue]");
   if(v){state.venue=v.dataset.venue;state.surprise=null;savePrefs();setView("list");window.scrollTo({top:0,behavior:"smooth"});}
 });
-/* ---- weather for outdoor shows in the next 10 days (Open-Meteo, free, no key) ---- */
+/* ---- weather for outdoor shows in the next week (US National Weather Service, api.weather.gov: free, public domain,
+   fine for commercial use; Open-Meteo's free plan is non-commercial only, see docs/data-sources.md) ---- */
 const OUTDOOR=/hollywood bowl|greek theat|amphithea|rady shell|humphreys|hollywood forever|ford theat|glen helen|frontwave|cal coast|dodger stadium|petco park|snapdragon|rose bowl|bmo stadium|grand park|marina green|city beach|aliso beach|state beach|\bpier\b|outdoor|lawn/i;
 function isOutdoor(e){return OUTDOOR.test(e.venue||"")||e.kind==="festival"||e.kind==="drum";}
 function wxSpan(e){
   if(!isOutdoor(e)||typeof e.lat!=="number"||!e.start)return "";
-  const days=(parseDay(e.start)-parseDay(todayStr()))/864e5; if(days<0||days>10)return "";
+  const days=(parseDay(e.start)-parseDay(todayStr()))/864e5; if(days<0||days>6)return "";   // NWS forecasts ~7 days
   return `<span class="wx" data-wx="${e.lat.toFixed(2)},${e.lon.toFixed(2)}" data-day="${e.start}"></span>`;}
 const wxCache={}, wxIcon=c=>ni(c===0?"sun":c<=2?"partly":c===3?"cloud":c<=48?"fog":c<=67?"rain":c<=77?"snow":c<=82?"rain":"storm");
+// NWS forecast → the same daily shape the cards and night builder read: {time:[dates], temperature_2m_max, _min,
+// precipitation_probability_max, weather_code}. NWS gives day + night halves; a date needs both (or it's skipped).
+// Two requests per spot (point → its forecast grid), cached 3 hours on this phone.
+const wxCode=t=>{t=String(t||"").toLowerCase();return /thunder/.test(t)?95:/snow|sleet|flurr/.test(t)?71:/rain|shower|drizzle/.test(t)?61:/fog|haze|smoke/.test(t)?45
+  :/mostly cloudy|^cloudy|overcast/.test(t)?3:/partly|mostly sunny|mostly clear/.test(t)?2:/sunny|clear/.test(t)?0:2;};
+function nwsDaily(periods){const by={};
+  for(const p of periods||[]){const d=String(p.startTime||"").slice(0,10);if(!d)continue;const o=by[d]=by[d]||{};
+    const pop=(p.probabilityOfPrecipitation&&p.probabilityOfPrecipitation.value)||0;o.rain=Math.max(o.rain||0,pop);
+    if(p.isDaytime){o.hi=p.temperature;o.code=wxCode(p.shortForecast);}else{o.lo=p.temperature;if(o.code==null)o.codeN=wxCode(p.shortForecast);}}
+  const out={time:[],temperature_2m_max:[],temperature_2m_min:[],precipitation_probability_max:[],weather_code:[]};
+  for(const d of Object.keys(by).sort()){const o=by[d];if(o.hi==null&&o.lo==null)continue;if(o.hi==null)o.hi=o.lo;if(o.lo==null)o.lo=o.hi;   // evening: only "tonight" left
+    out.time.push(d);out.temperature_2m_max.push(o.hi);out.temperature_2m_min.push(o.lo);out.precipitation_probability_max.push(o.rain);out.weather_code.push(o.code??o.codeN??2);}
+  return out.time.length?out:null;}
 function wxGet(key){
   if(wxCache[key])return wxCache[key];
-  try{const c=JSON.parse(sessionStorage.getItem("wx:"+key)||"null");if(c&&Date.now()-c.t<3*36e5)return wxCache[key]=Promise.resolve(c.d);}catch(e){}
-  const [la,lo]=key.split(",");
-  const u=`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FLos_Angeles&forecast_days=12`;
-  return wxCache[key]=fetch(u).then(r=>r.ok?r.json():null).then(j=>{const d=j&&j.daily;if(d){try{sessionStorage.setItem("wx:"+key,JSON.stringify({t:Date.now(),d}));}catch(e){}}return d;}).catch(()=>null);}
+  try{const c=JSON.parse(sessionStorage.getItem("wx:"+key)||"null");if(c&&c.src==="nws"&&Date.now()-c.t<3*36e5)return wxCache[key]=Promise.resolve(c.d);}catch(e){}
+  const [la,lo]=key.split(","),J={headers:{Accept:"application/geo+json"}};
+  return wxCache[key]=fetch(`https://api.weather.gov/points/${(+la).toFixed(3)},${(+lo).toFixed(3)}`,J).then(r=>r.ok?r.json():null)
+    .then(j=>j&&j.properties&&j.properties.forecast?fetch(j.properties.forecast,J).then(r=>r.ok?r.json():null):null)
+    .then(j=>{const d=j&&j.properties?nwsDaily(j.properties.periods):null;if(d){try{sessionStorage.setItem("wx:"+key,JSON.stringify({src:"nws",t:Date.now(),d}));}catch(e){}}return d;})
+    .catch(()=>null);}
 function fillWx(){
   document.querySelectorAll(".wx:not([data-done])").forEach(sp=>{sp.dataset.done="1";
     wxGet(sp.dataset.wx).then(d=>{if(!d||!sp.isConnected)return;const i=d.time.indexOf(sp.dataset.day);if(i<0)return;
       const hi=Math.round(d.temperature_2m_max[i]),lo=Math.round(d.temperature_2m_min[i]),rain=d.precipitation_probability_max[i];
-      sp.innerHTML=`${wxIcon(d.weather_code[i])} ${hi}°/${lo}°${rain>=20?` · ${rain}% rain`:""}${lo<60?" · bring a layer":""}`;
-      sp.title="Forecast for the venue on show day";});});}
+      sp.innerHTML=`${wxIcon(d.weather_code[i])} ${hi===lo?hi+"°":hi+"°/"+lo+"°"}${rain>=20?` · ${rain}% rain`:""}${lo<60?" · bring a layer":""}`;
+      sp.title="Forecast for the venue on show day (National Weather Service)";});});}
 // "Bring a first-timer": community formats that welcome newcomers, plus any listing that says beginners / all levels / intro
 const FIRST_KINDS=new Set(["dance","contact","sound","drum","social","openmic","volunteer"]),FIRST_RE=/\b(beginners?|all levels|all-levels|newcomers?|first[- ]timers?|intro(?:duction)? to|no experience|lesson included|free lesson|open to all|welcoming)\b/i;
 function firstTimer(e){if(FIRST_KINDS.has(e.kind))return true;return FIRST_RE.test([e.title,e.artists,e.note,e.priceNote].join(" "));}

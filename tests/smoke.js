@@ -21,6 +21,14 @@ async function page(br, opts = {}) {
     if (u.origin + "/" === BASE) { let f = u.pathname === "/" ? "/index.html" : u.pathname; const fp = path.join(ROOT, decodeURIComponent(f));
       return fs.existsSync(fp) && fp.startsWith(ROOT) ? r.fulfill({ path: fp }) : r.fulfill({ status: 404, body: "" }); }
     if (u.host === "cdn.jsdelivr.net" && /supabase-js/.test(u.pathname) && SBLIB) return r.fulfill({ path: SBLIB, contentType: "application/javascript" });
+    if (u.host === "api.weather.gov") {   // National Weather Service, shaped like the real API
+      if (/\/points\//.test(u.pathname)) return r.fulfill({ json: { properties: { forecast: "https://api.weather.gov/gridpoints/LOX/1,1/forecast" } } });
+      const d = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+      return r.fulfill({ json: { properties: { periods: [
+        { startTime: d(0) + "T18:00:00-08:00", isDaytime: false, temperature: 52, probabilityOfPrecipitation: { value: null }, shortForecast: "Mostly Clear" },
+        { startTime: d(1) + "T06:00:00-08:00", isDaytime: true, temperature: 71, probabilityOfPrecipitation: { value: 60 }, shortForecast: "Chance Rain Showers" },
+        { startTime: d(1) + "T18:00:00-08:00", isDaytime: false, temperature: 54, probabilityOfPrecipitation: { value: 70 }, shortForecast: "Partly Cloudy" } ] } } });
+    }
     if (/supabase\.co/.test(u.host)) {
       const rpc = /rest\/v1\/rpc\/(\w+)/.exec(u.pathname);
       if (rpc && opts.rpc) { const res = opts.rpc(rpc[1], JSON.parse(r.request().postData() || "{}"));
@@ -119,6 +127,12 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
       const r = await p.evaluate(() => [SH.cal.google({ title: "A", date: "2026-12-05", min: 20 * 60 }), SH.cal.google({ title: "B", date: "2026-12-05", min: 60 })].map(u => decodeURIComponent(u.match(/dates=([^&]+)/)[1])));
       ok("Calendar: 8 PM Dec 5 → 2026-12-06 04:00 UTC", r[0].startsWith("20261206T040000Z"), r[0]);
       ok("Calendar: 1 AM show goes on the next morning", r[1].startsWith("20261206T090000Z"), r[1]);
+      await p.context().close(); }
+    // 6b. Weather comes from the National Weather Service (Open-Meteo's free plan is non-commercial)
+    { const p = await page(br, { init: returning });
+      const w = await p.evaluate(() => wxGet("34.11,-118.34"));
+      ok("Weather: NWS forecast becomes daily highs/lows", !!w && w.temperature_2m_max[1] === 71 && w.temperature_2m_min[1] === 54 && w.precipitation_probability_max[1] === 70, JSON.stringify(w).slice(0, 120));
+      ok("Weather: tonight-only shows one temperature", !!w && w.temperature_2m_max[0] === 52 && w.temperature_2m_min[0] === 52);
       await p.context().close(); }
     // 7. A friend's shared night link opens the Night Card (with rides + settle up)
     { const d = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
