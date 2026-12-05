@@ -4,7 +4,7 @@
 (()=>{
 if(!window.SH||!SH.rpc)return;
 const KEY="shack-counted";
-function count(f){try{const day=new Date().toLocaleDateString("en-CA");let s=JSON.parse(localStorage.getItem(KEY)||"{}");if(s.d!==day)s={d:day,f:[]};
+function count(f){if(SH.isBot)return;try{const day=new Date().toLocaleDateString("en-CA");let s=JSON.parse(localStorage.getItem(KEY)||"{}");if(s.d!==day)s={d:day,f:[]};
   if(s.f.includes(f))return;s.f.push(f);localStorage.setItem(KEY,JSON.stringify(s));if(navigator.onLine)SH.rpc("count_feature",{p_feature:f}).catch(()=>{});}catch(e){}}
 SH.track=count;
 // taps that count (matched by what was tapped; no changes needed in the other files)

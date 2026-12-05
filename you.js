@@ -134,7 +134,7 @@ function redrawYou(){const d=$("bYou");if(d&&d.open){const y=window.scrollY;pain
 // leaving You: another tab, the phone's back gesture, or Esc
 document.addEventListener("click",ev=>{const t=ev.target.closest("#bTabs [data-tab]");const d=$("bYou");if(t&&d&&d.open){d._prev="";d._y=0;d.close();}},true);
 addEventListener("popstate",()=>{const d=$("bYou");if(d&&d.open)d.close();});
-addEventListener("keydown",ev=>{const d=$("bYou");if(ev.key==="Escape"&&d&&d.open&&!document.querySelector("dialog[open]:modal"))d.close();});
+addEventListener("keydown",ev=>{const d=$("bYou");if(ev.key==="Escape"&&d&&d.open&&!(()=>{try{return document.querySelector("dialog[open]:modal");}catch(e){return null;}})())d.close();});
 C.onUser(()=>{admin=false;review=null;redrawYou();if(C.user)refreshAdmin();});
 window.SHACK_YOU={open:openYou};
 
