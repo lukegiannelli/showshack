@@ -1,6 +1,6 @@
 {
  "about": "Every venue the Show Shack covers, in one place. The daily refresh routine sweeps the venues checked longest ago (null = never) and writes back lastChecked, calendar and how. Add a venue here and the refresh picks it up.",
- "updated": "2026-12-04",
+ "updated": "2026-12-06",
  "venues": [
   {
    "name": "Acrisure Arena",
@@ -51,7 +51,7 @@
     "social"
    ],
    "calendar": "https://countrydancingtonight.com/best-country-bars-for-line-dancing-in-riverside-county",
-   "how": "countrydancingtonight page: Mondays 6-10 PM, free lessons then DJ open dancing, no cover; note says returning after time off",
+   "how": "not reached 2026-12-06: search only returned the same countrydancingtonight aggregator and generic D&B pages; no official confirmation of Monday country night",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-02"
@@ -64,7 +64,7 @@
     "art"
    ],
    "calendar": "https://discoverpalmdesert.com/el-paseo-art-walk/",
-   "how": "page: first Friday each month through April, 4-7 PM; no year stated",
+   "how": "not reached 2026-12-06: not checked this run",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-02"
@@ -104,7 +104,7 @@
     "volunteer"
    ],
    "calendar": "https://findfoodbank.org/volunteer-opportunities",
-   "how": "official page: shifts only on findfoodbank.volunteerhub.com; warehouse 17+; teens 14-15 call 760-542-2176 x132; no days/times",
+   "how": "not reached 2026-12-06: not checked this run",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-02"
@@ -143,7 +143,7 @@
     "art"
    ],
    "calendar": "https://www.discovercathedralcity.com/event/the-perez-art-districts-fourth-fridays/",
-   "how": "NBC Palm Springs 2026-10-19 article: Fourth Fridays at 4 Art Walk 4-7 PM, free, scheduled through May",
+   "how": "not reached 2026-12-06: discovercathedralcity page is the stale Sept 2023 event; no upcoming dates; NBC Palm Springs Oct 2026 article only (not fetched)",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-02"
@@ -210,10 +210,10 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEA6eA/glen-helen-amphitheater-events",
-   "how": "livenation venue page works: Iron Maiden 4/24/27 5PM; Ozzfest 9/11/27 beyond window",
+   "how": "livenation venue page fetched: only Iron Maiden 4/24/27 5 PM, Ozzfest 9/11/27 1 PM (beyond window), premium waitlist",
    "listed": 1,
    "recurring": 0,
-   "lastChecked": "2026-12-02"
+   "lastChecked": "2026-12-06"
   },
   {
    "name": "Miramonte Winery",
@@ -223,7 +223,7 @@
     "social"
    ],
    "calendar": "https://www.temeculawines.org/events/winery-event-calendar.php",
-   "how": "search only found Temecula winery salsa nights (2026, winery not named, pages expired); Friday salsa at Miramonte not confirmed",
+   "how": "not reached 2026-12-06: not checked this run",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-02"
@@ -291,7 +291,7 @@
     "art"
    ],
    "calendar": "https://riversideartmuseum.org/events/riverside-artswalk-ram-the-cheech/",
-   "how": "RAM page: first Thursday monthly 6-9 PM, free; archived page, no specific upcoming date",
+   "how": "not reached 2026-12-06: not checked this run",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-02"
@@ -319,7 +319,7 @@
     "art"
    ],
    "calendar": "https://www.artsconnectionnetwork.org/calendar",
-   "how": "artsconnectionnetwork calendar lists no Dec 10 DTSB Art Walk (only Mar 27 2026); not confirmed",
+   "how": "not reached 2026-12-06: search shows only March 2026 DTSB Art Walk; no Dec 10 event confirmed",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-02"
@@ -332,7 +332,7 @@
     "social"
    ],
    "calendar": "https://www.eventbrite.com/o/temecula-stampede-20156297288",
-   "how": "eventbrite organizer page via search: no upcoming events; Thu 18+, Fri/Sat 21+, Sun family afternoon; no dated shows",
+   "how": "not reached 2026-12-06: not checked (budget)",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-02"
@@ -452,10 +452,10 @@
     "art"
    ],
    "calendar": "https://hollywoodpartnership.com/",
-   "how": "search only; results are past in-stores; none upcoming confirmed",
+   "how": "search only returns past in-stores (2025 and earlier, Sept 2026); none upcoming confirmed",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": "2026-12-02"
+   "lastChecked": "2026-12-06"
   },
   {
    "name": "Avalon Hollywood",
@@ -478,11 +478,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://gametime.co/blue-note-la-tickets/venues/blue_note_la",
-   "how": "gametime venue page via search: 54 showtimes through 3/3/27, 7:00 & 9:30 sets, resale from-prices; incomplete vs TM list (many TM shows absent)",
-   "listed": 61,
+   "calendar": "https://www.livenation.com/event/rZ7HnEZ1AfuvQ7/robert-glasper-holiday-residency",
+   "how": "livenation Glasper page (stored copy 12/4) lists 12/10-13 dates, no prices; ticketweb pages are what we link",
+   "listed": 62,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-06"
   },
   {
    "name": "BMO Stadium",
@@ -506,7 +506,7 @@
     "theater"
    ],
    "calendar": "https://www.livenation.com/venue/rZ7HnEZa7Yy/catalina-jazz-club-events",
-   "how": "only an aggregator mirror of the Live Nation feed found; 4 possible new Dec shows not added (unconfirmed)",
+   "how": "not reached 2026-12-06: Only aggregator (americanarenas.com, resale 'from' prices $71-146) readable; no official/ticketweb page confirmed. Aggregator differs: Dec 10 'Shawn Ryan Live i",
    "listed": 31,
    "recurring": 0,
    "lastChecked": "2026-12-03"
@@ -519,7 +519,7 @@
     "art"
    ],
    "calendar": "https://www.pvaa.net/new-art-walk-page",
-   "how": "pvaa.net: first Saturday monthly, 6-9 PM, free; page lists only 2025 dates",
+   "how": "not reached 2026-12-06: not checked this run",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-02"
@@ -532,7 +532,7 @@
     "contact"
    ],
    "calendar": "https://contactimprovla.com/",
-   "how": "search only; no dated listing found",
+   "how": "not reached 2026-12-06: not checked this run",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-02"
@@ -545,7 +545,7 @@
     "social"
    ],
    "calendar": "https://www.countrydancingtonight.com/best-country-bars-dancing-in-los-angeles",
-   "how": "countrydancingtonight: Sunday 3 PM-12 AM, partner+line lessons 4:30 PM, $5 no lessons / $10 with lessons, live music nightly; no official dated calendar",
+   "how": "not reached 2026-12-06: no official dated calendar found; search gave only articles",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-02"
@@ -559,7 +559,7 @@
     "theater"
    ],
    "calendar": "https://gametime.co/crypto-com-arena-tickets/venues/staples_center",
-   "how": "gametime venue page via search; includes many sports rows (skipped); show-more hides some",
+   "how": "not reached 2026-12-06: TM venue page fetch is a stale 2025 copy; nothing confirmed; cryptoarena.com not fetched",
    "listed": 25,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -587,7 +587,7 @@
     "art"
    ],
    "calendar": "https://www.kclu.org/community-calendar/event/152746",
-   "how": "kclu community calendar: monthly first Friday, 6:00-11:59 PM, free (we list 5-9 PM); visitventuraca page does not mention it",
+   "how": "not reached 2026-12-06: not checked (budget)",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-02"
@@ -614,7 +614,7 @@
     "concert"
    ],
    "calendar": "https://songkick.com/venues/1039-el-rey-theatre",
-   "how": "Songkick shows next 5 only; AXS venue search surfaced no current events; Colton Dawson 12/4 on Songkick only, not confirmed on official/AXS so not added. Nothing re-confirmed on official.",
+   "how": "not reached 2026-12-06: songkick cache Nov 7 only; AXS event pages in search are old; nothing confirmed",
    "listed": 30,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -640,10 +640,10 @@
     "art"
    ],
    "calendar": "https://melrosetradingpost.org/merrymelrose/",
-   "how": "Merry Melrose page: Sundays Dec 6, 13, 20, 27; stage 11 AM-3:40 PM; no general price on page",
+   "how": "Merry Melrose page fetched: Sundays Nov 29-Dec 27 at 7850 Melrose Ave; stage 11 AM-3:40 PM; no general admission price listed (union members free; toy donation free 12/6, 12/13)",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-02"
+   "lastChecked": "2026-12-06"
   },
   {
    "name": "Fox Theater Pomona",
@@ -667,7 +667,7 @@
     "art"
    ],
    "calendar": "https://www.timeout.com/los-angeles/things-to-do/downtown-los-angeles-art-walk",
-   "how": "timeout page (2017) says 2nd Thursday 6-10 PM free; no current confirmation",
+   "how": "not reached 2026-12-06: not checked this run",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-02"
@@ -733,7 +733,7 @@
     "social"
    ],
    "calendar": "https://visitoxnard.com/events/",
-   "how": "venturacountycoast.com page: Havana Nights Thursdays 6-9 PM (lessons 6-6:30) starting Jun 4 2026, 'year-long'; no dated entries after Nov",
+   "how": "not reached 2026-12-06: not checked this run",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-02"
@@ -786,7 +786,7 @@
     "concert"
    ],
    "calendar": "https://gametime.co/hollywood-palladium-tickets/venues/hollywood_palladium",
-   "how": "gametime venue page via search + WebFetch: 44 events with times/prices, no per-event URLs (venue page used). Foo Fighters 2/13 shows only on gametime w/ TBD time; La Santa Grifa postponed (no date).",
+   "how": "not reached 2026-12-06: TM venue page fetch is a stale 2025 copy; nothing confirmed",
    "listed": 42,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -798,11 +798,11 @@
    "kinds": [
     "theater"
    ],
-   "calendar": "https://broadwayinhollywood.com/venues/detail/pantagestheatre",
-   "how": "broadwayinhollywood venue page via search; 12 shows, run dates match, no times/prices shown",
-   "listed": 19,
+   "calendar": "https://www.broadwayinhollywood.com/events/detail/elf-the-musical",
+   "how": "broadwayinhollywood Elf page fetchable: schedule 12/6-12/13 with times, no prices",
+   "listed": 22,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-06"
   },
   {
    "name": "Kia Forum",
@@ -853,11 +853,11 @@
     "comedy",
     "concert"
    ],
-   "calendar": "https://www.vividseats.com/largo-at-the-coronet-tickets/venue/11433",
-   "how": "vividseats page is stale (only Oct-Nov + Dec 11); gametime not in search results; Milk Carton Kids 12/12 seen on eventworld only (unconfirmed)",
-   "listed": 19,
+   "calendar": "https://gametime.co/largo-at-the-coronet-tickets/venues/largo_at_the_coronet",
+   "how": "gametime venue page fetchable (live 12/6): 21 shows through 3/20; resale from-prices only (~$201), not written",
+   "listed": 21,
    "recurring": 0,
-   "lastChecked": "2026-12-04"
+   "lastChecked": "2026-12-06"
   },
   {
    "name": "Laugh Factory",
@@ -931,11 +931,11 @@
    "kinds": [
     "theater"
    ],
-   "calendar": "https://admin.centertheatregroup.org/shows-tickets/taper/202627/destiny-of-desire/",
-   "how": "CTG venue page (search result) gives run dates; CTG show page lists every performance with times (two shows on Sat/Sun). Buy links are admin.centertheatregroup.org/smartseat/?itemNumber=N",
-   "listed": 21,
+   "calendar": "https://lb1.centertheatregroup.org/shows-tickets/taper/202627/destiny-of-desire/",
+   "how": "CTG lb1 mirror via search lists all 46 performances w/ times; 'from $48.30 all-in'; John Proctor (2027) not on page",
+   "listed": 19,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-06"
   },
   {
    "name": "Moroccan Lounge",
@@ -945,7 +945,7 @@
     "concert"
    ],
    "calendar": "https://www.themoroccan.com/",
-   "how": "partial: vividseats venue page (cached to Dec 2) confirms Moon Panda 12/2 6:30 PM and Almost AM 4/10; ticketmaster/consequence pages stale (Nov 2026/Jan 2026); official site not fetched",
+   "how": "not reached 2026-12-06: vividseats venue page cache is Nov 12 (to Dec 2) only; nothing for Dec 4+ confirmed",
    "listed": 38,
    "recurring": 0,
    "lastChecked": "2026-12-02"
@@ -1196,7 +1196,7 @@
     "concert"
    ],
    "calendar": "https://gametime.co/teragram-ballroom-tickets/venues/teragram_ballroom",
-   "how": "gametime venue page read via search; prices updated, Demola moved to 2027-04-18 (rescheduled from 12/8/26)",
+   "how": "not reached 2026-12-06: TM venue page stale (2025/early 2026 list); official site not in search results; nothing verified",
    "listed": 39,
    "recurring": 0,
    "lastChecked": "2026-12-02"
@@ -1235,7 +1235,7 @@
     "comedy"
    ],
    "calendar": "https://comedy.tickets/december/",
-   "how": "comedy.tickets page cached/no venue detail; eventticketscenter/americanarenas not used; nothing verified",
+   "how": "not reached 2026-12-06: search returned only resale/aggregators; nothing verified",
    "listed": 17,
    "recurring": 0,
    "lastChecked": "2026-12-02"
@@ -1261,7 +1261,7 @@
     "concert"
    ],
    "calendar": "https://gametime.co/the-fonda-theatre-tickets/venues/henry_fonda_theatre",
-   "how": "gametime venue page via search (cached ~12/4); all listed shows match, nothing new",
+   "how": "not reached 2026-12-06: search gave only tickpick/eventworld/songkick; no official or seller page read",
    "listed": 26,
    "recurring": 0,
    "lastChecked": "2026-12-05"
@@ -1313,10 +1313,10 @@
     "comedy"
    ],
    "calendar": "https://groundlings.com/shows",
-   "how": "groundlings.com/shows via search OK (no prices): Fri/Sat late 9:30, Wed Crazy Uncle Joe 8, Thu GAS 8, Sun Company 7:30",
-   "listed": 35,
+   "how": "groundlings.com/shows via search+WebFetch OK; no prices; times match",
+   "listed": 29,
    "recurring": 0,
-   "lastChecked": "2026-12-03"
+   "lastChecked": "2026-12-06"
   },
   {
    "name": "The Ice House",
@@ -1382,7 +1382,7 @@
     "concert"
    ],
    "calendar": "https://gametime.co/roxy-theatre-tickets/venues/the_roxy_theatre",
-   "how": "gametime venue page via search (cached ~11/28); 2 adds",
+   "how": "not reached 2026-12-06: search returned only songkick/resale; tickpick fetch failed; nothing verified",
    "listed": 38,
    "recurring": 0,
    "lastChecked": "2026-12-05"
@@ -1434,7 +1434,7 @@
     "concert"
    ],
    "calendar": "https://gametime.co/the-wiltern-tickets/venues/the_wiltern",
-   "how": "gametime venue page fetched via search; times and from-prices current through Jan 2027; Ticketmaster venue page is stale (2025-26)",
+   "how": "not reached 2026-12-06: ticketmaster venue page in cache is Jan-Feb 2026 (stale); axs/gametime not fetched; nothing confirmed",
    "listed": 75,
    "recurring": 0,
    "lastChecked": "2026-12-02"
@@ -1498,11 +1498,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://gametime.co/walt-disney-concert-hall-tickets/venues/walt_disney_concert_hall",
-   "how": "gametime venue page fetched OK (114 events through May 27 2027); added 20 nearest new shows",
-   "listed": 58,
+   "calendar": "https://www.laphil.com/events/performances/4517/2026-12-19/holiday-sing-along",
+   "how": "laphil.com calendar page loads no events via fetch; only per-event pages (found via search 'laphil.com ... Holiday Sing-Along') work. Gametime/tickpick fetch failed.",
+   "listed": 59,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-06"
   },
   {
    "name": "Whisky a Go Go",
@@ -1853,7 +1853,7 @@
     "concert"
    ],
    "calendar": "https://gametime.co/house-of-blues-tickets/venues/house_of_blues_anaheim",
-   "how": "ticketmaster venue page stale (2025 list); gametime venue page via search has 33 events with times/prices, partial vs our list",
+   "how": "not reached 2026-12-06: TM venue page stale (Dec 2025 list); nothing verified",
    "listed": 51,
    "recurring": 0,
    "lastChecked": "2026-12-05"
@@ -1920,7 +1920,7 @@
     "theater"
    ],
    "calendar": "https://www.thebarclay.org",
-   "how": "not reached 2026-12-05: fetch: thebarclay.org calendar page and gametime venue page return no event list (JS/truncated); only single-event pages and tickpick search results usable",
+   "how": "not reached 2026-12-06: thebarclay.org pages show 'online sales cannot proceed' / JS only; search results mostly tickpick",
    "listed": 23,
    "recurring": 0,
    "lastChecked": "2026-12-01"
@@ -2143,7 +2143,7 @@
     "theater"
    ],
    "calendar": "https://www.vividseats.com/renee-and-henry-segerstrom-concert-hall-tickets/venue/6503/seating-chart",
-   "how": "vividseats venue page fetch works via search; 25 events only (page 2 not read); no prices added (resale); touring Broadway shows not on page 1",
+   "how": "fetch blocked 2026-12-06: songkick fetch refused (provenance); no other current page read",
    "listed": 112,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -2275,10 +2275,10 @@
     "concert"
    ],
    "calendar": "https://thecoachhouse.com",
-   "how": "official site via search (next ~9 shows, times, cash prices); gametime venue page for later dates",
-   "listed": 73,
+   "how": "WebSearch then WebFetch thecoachhouse.com home works: next 9 shows with show times and cash face prices (page doesn't show Dec 16-17 or later; Dec 19/20 times not shown there). Prices on site are cash",
+   "listed": 75,
    "recurring": 0,
-   "lastChecked": "2026-12-03"
+   "lastChecked": "2026-12-06"
   },
   {
    "name": "The Observatory",
@@ -2444,11 +2444,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://gametime.co/belly-up-tavern-tickets/venues/belly_up_tavern",
-   "how": "gametime venue page via search (70 shows, no event URLs); bellyup.com not in results; AXS failed",
-   "listed": 103,
+   "calendar": "https://bellyup.com/calendar/",
+   "how": "bellyup.com event pages (and thesound.bellyup.com) fetchable when URL comes from search; give doors/show + GA/loft prices; no full calendar page in results",
+   "listed": 106,
    "recurring": 0,
-   "lastChecked": "2026-12-03"
+   "lastChecked": "2026-12-06"
   },
   {
    "name": "Champion Ballroom",
@@ -2525,7 +2525,7 @@
     "concert"
    ],
    "calendar": "https://www.houseofblues.com/sandiego",
-   "how": "TM venue pages from search stale; nothing confirmed",
+   "how": "not reached 2026-12-06: TM venue page fetch is a stale 2025 copy; nothing confirmed",
    "listed": 67,
    "recurring": 0,
    "lastChecked": "2026-12-03"
@@ -2722,11 +2722,11 @@
     "comedy",
     "theater"
    ],
-   "calendar": "https://gametime.co/san-diego-civic-theatre-tickets/venues/san_diego_civic_theatre",
-   "how": "gametime venue page via search + WebFetch: 108 events Dec 2026-Aug 2027 with times/prices but no per-event URLs (used venue page as url). Not on gametime: Mark Morris 3/20, Alonzo King 5/15. Not added (cap 20): Waitress 3/9 & 5/7-9, Maybe Happy Ending 6/1-6, Mamma Mia 6/15-20, Great Gatsby 6/22-27 (",
-   "listed": 68,
+   "calendar": "https://www.sandiegotheatres.org/events",
+   "how": "sandiegotheatres.org/events fetch (via search) lists only Jo Koy 12/10, 12/12 and Nutcracker 12/17-23 (no times/prices, 'Load More' not followed). Nothing else verified.",
+   "listed": 69,
    "recurring": 0,
-   "lastChecked": "2026-12-04"
+   "lastChecked": "2026-12-06"
   },
   {
    "name": "San Diego Woman's Club",
@@ -2736,7 +2736,7 @@
     "social"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-05: searched again: no calendar for this venue; only unrelated clubs (La Jolla Woman's Club, JLSD)",
+   "how": "not reached 2026-12-06: no calendar found again; search returned only unrelated meetup/mapquest pages",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-01"
@@ -2843,7 +2843,7 @@
     "concert"
    ],
    "calendar": "https://www.vividseats.com/the-casbah-san-diego-tickets/venue/291",
-   "how": "vividseats venue page (found via search) lists 25 shows to Jan 28 2027; page 2 not reachable (no search-result URL)",
+   "how": "not reached 2026-12-06: only stale pages (consequence 2025, songkick) surfaced; no current official/seller page read",
    "listed": 36,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -2907,7 +2907,7 @@
    "region": "",
    "kinds": [],
    "calendar": null,
-   "how": "not a venue (swing dance style); nothing to check",
+   "how": "not reached 2026-12-06: not a venue; skipped",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-11-29"
@@ -3010,7 +3010,7 @@
     "sound"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-05: Searches only return doula/midwife directories (doulamatch, bornbir, wellhub 'Looma Birth Eastside'); no events page, no sound-bath listing. Looks like a birth-support business, no",
+   "how": "not reached 2026-12-06: not checked (budget)",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-12-01"
@@ -3065,7 +3065,7 @@
    "region": "",
    "kinds": [],
    "calendar": null,
-   "how": "duplicate of San Diego Civic Theatre (check that one)",
+   "how": "not reached 2026-12-06: duplicate of San Diego Civic Theatre",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-11-29"
@@ -3111,7 +3111,7 @@
    "region": "",
    "kinds": [],
    "calendar": null,
-   "how": "duplicate of TIME Nightclub (check that one)",
+   "how": "not reached 2026-12-06: duplicate of TIME Nightclub; not checked",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-11-29"
@@ -3123,11 +3123,11 @@
    "kinds": [
     "comedy"
    ],
-   "calendar": "https://www.livenation.com/venue/rZ7HnEZ17rbkf/corona-improv-events",
-   "how": "livenation venue page via search OK with ticketweb event links (no prices); lists through Mar 6 2027",
-   "listed": 46,
+   "calendar": "https://www.livenation.com/fr-ca/venue/rZ7HnEZ17rbkf/corona-improv-events",
+   "how": "fr-ca livenation venue page via search+WebFetch: 48 events with ticketweb URLs, times (24h), no prices; lists through Mar 13 2027",
+   "listed": 70,
    "recurring": 0,
-   "lastChecked": "2026-12-03"
+   "lastChecked": "2026-12-06"
   },
   {
    "name": "The Nimoy (CAP UCLA)",
@@ -3166,10 +3166,10 @@
     "theater"
    ],
    "calendar": "https://www.gametime.co/venues/balboa_theatre",
-   "how": "sandiegotheatres.org/calendar-list only shows through Dec 17 (no paging); gametime venue page lists 36 events with times+prices - use it for the rest",
-   "listed": 48,
+   "how": "search then WebFetch gametime venue page: 34 events with time + from-price, no per-event URLs. Not on gametime page: 12/7 Laurel & Hardy, 12/16 Glory of Christmas, 12/19 Irish Christmas, 1/29 Tragos A",
+   "listed": 49,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-06"
   },
   {
    "name": "Genghis Cohen",
@@ -3306,7 +3306,20 @@
     "theater"
    ],
    "calendar": "https://www.anoisewithin.org/shows/",
-   "how": "added by venue sweep 2026-12-05",
+   "how": "anoisewithin.org/shows season page OK: run dates only, no times/prices (box office 626-356-3121)",
+   "listed": 4,
+   "recurring": 0,
+   "lastChecked": "2026-12-06"
+  },
+  {
+   "name": "Heritage Hill Historical Park",
+   "city": "Lake Forest",
+   "region": "OC",
+   "kinds": [
+    "art"
+   ],
+   "calendar": "https://www.ocparks.com/events",
+   "how": null,
    "listed": 0,
    "recurring": 0,
    "lastChecked": null
@@ -3370,8 +3383,8 @@
   {
    "name": "OC Parks events",
    "calendar": "https://www.ocparks.com/",
-   "how": "Civic sweep: free concerts, movie nights and park events at OC regional parks. Official page.",
-   "lastChecked": null
+   "how": "2026-12-06: ocparks.com search results mostly stale (2025 pages). Confirmed one 2026 event from official OC Parks flyer: Heritage Hill Holiday Lights Dec 11-13. Candlelight Walk (Dec 4-6) already over. No 2026 co",
+   "lastChecked": "2026-12-06"
   }
  ]
 }
