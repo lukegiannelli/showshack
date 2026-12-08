@@ -1,19 +1,19 @@
 {
  "note": "Weekly credibility audit (scripts/credibility.py explains the scoring). Scores are /10. 'worst' = spots to fix first.",
- "checked": "2026-12-01",
+ "checked": "2026-12-08",
  "areas": {
   "Food": {
-   "score": 8.4,
-   "n": 159,
+   "score": 9.6,
+   "n": 164,
    "sub": {
-    "hours": 8.4,
+    "hours": 9.7,
     "location": 9.8,
-    "price": 6.4,
-    "fresh": 8.6
+    "price": 8.9,
+    "fresh": 9.8
    },
-   "googleHours": 80,
-   "googlePrice": 38,
-   "noHours": 16
+   "googleHours": 96,
+   "googlePrice": 82,
+   "noHours": 4
   },
   "Food trucks": {
    "score": 8.6,
@@ -29,16 +29,16 @@
    "noHours": 0
   },
   "Afters": {
-   "score": 8.3,
+   "score": 9.2,
    "n": 44,
    "sub": {
-    "hours": 9.0,
+    "hours": 9.7,
     "location": 9.8,
-    "price": 4.5,
-    "fresh": 9.0
+    "price": 6.7,
+    "fresh": 10.0
    },
-   "googleHours": 80,
-   "googlePrice": 9,
+   "googleHours": 93,
+   "googlePrice": 45,
    "noHours": 0
   },
   "Speakeasies": {
@@ -90,102 +90,103 @@
    ]
   },
   {
-   "n": "Sol Agave",
-   "city": "Los Angeles",
+   "n": "Poki Cat",
+   "city": "Corona",
    "area": "Food",
    "score": 3.6,
    "why": [
     "no hours",
-    "never checked",
+    "Google couldn't match it",
     "typical price only"
    ]
   },
   {
-   "n": "Sunmery Coffee",
-   "city": "Brea",
+   "n": "Hanoi Kitchen",
+   "city": "Claremont",
    "area": "Food",
-   "score": 3.6,
+   "score": 3.9,
    "why": [
     "no hours",
-    "never checked",
+    "Google couldn't match it",
     "typical price only"
    ]
   },
   {
-   "n": "Tacos y Pupusas",
-   "city": "Anaheim",
-   "area": "Food",
-   "score": 3.6,
-   "why": [
-    "no hours",
-    "never checked",
-    "typical price only"
-   ]
-  },
-  {
-   "n": "Thai Juan On",
-   "city": "San Juan Capistrano",
-   "area": "Food",
-   "score": 3.6,
-   "why": [
-    "no hours",
-    "never checked",
-    "typical price only"
-   ]
-  },
-  {
-   "n": "The Corner Drafthouse",
+   "n": "Lucha Libre Taco Shop",
    "city": "San Diego",
    "area": "Food",
-   "score": 3.6,
+   "score": 3.9,
    "why": [
     "no hours",
-    "never checked",
+    "Google couldn't match it",
     "typical price only"
    ]
   },
   {
-   "n": "The Melt",
-   "city": "Irvine",
-   "area": "Food",
-   "score": 3.6,
-   "why": [
-    "no hours",
-    "never checked",
-    "typical price only"
-   ]
-  },
-  {
-   "n": "Thirsty Cow Korean BBQ",
-   "city": "Garden Grove",
-   "area": "Food",
-   "score": 3.6,
-   "why": [
-    "no hours",
-    "never checked",
-    "typical price only"
-   ]
-  },
-  {
-   "n": "Tommy Pastrami",
+   "n": "Tacos y Mulitas (Ruben's)",
    "city": "Santa Ana",
-   "area": "Food",
-   "score": 3.6,
+   "area": "Food trucks",
+   "score": 4.1,
    "why": [
-    "no hours",
-    "never checked",
+    "hours: sources disagree",
+    "rough area",
+    "Google couldn't match it",
     "typical price only"
    ]
   },
   {
-   "n": "Trejo‘s Cantina",
-   "city": "Los Angeles",
-   "area": "Food",
-   "score": 3.6,
+   "n": "Aliso Beach",
+   "city": "Laguna Beach",
+   "area": "Chill spots",
+   "score": 4.4,
    "why": [
-    "no hours",
-    "never checked",
-    "typical price only"
+    "hours: sources disagree",
+    "street-level pin",
+    "never checked"
+   ]
+  },
+  {
+   "n": "Calafia State Beach",
+   "city": "San Clemente",
+   "area": "Chill spots",
+   "score": 4.4,
+   "why": [
+    "hours: sources disagree",
+    "street-level pin",
+    "never checked"
+   ]
+  },
+  {
+   "n": "Capistrano Beach",
+   "city": "Dana Point",
+   "area": "Chill spots",
+   "score": 4.4,
+   "why": [
+    "hours: sources disagree",
+    "street-level pin",
+    "never checked"
+   ]
+  },
+  {
+   "n": "Crescent Bay",
+   "city": "Laguna Beach",
+   "area": "Chill spots",
+   "score": 4.4,
+   "why": [
+    "hours: sources disagree",
+    "street-level pin",
+    "never checked"
+   ]
+  },
+  {
+   "n": "Crystal Cove State Park",
+   "city": "Newport Beach",
+   "area": "Chill spots",
+   "score": 4.4,
+   "why": [
+    "hours: sources disagree",
+    "street-level pin",
+    "never checked"
    ]
   }
  ],
@@ -205,6 +206,16 @@
    "Food": 8.4,
    "Food trucks": 8.6,
    "Afters": 8.3,
+   "Speakeasies": 9.8,
+   "Chill spots": 5.3,
+   "Markets": 10.0,
+   "Deals": 10.0
+  },
+  {
+   "date": "2026-12-08",
+   "Food": 9.6,
+   "Food trucks": 8.6,
+   "Afters": 9.2,
    "Speakeasies": 9.8,
    "Chill spots": 5.3,
    "Markets": 10.0,
