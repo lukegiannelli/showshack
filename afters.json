@@ -10987,6 +10987,141 @@ null
 30
 ],
 "hu": "2026-12-01"
+},
+{
+"n": "Omomo",
+"c": "dessert",
+"city": "Brea",
+"a": "391 South State College Boulevard",
+"t": [
+"~9 min walk from Brea Improv"
+],
+"lat": 33.91125,
+"lon": -117.88941,
+"geo": "osm",
+"src": "osm",
+"added": "2026-12-08"
+},
+{
+"n": "Little Sister",
+"c": "pho",
+"city": "Irvine",
+"a": "896 Spectrum Center Drive",
+"t": [
+"~5 min walk from Irvine Improv"
+],
+"lat": 33.64912,
+"lon": -117.74073,
+"geo": "osm",
+"src": "osm",
+"added": "2026-12-08",
+"zip": "92618",
+"u": "https://www.littlesisteroc.com/"
+},
+{
+"n": "Miguel's California Mexican Cocina",
+"c": "tacos",
+"city": "Corona",
+"a": "2715 Lakeshore Drive",
+"t": [
+"~2 min walk from Improv (Corona)"
+],
+"lat": 33.81529,
+"lon": -117.50948,
+"geo": "osm",
+"src": "osm",
+"added": "2026-12-08",
+"zip": "92883",
+"u": "https://miguelsrestaurant.com"
+},
+{
+"n": "Reunion Kitchen + Drink",
+"c": "burger",
+"city": "Corona",
+"a": "2765 Lakeshore Drive",
+"t": [
+"~2 min walk from Improv (Corona)"
+],
+"lat": 33.81425,
+"lon": -117.50763,
+"geo": "osm",
+"src": "osm",
+"added": "2026-12-08",
+"u": "https://www.reunionkitchen.net/corona"
+},
+{
+"n": "Poki Cat",
+"c": "sushi",
+"city": "Corona",
+"t": [
+"~14 min walk from Improv (Corona)"
+],
+"lat": 33.8228,
+"lon": -117.51643,
+"geo": "osm",
+"src": "osm",
+"added": "2026-12-08"
+},
+{
+"n": "Trade Restaurant & Lounge",
+"c": "burger",
+"city": "San Diego",
+"a": "421 West B Street",
+"t": [
+"~6 min walk from Music Box"
+],
+"lat": 32.71745,
+"lon": -117.1669,
+"geo": "osm",
+"src": "osm",
+"added": "2026-12-08",
+"zip": "92101",
+"u": "https://www.hotelrepublicsd.com/dining/trade-restaurant-lounge"
+},
+{
+"n": "Ysabel",
+"c": "burger",
+"city": "West Hollywood",
+"a": "945 North Fairfax Avenue",
+"t": [
+"~6 min walk from Hollywood Improv"
+],
+"lat": 34.08866,
+"lon": -118.36176,
+"geo": "osm",
+"src": "osm",
+"added": "2026-12-08",
+"zip": "90046",
+"u": "http://www.ysabel.la/"
+},
+{
+"n": "Antonio's",
+"c": "tacos",
+"city": "Los Angeles",
+"a": "7470 Melrose Avenue",
+"t": [
+"~9 min walk from Hollywood Improv"
+],
+"lat": 34.0835,
+"lon": -118.3528,
+"geo": "osm",
+"src": "osm",
+"added": "2026-12-08",
+"zip": "90046"
+},
+{
+"n": "JOOM Bangkok Cafe",
+"c": "thai",
+"city": "Los Angeles",
+"t": [
+"~10 min walk from Hollywood Improv"
+],
+"lat": 34.07645,
+"lon": -118.36072,
+"geo": "osm",
+"src": "osm",
+"added": "2026-12-08",
+"u": "http://joombangkok.com/"
 }
 ]
 }
