@@ -56,6 +56,7 @@ below adds a real "% correct" number.
 |---|---|---|
 | Daily 5:38 AM | Daily refresh (existing) | New shows, 50 venues, extras |
 | Daily ~8 AM | Ticketmaster Action (existing) + **SeatGeek pass (new, needs free key)** | TM prices/times; SeatGeek fills missing times, prices, Google links |
+| Twice daily ~8:41 AM / 4:41 PM | **Venue pages Action** (`scripts/venue_pages.py`) | Reads event data built into ~20 venue pages (Live Nation, DICE, comedy.tickets…): re-checks ~260 shows, times, prices, links. No Claude usage |
 | Daily 2:47 PM | **14-day accuracy pass (new scheduled task)** | 30 worst venues for the next 14 days: re-seen, times, face prices, links |
 | Mon 7:13 PM | **Weekly audit (new scheduled task)** | 25 random shows checked against official pages = true % correct; 8 beach/stargazing hours on the first Monday |
 
