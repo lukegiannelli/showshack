@@ -93,6 +93,17 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
       ok("Privacy link is there", !!(await p.$('#bYou a[href="privacy.html"]')));
       ok("No script errors on You", !p._errs.length, p._errs.join(" | "));
       await p.context().close(); }
+    // 3b. Reports work without signing in: "Something wrong?" on a show card calls report_listing with a phone id
+    { let sent = null;
+      const p = await page(br, { init: returning, rpc: (fn, body) => fn === "report_listing" ? ((sent = body), { status: 204, json: null }) : undefined });
+      await p.evaluate(() => document.querySelector(".bfc .bfc-sr").click()); await p.waitForTimeout(600);   // flip the first card
+      await p.evaluate(() => document.querySelector(".bfc [data-wrong]").click()); await p.waitForTimeout(200);
+      ok("Report form opens without sign-in", !!(await p.$("form.wrongf")));
+      await p.evaluate(() => { document.querySelector("form.wrongf input[name=n]").value = "Starts at 9"; }); await p.evaluate(() => document.querySelector("form.wrongf button[type=submit]").click()); await p.waitForTimeout(800);
+      ok("Report is sent with a phone id, no account", !!sent && sent.p_kind === "wrong" && /^[a-z0-9]{12,40}$/.test(sent.p_device || ""), JSON.stringify(sent));
+      ok("Report shows a thank-you", !!(await p.$(".wrongf-ok")));
+      ok("No script errors sending a report", !p._errs.length, p._errs.join(" | "));
+      await p.context().close(); }
     // 4. Afters search filters spots and suggests shows
     { const p = await page(br, { init: returning });
       await p.click('[data-spots="after"]'); await p.waitForTimeout(600);

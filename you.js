@@ -193,14 +193,18 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button[data-re
   (a==="on"?remOn():a==="off"?remOff():a==="test"?remTest():Promise.resolve()).catch(()=>{remMsg="Something went wrong. Try again.";drawRem();});},true);
 document.addEventListener("change",ev=>{if(ev.target.closest("input[data-rem]")&&remState&&remState.on)remSave().catch(()=>{});},true);
 
-/* ===== report a missing show ===== */
-function missHTML(){if(!C.user)return `<p class="bset-p">Know a show that's not on here? Sign in above and tell us, or add it yourself from a flyer on Home.</p><div class="bset-acts"><button type="button" data-qflyer>📸 Add one from a flyer</button></div>`;
+/* ===== reports (missing show, "something wrong"): no sign-in needed. report_listing() in supabase/anon-reports.sql caps them
+   (5 a day per phone, 10 per account, 100 a day from everyone not signed in). The phone id is random and only used for that cap. ===== */
+function devId(){let d=SH.store.raw("shack-dev");if(!/^[a-z0-9]{12,40}$/.test(d||"")){d=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>"abcdefghijkmnpqrstuvwxyz23456789"[x%32]).join("");SH.store.put("shack-dev",d);}return d;}
+async function sendReport(kind,what,link,showId){const sb=await C.client();const {error}=await sb.rpc("report_listing",{p_kind:kind,p_what:what,p_link:link||null,p_show_id:showId||null,p_device:C.user?null:devId()});if(error)throw error;}
+const capMsg=e=>/cap/.test(String(e&&e.message))?"That's the limit for today. Thanks! Try again tomorrow.":"Couldn't send that. Try again.";
+function missHTML(){
   return `<form class="bmiss-f" data-miss-form><textarea name="w" maxlength="300" rows="2" required placeholder="Artist, venue and date, e.g. Khruangbin at the Observatory, Dec 12">${E(missDraft)}</textarea>
     <input name="l" type="url" maxlength="300" placeholder="Link to the listing (optional)"><button type="submit" class="bpass-share">Send it in</button></form>${missMsg?`<p class="bset-msg">${E(missMsg)}</p>`:""}`;}
 document.addEventListener("submit",async ev=>{const f=ev.target.closest("[data-miss-form]");if(!f)return;ev.preventDefault();ev.stopPropagation();
   const what=f.w.value.trim(),link=f.l.value.trim();if(what.length<3)return;
-  try{const sb=await C.client();const {error}=await sb.from("missing_reports").insert({user_id:C.user.id,what,link:/^https?:\/\//.test(link)?link:null});if(error)throw error;missMsg="Thanks! We'll look for it and add it.";missDraft="";}
-  catch(e){missMsg=/cap/.test(String(e&&e.message))?"That's 10 for today, thanks! Try again tomorrow.":"Couldn't send that. Try again.";}
+  try{await sendReport("missing",what,/^https?:\/\//.test(link)?link:null);missMsg="Thanks! We'll look for it and add it.";missDraft="";}
+  catch(e){missMsg=capMsg(e);}
   const el=$("bMiss");if(el)el.innerHTML=missHTML();if(admin)refreshAdmin();},true);
 
 /* ===== owner: Hivemind808 at a glance (same data as the full insights screen), with a button to open it ===== */
@@ -218,13 +222,12 @@ document.addEventListener("click",ev=>{if(!ev.target.closest("[data-yins]"))retu
   const b=document.querySelector("#bSet [data-sins]");if(b)b.click();},true);
 
 /* ===== "Something wrong with this listing?" on an opened show card: pick what, add a note, send. Lands in Owner → Review
-   (missing_reports, kind 'wrong'). Needs sign-in, like missing-show reports (10 a day each). ===== */
+   (missing_reports, kind 'wrong'). No sign-in needed (see sendReport above). ===== */
 const WRONG=[["time","Wrong time or date"],["cancel","Cancelled or postponed"],["price","Wrong price or link"],["place","Wrong venue"],["other","Something else"]];
 function wrongEv(b){const id=b.dataset.wrong,e=[...(state.events||[]),...(state.picks||[])].find(x=>hid(x)===id);return e?{...e,start:b.dataset.nd||e.start}:null;}
 document.addEventListener("click",async ev=>{
   const b=ev.target.closest("[data-wrong]");
   if(b){ev.preventDefault();ev.stopPropagation();
-    if(!C.user){say("Sign in on the You tab to send a fix (it's free, just your email)","Sign in",()=>openYou("signin"));return;}
     const box=document.createElement("form");box.className="wrongf";box.dataset.wrongForm=b.dataset.wrong;box.dataset.nd=b.dataset.nd||"";
     box.innerHTML=`<p>What's wrong?</p><div class="wrong-ch">${WRONG.map(([k,t],i)=>`<label><input type="radio" name="r" value="${k}"${i?"":" checked"}> ${t}</label>`).join("")}</div>
       <input name="n" maxlength="160" placeholder="What's right, if you know (optional)" aria-label="What's right" autocomplete="off">
@@ -237,9 +240,9 @@ document.addEventListener("submit",async ev=>{const f=ev.target.closest("[data-w
   const r=(f.querySelector("input[name=r]:checked")||{}).value||"other",why=(WRONG.find(w=>w[0]===r)||WRONG[4])[1],note=f.n.value.trim();
   const what=`[${why}] ${e.title} · ${[e.venue,e.city].filter(Boolean).join(", ")}${e.start?" · "+e.start:""}${note?" — "+note:""}`.slice(0,300);
   const btn=f.querySelector("button[type=submit]");btn.disabled=true;
-  try{const sb=await C.client();const {error}=await sb.from("missing_reports").insert({user_id:C.user.id,what,link:(typeof safeUrl==="function"&&safeUrl(e.url))||null,kind:"wrong",show_id:String(e.id).slice(0,120)});
-    if(error)throw error;f.outerHTML=`<p class="wrongf-ok">Thanks, sent ✓ We'll check it.</p>`;}
-  catch(err){btn.disabled=false;say(/cap/.test(String(err&&err.message))?"That's 10 reports today. Thanks! Try again tomorrow.":"Couldn't send that. Try again.");}},true);
+  try{await sendReport("wrong",what,(typeof safeUrl==="function"&&safeUrl(e.url))||null,String(e.id).slice(0,120));
+    f.outerHTML=`<p class="wrongf-ok">Thanks, sent ✓ We'll check it.</p>`;}
+  catch(err){btn.disabled=false;say(capMsg(err));}},true);
 
 /* ===== owner review: flyer shows, missing-show reports, coverage gaps ===== */
 async function refreshAdmin(){if(!C.user)return;try{const sb=await C.client();const {data}=await sb.rpc("is_admin");admin=!!data;
