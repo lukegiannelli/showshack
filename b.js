@@ -35,7 +35,7 @@ const goStart=()=>{if(window.SHACK_YOU)SHACK_YOU.open("start");};
 bStart.onclick=goStart;
 // asked once; waits while you're typing in a box or have a form open, so it never sits on top of what you're doing
 function askStart(){if(origin)return;try{if(SH.store.raw("shack-askstart"))return;}catch(e){return;}let n=0;
-  const busy=()=>{const a=document.activeElement;return (a&&a.matches&&a.matches("input,textarea,select"))||!!document.querySelector(".wrongf,dialog[open]:modal");};
+  const busy=()=>{const a=document.activeElement;return (a&&a.matches&&a.matches("input,textarea,select"))||(()=>{try{return !!document.querySelector(".wrongf,dialog[open]:modal");}catch(e){return !!document.querySelector(".wrongf,dialog[open]");}})();};
   const go=()=>{if(origin)return;if(busy()){if(n++<20)setTimeout(go,3000);return;}try{SH.store.put("shack-askstart","1");}catch(e){}
     if(window.NIGHT&&NIGHT.toast)NIGHT.toast("📍 Want drive times on every show? Set where you leave from.","Set it",goStart,9000);};
   setTimeout(go,350);}
