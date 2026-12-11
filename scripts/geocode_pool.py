@@ -37,11 +37,16 @@ def run(PATH):
         for e in items: e["a"] = street_only(e["addr"])
     else:
         items = data["places"]
-    done = miss = 0
+    done = miss = skip = 0
     seen = {}   # (street, city) -> hit; a venue with 46 shows is looked up once
     for p in items:
         if isinstance(p.get("lat"), (int, float)) and p.get("geo") not in ROADS:
             continue
+        street, city = str(p.get("a") or "").strip(), str(p.get("city") or "").strip()
+        if not street or not city or "none" in (street.lower(), city.lower()):
+            # A listing with no street or city can't be looked up; skip it rather than crash the whole run
+            # (Dec 2026: four shows seeded with city null and addr "Venue, None, CA" stopped every run for days).
+            skip += 1; print("SKIP", p.get("n") or p.get("title"), "- no street or city"); continue
         key = (p["a"].lower(), p["city"].lower())
         if key in seen:
             hit = seen[key]
@@ -81,6 +86,6 @@ def run(PATH):
     else:
         txt = json.dumps(data, ensure_ascii=False, indent=0)
     open(PATH, "w", encoding="utf-8").write(txt)
-    print(f"{PATH}: geocoded {done}, missed {miss}")
+    print(f"{PATH}: geocoded {done}, missed {miss}, skipped {skip} (no street or city)")
 for P in PATHS:
     run(P)
