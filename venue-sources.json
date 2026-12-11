@@ -130,7 +130,7 @@
     "concert"
    ],
    "calendar": "https://www.songkick.com/venues/104336-pappy-and-harriets",
-   "how": "not reached 2026-12-10: only stale songkick || songkick venue page (stored copy 12/7) lists only 12/6-12/13 shows; TM venue page stale 2025",
+   "how": "not reached 2026-12-10: fetch blocked: ticketmaster venue page HTTP 403; other results resale/songkick only",
    "listed": 55,
    "recurring": 0,
    "lastChecked": "2026-12-07"
@@ -263,7 +263,7 @@
     "comedy"
    ],
    "calendar": "https://gametime.co/ontario-improv-comedy-club-tickets/venues/ontario_improv",
-   "how": "gametime venue page only (resale); official not reached",
+   "how": "not reached 2026-12-10: not reached: search returned only resale/aggregator pages (tickpick, concertfix, songkick); no official or primary page surfaced",
    "listed": 110,
    "recurring": 0,
    "lastChecked": "2026-12-10"
@@ -479,10 +479,10 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/event/rZ7HnEZ1AfuvQ7/robert-glasper-holiday-residency",
-   "how": "not reached 2026-12-10: only stale livenation copy || not reached 2026-12-09: livenation Glasper page (stored copy 12/8) lists Dec 10-13 via TicketWeb, no times/prices; search gave tickpick/songkick only",
+   "how": "livenation.com Robert Glasper page only (Dec 10-13 via TicketWeb, no prices); other Blue Note shows not confirmed",
    "listed": 59,
    "recurring": 0,
-   "lastChecked": "2026-12-08"
+   "lastChecked": "2026-12-10"
   },
   {
    "name": "BMO Stadium",
@@ -506,7 +506,7 @@
     "theater"
    ],
    "calendar": "https://www.livenation.com/venue/rZ7HnEZa7Yy/catalina-jazz-club-events",
-   "how": "not reached 2026-12-10: no current calendar in results || not reached 2026-12-09: only broadwayworld (lists just MTG Holiday Hour Dec 9); no livenation/TM page in results",
+   "how": "not reached 2026-12-10: not reached: results only songkick/americanarenas/broadwayworld, stale ticketweb pages",
    "listed": 27,
    "recurring": 0,
    "lastChecked": "2026-12-03"
@@ -559,7 +559,7 @@
     "theater"
    ],
    "calendar": "https://www.cryptoarena.com/events/detail/katseye26",
-   "how": "cryptoarena.com event page via search; Load More hides later dates",
+   "how": "not reached 2026-12-10: fetch blocked: AXS venue page 403; cryptoarena.com page fetched but showed 'no upcoming events' (not a usable calendar)",
    "listed": 25,
    "recurring": 0,
    "lastChecked": "2026-12-10"
@@ -601,7 +601,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/echoplex-billets-los-angeles/venue/74535",
-   "how": "TM venue page via search works (page 1, times, no prices)",
+   "how": "Ticketmaster venue page 403; read only livenation.com Echo 25 event page (12/17 6:00 PM, no price)",
    "listed": 27,
    "recurring": 0,
    "lastChecked": "2026-12-10"
@@ -614,7 +614,7 @@
     "concert"
    ],
    "calendar": "https://songkick.com/venues/1039-el-rey-theatre",
-   "how": "not reached 2026-12-08: songkick venue page shows first 5 of 39 only (songkick concert links added); no official/seller page read",
+   "how": "not reached 2026-12-10: fetch blocked: HTTP 403 (axs venue page, axs event page); only aggregator/search snippets seen",
    "listed": 28,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -786,7 +786,7 @@
     "concert"
    ],
    "calendar": "https://gametime.co/hollywood-palladium-tickets/venues/hollywood_palladium",
-   "how": "not reached 2026-12-09: TM/AXS/consequence pages were stale or had no titles; no gametime result in search",
+   "how": "not reached 2026-12-10: fetch blocked: Ticketmaster venue pages HTTP 403 (two URLs); other results resale/aggregators",
    "listed": 40,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -799,7 +799,7 @@
     "theater"
    ],
    "calendar": "https://www.broadwayinhollywood.com/",
-   "how": "broadwayinhollywood.com home lists season; no per-show times/prices",
+   "how": "broadwayinhollywood.com Elf event page read today; times only, no prices; no shows listed Dec 14-24",
    "listed": 18,
    "recurring": 0,
    "lastChecked": "2026-12-10"
@@ -813,7 +813,7 @@
     "concert"
    ],
    "calendar": "https://www.vividseats.com/kia-forum-tickets/venue/671",
-   "how": "vividseats venue page (search result) lists 25 events through 5/22/27 with from-prices and event URLs; page 2 (Calvin Harris, Lizzy McAlpine, Kings of Leon etc.) has no URL in results. Ticketmaster ve",
+   "how": "not reached 2026-12-10: fetch blocked: ticketmaster venue page HTTP 403; other results songkick/tickpick/consequence",
    "listed": 34,
    "recurring": 0,
    "lastChecked": "2026-12-05"
@@ -854,7 +854,7 @@
     "concert"
    ],
    "calendar": "https://gametime.co/largo-at-the-coronet-tickets/venues/largo_at_the_coronet",
-   "how": "vividseats venue page via search (resale); largo-la.com not surfaced",
+   "how": "not reached 2026-12-10: fetch blocked: AXS venue page 403; no largo-la.com or other primary page surfaced in search",
    "listed": 19,
    "recurring": 0,
    "lastChecked": "2026-12-10"
@@ -945,7 +945,7 @@
     "concert"
    ],
    "calendar": "https://www.themoroccan.com/",
-   "how": "not reached 2026-12-10: TM page stale copy || not reached 2026-12-09: gametime page nav only, no listings",
+   "how": "not reached 2026-12-10: fetch blocked: Ticketmaster venue page 403; no other primary page found in search",
    "listed": 39,
    "recurring": 0,
    "lastChecked": "2026-12-02"
@@ -1077,7 +1077,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAJ6daA/the-regent-theater-events",
-   "how": "Live Nation venue page via search: titles/times thru Mar, no prices",
+   "how": "livenation.com Regent venue page read today; titles/times only, no prices",
    "listed": 43,
    "recurring": 0,
    "lastChecked": "2026-12-10"
@@ -1196,7 +1196,7 @@
     "concert"
    ],
    "calendar": "https://gametime.co/teragram-ballroom-tickets/venues/teragram_ballroom",
-   "how": "not reached 2026-12-08: TM venue page stale; no calendar read",
+   "how": "not reached 2026-12-10: fetch blocked: Ticketmaster venue pages 403 (two different URLs)",
    "listed": 40,
    "recurring": 0,
    "lastChecked": "2026-12-07"
@@ -1235,10 +1235,10 @@
     "comedy"
    ],
    "calendar": "https://seatgeek.com/venues/the-comedy-store-1/tickets",
-   "how": "not reached 2026-12-10: only americanarenas resale || seatgeek venue page fetch lists 26 shows (resale from-prices, some odd); comedy.tickets not reached",
+   "how": "comedy.tickets Original Room venue page only; Main Room page not reached, so Main Room shows unconfirmed",
    "listed": 19,
    "recurring": 0,
-   "lastChecked": "2026-12-09"
+   "lastChecked": "2026-12-10"
   },
   {
    "name": "The Continental Club",
@@ -1313,7 +1313,7 @@
     "comedy"
    ],
    "calendar": "https://groundlings.com/shows",
-   "how": "groundlings.com/shows via search; series + one-offs, no prices",
+   "how": "groundlings.com/shows read today; no prices shown; recurring shows listed by weekly pattern, Dec 24 Cookin' with GAS inferred so not added",
    "listed": 27,
    "recurring": 0,
    "lastChecked": "2026-12-10"
@@ -1382,7 +1382,7 @@
     "concert"
    ],
    "calendar": "https://gametime.co/roxy-theatre-tickets/venues/the_roxy_theatre",
-   "how": "not reached 2026-12-10: stale songkick/AXS || gametime venue page via search (cached 11/28): dates/times/resale from; AXS venue page empty; no event URLs",
+   "how": "not reached 2026-12-10: not reached: results only songkick/tickpick/resale",
    "listed": 35,
    "recurring": 0,
    "lastChecked": "2026-12-09"
@@ -1434,7 +1434,7 @@
     "concert"
    ],
    "calendar": "https://www.songkick.com/venues/780-wiltern",
-   "how": "not reached 2026-12-10: TM copy stale (2025) || songkick venue page gives 5 dates no times; TM page stale (2025); gametime page nav only",
+   "how": "not reached 2026-12-10: fetch blocked: Ticketmaster venue page 403 (search results showed it stale anyway); no official page surfaced",
    "listed": 72,
    "recurring": 0,
    "lastChecked": "2026-12-09"
@@ -1447,7 +1447,7 @@
     "concert"
    ],
    "calendar": "https://gametime.co/troubadour-tickets/venues/troubador_la",
-   "how": "gametime venue page via search: ~35 events through 5/20/27 with times and from-prices",
+   "how": "not reached 2026-12-10: fetch blocked: AXS venue page 403 and AXS event page 403",
    "listed": 37,
    "recurring": 0,
    "lastChecked": "2026-12-05"
@@ -1499,10 +1499,10 @@
     "concert"
    ],
    "calendar": "https://www.laphil.com/events/holiday-sing-along-2026",
-   "how": "not reached 2026-12-10: laphil.com not in search results || not reached 2026-12-09: search gave only songkick/tickpick pages; no official page read",
+   "how": "laphil.com events list read today (no times/prices for most); Dec 10 Dudamel and Dec 13 Holiday Sing-Along (wdch id) not on it",
    "listed": 56,
    "recurring": 0,
-   "lastChecked": "2026-12-07"
+   "lastChecked": "2026-12-10"
   },
   {
    "name": "Whisky a Go Go",
@@ -1512,7 +1512,7 @@
     "concert"
    ],
    "calendar": "https://www.vividseats.com/whisky-a-go-go-tickets/venue/1873",
-   "how": "not reached 2026-12-10: only gametime/tickpick || not reached 2026-12-09: only songkick venue page (5 shows Dec 10-13, matches ours; 94 upcoming); no official/TM page in results",
+   "how": "not reached 2026-12-10: not reached: search gave only songkick/consequence; one TicketWeb page (Lynch Mob 12/27) fetched, none of our shows on it",
    "listed": 94,
    "recurring": 0,
    "lastChecked": "2026-12-08"
@@ -1643,7 +1643,7 @@
     "comedy"
    ],
    "calendar": "https://gametime.co/brea-improv-comedy-club-tickets/venues/brea_improv_comedy_club",
-   "how": "gametime venue page (partial, resale only); TM/improv.com not read",
+   "how": "livenation.com Marlon Wayans artist page (5 Brea shows Dec 11-13, no times/prices); other Brea shows not confirmed",
    "listed": 112,
    "recurring": 0,
    "lastChecked": "2026-12-10"
@@ -1853,7 +1853,7 @@
     "concert"
    ],
    "calendar": "https://gametime.co/house-of-blues-tickets/venues/house_of_blues_anaheim",
-   "how": "not reached 2026-12-09: TM venue page fetch returned stale 2025 copy; gametime venue page seen in search but not fetched",
+   "how": "not reached 2026-12-10: fetch blocked: HTTP 403 (ticketmaster venue page, two URL variants)",
    "listed": 49,
    "recurring": 0,
    "lastChecked": "2026-12-08"
@@ -2143,10 +2143,10 @@
     "theater"
    ],
    "calendar": "https://www.vividseats.com/renee-and-henry-segerstrom-concert-hall-tickets/venue/6503/seating-chart",
-   "how": "not reached 2026-12-09: pacificchorale.org/shows read (only Tis the Season Dec 20-23 5 PM, no prices); no full calendar",
+   "how": "philharmonicsociety.org calendar (Voctave Dec 15) and pacificsymphony.org family page read; full Segerstrom/Pacific Symphony calendar not reached",
    "listed": 107,
    "recurring": 0,
-   "lastChecked": "2026-12-04"
+   "lastChecked": "2026-12-10"
   },
   {
    "name": "Segerstrom Hall",
@@ -2525,7 +2525,7 @@
     "concert"
    ],
    "calendar": "https://www.houseofblues.com/sandiego",
-   "how": "gametime venue page (partial); HoB/LN not read",
+   "how": "not reached 2026-12-10: fetch blocked: HTTP 403 (ticketmaster venue page, axs venue page)",
    "listed": 74,
    "recurring": 0,
    "lastChecked": "2026-12-10"
@@ -2723,7 +2723,7 @@
     "theater"
    ],
    "calendar": "https://www.sandiegotheatres.org/calendar-list",
-   "how": "sandiegotheatres calendar-list via search; first 9 only (Load More)",
+   "how": "sandiegotheatres.org Nutcracker and Jo Koy event pages (10 Nutcracker showings listed; no prices shown)",
    "listed": 69,
    "recurring": 0,
    "lastChecked": "2026-12-10"
@@ -2829,7 +2829,7 @@
     "comedy"
    ],
    "calendar": "https://comedy.tickets/venue/the-american-comedy-co/",
-   "how": "comedy.tickets venue page via search (20 of 40, from Dec 31)",
+   "how": "not reached 2026-12-10: not reached: comedy.tickets venue page showed only shows from Dec 31 on ('Load More' not expanded); Dec 10-24 shows not confirmed",
    "listed": 35,
    "recurring": 0,
    "lastChecked": "2026-12-10"
@@ -2843,7 +2843,7 @@
     "concert"
    ],
    "calendar": "https://songkick.com/venues/5342-casbah",
-   "how": "americanarenas list (aggregator) for finding; casbah site/seetickets not in results",
+   "how": "not reached 2026-12-10: not reached: search gave only songkick/aggregators; seetickets page had no show listings",
    "listed": 30,
    "recurring": 0,
    "lastChecked": "2026-12-10"
@@ -3124,10 +3124,10 @@
     "comedy"
    ],
    "calendar": "https://www.livenation.com/fr-ca/venue/rZ7HnEZ17rbkf/corona-improv-events",
-   "how": "fr-ca livenation venue page via search+WebFetch: 48 events, 24h times, no prices; lists through Mar 13 2027; later shows (Apr+) not on page but still on comedy.tickets",
+   "how": "livenation.com fr-ca Corona Improv venue page (primary, links to ticketweb events); lists 11 shows 12/10-12/20, none 12/21-24; no prices shown (comedy.tickets prices are third-party, not used)",
    "listed": 69,
    "recurring": 0,
-   "lastChecked": "2026-12-09"
+   "lastChecked": "2026-12-10"
   },
   {
    "name": "The Nimoy (CAP UCLA)",
@@ -3166,10 +3166,10 @@
     "theater"
    ],
    "calendar": "https://www.gametime.co/venues/balboa_theatre",
-   "how": "search then WebFetch gametime venue page: 34 events with time + from-price, no per-event URLs. Not on gametime page: 12/7 Laurel & Hardy, 12/16 Glory of Christmas, 12/19 Irish Christmas, 1/29 Tragos A",
+   "how": "read sandiegotheatres.org (official) Love Actually event page only; other shows not confirmed (TM/venue pages not fetched)",
    "listed": 49,
    "recurring": 0,
-   "lastChecked": "2026-12-06"
+   "lastChecked": "2026-12-10"
   },
   {
    "name": "Genghis Cohen",
