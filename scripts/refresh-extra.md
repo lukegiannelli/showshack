@@ -229,6 +229,18 @@ Food trucks (`c: "truck"`) and speakeasies (`c: "speak"`) live in `afters.json` 
 the app shows a rough area, not an exact pin. Only add a truck when a source names its usual corner; never one that
 roams a whole city. Put the year of the newest source in its tags when it's older than this year.
 
+## Promoter lists (Insomniac and the like): never a placeholder venue
+
+Insomniac's list and URLs say "los-angeles-ca", not the room. On Dec 12, 25 shows went in as "LA venue (see tickets)"
+pinned to LA city hall: 16 were copies of shows we already listed at the Palladium, BMO, the Coliseum or Ace Mission,
+and the rest showed fake drive times.
+- Take the venue from the event page itself, or WebSearch `"<artist>" <date> Los Angeles venue`. Most Insomniac club
+  nights are at the Hollywood Palladium, Avalon Hollywood, Exchange LA or Academy LA, but never assume: confirm per show.
+- Before adding, look for the same date + artist at a real venue (Ticketmaster/AXS copies are common). If one exists,
+  only swap its link to the Insomniac event page when the current link is a venue list or a Google search.
+- No venue found: skip the show. Never write "see tickets" / "TBA" venues or a city-center pin. `tidy.py` step 5 drops
+  placeholder copies of shows we already have and clears placeholder pins, but treat that as a safety net.
+
 ## New-show sweeps: platforms & civic calendars (every run, about 6 tool calls)
 
 Most of our shows come from Ticketmaster and venue calendars, which miss DIY nights, club nights, pop-ups and free city
@@ -236,7 +248,7 @@ events. `venue-sources.json` → `sources` lists the wider sources (DICE, Reside
 Bandsintown, LA Cultural Affairs, OC Parks). Each run:
 
 1. Pick the **one** source with the oldest `lastChecked` (null = never, goes first). Skip Insomniac and Coachella here;
-   they have their own handling.
+   they have their own handling (Insomniac: see "Promoter lists" below).
 2. Same FETCH RULE as above: WebSearch for it (e.g. `dice.fm los angeles events this week`, `ra.co los angeles events`,
    `19hz socal listings`, `culture.lacity.gov events december`), then WebFetch only URLs from those results.
    **Event pages found on a list page count as "from a file", not from a search.**
