@@ -11,6 +11,10 @@ Fixes the mistakes the refresh rules forbid but that still slip through, so they
      usually Ticketmaster's): the single-set copy merges into the combined one (which picks up its tmId).
   3. Backwards price ranges ("$65–$55"): the refresh updated the "from" price but not the old "to"; the "to" is dropped.
   4. Venue aliases: one room listed under two names splits it on the Venues tab (VENUE_ALIAS, official name wins).
+  5. Placeholder venues ("LA venue (see tickets)", "Venue TBA"): promoter lists like Insomniac's name the city but not
+     the room, and the refresh pinned them to the city center (fake drive times). If the same show is already listed
+     at a real venue in that city on that day (same first two words of the title), the placeholder copy is dropped
+     (its official link replaces a venue-list / Google-search link on the real one). Otherwise its pin is cleared.
 Never invents anything and never renames an id. Prints one summary line (used in the commit message).
 Usage: python3 scripts/tidy.py events.json"""
 import json, re, sys, urllib.parse
@@ -19,6 +23,7 @@ PATH = sys.argv[1] if len(sys.argv) > 1 else "events.json"
 BANNED = ("theater.guide", "karlobag", "eventworld", "concerts50", "technoairlines", "catchmovement", "developer.songkick.com")
 # other spelling -> official name (checked against the venue's own site)
 VENUE_ALIAS = {"Cal Coast Credit Union Amphitheater": "Cal Coast Credit Union Open Air Theatre"}   # as.sdsu.edu/calcoast
+PLACEHOLDER = re.compile(r"(?i)see tickets|venue tba|\btba\b|to be announced|secret location")
 PRICE_FIELDS = ("priceFrom", "priceTo", "priceAsOf", "priceSrc", "priceWas", "priceChangedAt")
 
 
@@ -44,6 +49,29 @@ CLOCK = re.compile(r"(\d{1,2})(?::(\d\d))?\s*([ap])\.?\s?m\b", re.I)
 DOORS = re.compile(r"doors?\s*(?:open\s*)?(?:at\s*)?\d{1,2}(?::\d\d)?\s*[ap]\.?\s?m\b", re.I)
 def set_times(t):   # '7:00 PM & 9:30 PM' -> {1140, 1290}; doors times don't count
     return {(int(h) % 12 + (12 if a.lower() == "p" else 0)) * 60 + int(m or 0) for h, m, a in CLOCK.findall(DOORS.sub("", str(t or "")))}
+
+
+def head2(t): return [norm(w) for w in str(t or "").split()[:2]]
+def weak_url(u): return not u or "google.com/search" in u or re.search(r"gametime\.co/[^/]+/venues/|/venues?/[^/]*$", u)
+
+
+def placeholders(evs, drop):
+    """step 5: placeholder-venue copies of shows we already list at the real venue are dropped; the rest lose the fake pin"""
+    dropped = unpinned = 0
+    real = {}
+    for i, e in enumerate(evs):
+        if e.get("start") and not PLACEHOLDER.search(str(e.get("venue") or "")):
+            real.setdefault((norm(e.get("city")), e["start"]), []).append(i)
+    for i, e in enumerate(evs):
+        if i in drop or not PLACEHOLDER.search(str(e.get("venue") or "")): continue
+        h = head2(e.get("title"))
+        twin = next((j for j in real.get((norm(e.get("city")), e.get("start")), []) if j not in drop and head2(evs[j].get("title")) == h), None)
+        if twin is not None:
+            if weak_url(evs[twin].get("url")) and not weak_url(e.get("url")): evs[twin]["url"] = e["url"]
+            merge_into(evs, twin, i, drop); dropped += 1
+        elif e.get("lat") is not None or e.get("lon") is not None:
+            e["lat"] = e["lon"] = None; unpinned += 1
+    return dropped, unpinned
 
 
 def merge_into(evs, keep, i, drop):
@@ -75,11 +103,14 @@ def main():
             for k in PRICE_FIELDS: e[k] = None
             prices += 1
 
+    drop = set()
+    ph_dropped, ph_unpinned = placeholders(evs, drop)
+
     groups = {}
     for i, e in enumerate(evs):
+        if i in drop: continue
         if e.get("recurrence") or not e.get("start"): continue
         groups.setdefault((norm(e.get("venue")), e["start"], norm(e.get("title"))), []).append(i)
-    drop = set()
     for idx in groups.values():
         if len(idx) < 2: continue
         # split into shows by time; an entry with no time joins the group only when there is exactly one timed show
@@ -105,8 +136,8 @@ def main():
                 if len(ts) == 1 and ts <= set_times(evs[c]["time"]): merge_into(evs, c, i, drop)
     if drop: data["events"] = [e for i, e in enumerate(evs) if i not in drop]
 
-    msg = f"tidy: {len(drop)} duplicates merged, {links} links fixed, {prices} banned-source prices cleared, {ranges} backwards price ranges fixed, {venues} venue names fixed"
-    if drop or links or prices or ranges or venues:
+    msg = f"tidy: {len(drop) - ph_dropped} duplicates merged, {links} links fixed, {prices} banned-source prices cleared, {ranges} backwards price ranges fixed, {venues} venue names fixed, {ph_dropped} placeholder-venue copies dropped, {ph_unpinned} placeholder pins cleared"
+    if drop or ph_unpinned or links or prices or ranges or venues:
         json.dump(data, open(PATH, "w"), separators=(",", ":"), ensure_ascii=False)
     print(msg)
 
