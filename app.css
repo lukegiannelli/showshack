@@ -525,7 +525,7 @@ body.fx #bgfx{display:block}
 .wkstack:has(.wkdone) .wkdeck{height:150px}
 @media (prefers-reduced-motion:reduce){.wkc{transition:none}}
 
-/* venues: Chowder-style windows into a pinned, drifting nebula (nebula.js) */
+/* venues: Chowder-style windows into a pinned, drifting nebula (vsky.js sets --nx/--ny) */
 #nebfx{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:none}
 
 /* max drive: a neon sports sedan rides the slider */

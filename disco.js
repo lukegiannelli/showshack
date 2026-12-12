@@ -133,8 +133,30 @@
       g.fillStyle="#8fb4ff";[[-6,-3],[4,2],[-1,5],[7,-5]].forEach(([x,y],i)=>{star5(x,y,i%2?1.6:2.2,.8,0);g.fill();});}
     else if(k==="star"){g.save();g.shadowColor="rgba(255,224,102,.8)";g.shadowBlur=6;g.fillStyle="#ffe066";star5(0,0,7.5,3.4,0);g.fill();g.restore();g.fillStyle="#ff6fa5";g.beginPath();g.arc(0,0,1.8,0,6.2832);g.fill();}
     else if(k==="onion"){g.strokeStyle="#7ee0b8";g.lineWidth=1.6;g.beginPath();g.arc(0,0,2.6,0,6.2832);g.stroke();g.fillStyle="rgba(170,255,210,.35)";g.fill();}}
+  // ---- broth physics: the soup is a liquid. Its surface is a damped spring (it sloshes and overshoots when you swipe
+  // or spin the bowl, then settles), plus ripple rings where your finger lands, plus a slow idle swell. Everything that
+  // floats (toppings, noodles, broth stars) bobs on that surface and drifts with the slosh. Units: the broth disk (r = 1).
+  const SL={x:0,y:0,vx:0,vy:0},RIP=[];let slT=0,slTh=null,slOm=0;
+  function slosh(now){const dt=slT?Math.min(.05,(now-slT)/1000):0;slT=now;if(!dt){slTh=th;return;}
+    const om=(th-(slTh==null?th:slTh))/dt;slTh=th;const al=om-slOm;slOm+=(om-slOm)*.5;   // the bowl speeds up / slows down: the soup lags behind
+    SL.vx+=-al*.11;SL.vy+=al*.03;
+    const k=78,cd=2.2;   // ~1.4 sloshes a second, dies out in about 2 s
+    SL.vx+=(-k*SL.x-cd*SL.vx)*dt;SL.vy+=(-k*SL.y-cd*SL.vy)*dt;SL.x+=SL.vx*dt;SL.y+=SL.vy*dt;
+    const m=Math.hypot(SL.x,SL.y);if(m>.7){SL.x*=.7/m;SL.y*=.7/m;SL.vx*=.5;SL.vy*=.5;}
+    for(let i=RIP.length-1;i>=0;i--)if(now-RIP[i].t0>2600)RIP.splice(i,1);}
+  // surface height at broth point (X,Y), screen-aligned: tilt + idle swell + ripple wave packets
+  function surf(X,Y,now){const t=now/1000;let h=SL.x*X+SL.y*Y+.035*Math.sin(X*4.2+t*1.3)*Math.sin(Y*3.6-t*1.05);
+    for(const r of RIP){const age=(now-r.t0)/1000,w=Math.hypot(X-r.x,Y-r.y)-age*.9;if(w>-.45&&w<.45)h+=r.a*Math.exp(-age*1.5)*Math.cos(w*20)*Math.exp(-w*w*22);}
+    return h;}
+  // where something floating at canvas (x,y) sits right now: shifted with the slosh, lifted by the surface
+  const SHX=9,SHY=4;
+  function ride(x,y,now,lift){const h=surf((x-160)/BRX,(y-BCY)/(BRX*RK),now);return [x+SL.x*SHX,y+SL.y*SHY-h*(lift||9),h];}
+  // a drop into the soup at canvas point (x,y): rings + a shove
+  function plop(x,y,a,push){if(still)return;RIP.push({x:(x-160)/BRX,y:(y-BCY)/(BRX*RK),a,t0:performance.now()});if(RIP.length>6)RIP.shift();
+    if(push){SL.vx+=push;SL.vy+=(Math.random()-.5)*Math.abs(push)*.6;}}
   function drawRamen(){
     const now=performance.now(),bp=burstT?Math.min(1,(now-burstT)/750):0,c=160,show=Math.max(lv,burstT?3:0),fade=1-bp,K=bp*bp;
+    if(!still)slosh(now);
     g.clearRect(0,0,SZ,SZ);
     // a tiny ringed planet orbits the bowl: behind it on the far side, in front on the near side
     const oa=now/1500+th*.6,ox=c+Math.cos(oa)*RRX*1.32,oy=BCY+10+Math.sin(oa)*RRX*.36,front=Math.sin(oa)>0;
@@ -161,23 +183,36 @@
       g.fillStyle="#1a1038";g.beginPath();g.ellipse(c,BCY,RRX,RRX*RK,0,0,6.2832);g.fill();
       g.save();g.shadowColor="#b48cff";g.shadowBlur=12;g.strokeStyle=rg;g.lineWidth=4;g.beginPath();g.ellipse(c,BCY,RRX-2,(RRX-2)*RK,0,0,6.2832);g.stroke();g.restore();
       // broth: golden in the middle, nebula purple at the edges, warmer as you swipe
-      const brg=g.createRadialGradient(c-14,BCY-10,4,c,BCY,BRX);brg.addColorStop(0,`rgb(255,${206+show*8},${120+show*10})`);brg.addColorStop(.5,"#e8893a");brg.addColorStop(.85,"#8a3d8f");brg.addColorStop(1,"#3a1d5e");
-      g.save();g.beginPath();g.ellipse(c,BCY+2,BRX,BRX*RK,0,0,6.2832);g.fillStyle=brg;g.fill();g.clip();
-      for(const b of BST){const [x,y]=bxy(b.a,b.r);const tw=.35+.35*Math.sin(now/240+b.st*30);g.fillStyle=`rgba(255,250,220,${tw})`;g.beginPath();g.arc(x,y+2,.6+b.st*1.1,0,6.2832);g.fill();}
+      const bx=c+SL.x*SHX,by=BCY+SL.y*SHY;   // the soup sits a little off-centre while it sloshes
+      const brg=g.createRadialGradient(c-14-SL.x*22,BCY-10-SL.y*10,4,bx,by,BRX);brg.addColorStop(0,`rgb(255,${206+show*8},${120+show*10})`);brg.addColorStop(.5,"#e8893a");brg.addColorStop(.85,"#8a3d8f");brg.addColorStop(1,"#3a1d5e");
+      g.save();g.beginPath();g.ellipse(bx,by+2,BRX,BRX*RK,0,0,6.2832);g.fillStyle=brg;g.fill();g.clip();
+      // ripple rings (light crest + dark trough), squashed like the bowl
+      for(const r of RIP){const age=(now-r.t0)/1000,rad=age*.9,al=Math.min(1,r.a*2.2)*Math.exp(-age*1.5)*fade;if(al<.02)continue;
+        const rx=bx+r.x*BRX,ry=by+2+r.y*BRX*RK;
+        for(const [o,col,lw] of [[0,`rgba(255,246,214,${.75*al})`,1.6],[-.07,`rgba(90,28,60,${.45*al})`,2],[-.15,`rgba(255,240,200,${.35*al})`,1.1]]){const R=Math.max(.01,rad+o)*BRX;
+          g.strokeStyle=col;g.lineWidth=lw;g.beginPath();g.ellipse(rx,ry,R,R*RK,0,0,6.2832);g.stroke();}}
+      // meniscus: the soup climbs the wall on the high side while it sloshes
+      const sm=Math.hypot(SL.x,SL.y);if(sm>.02){const ang=Math.atan2(SL.y*RK,SL.x);g.strokeStyle=`rgba(255,236,190,${Math.min(.8,sm*1.6)*fade})`;g.lineWidth=2.4+sm*4;
+        g.beginPath();g.ellipse(bx,by+2,BRX-1.5,(BRX-1.5)*RK,0,ang-1.1,ang+1.1);g.stroke();}
+      for(const b of BST){const [x0,y0]=bxy(b.a,b.r),[x,y]=ride(x0,y0+2,now,6);const tw=.35+.35*Math.sin(now/240+b.st*30);g.fillStyle=`rgba(255,250,220,${tw})`;g.beginPath();g.arc(x,y,.6+b.st*1.1,0,6.2832);g.fill();}
       // noodles: wavy cream strands
       g.lineCap="round";g.lineJoin="round";
-      for(const n of NOOD){const pts=[];for(let i=0;i<=26;i++){const t=i/26,a=n.a0+n.span*t,r=Math.min(.95,n.r0+n.amp*Math.sin(n.f*t*6.283+n.ph));pts.push(bxy(a,r));}
+      for(const n of NOOD){const pts=[];for(let i=0;i<=26;i++){const t=i/26,a=n.a0+n.span*t,r=Math.min(.95,n.r0+n.amp*Math.sin(n.f*t*6.283+n.ph)),q=bxy(a,r);pts.push(ride(q[0],q[1],now,7));}
         const path=()=>curve(pts,2);
         g.strokeStyle="rgba(110,50,20,.45)";g.lineWidth=4.4;path();g.stroke();g.strokeStyle="#ffe9a8";g.lineWidth=2.6;path();g.stroke();g.strokeStyle="rgba(255,252,235,.8)";g.lineWidth=.8;path();g.stroke();}
+      // the shine on the soup slides opposite the slosh and wobbles with the waves
+      {const hx=c-22-SL.x*20,hy=BCY-12-SL.y*9,hh=surf((hx-c)/BRX,(hy-BCY)/(BRX*RK),now),sh=g.createRadialGradient(hx,hy,1,hx,hy,24);
+        sh.addColorStop(0,`rgba(255,255,240,${(.2+Math.min(.15,Math.abs(hh)*.6))*fade})`);sh.addColorStop(1,"rgba(255,255,240,0)");
+        g.save();g.globalCompositeOperation="lighter";g.fillStyle=sh;g.beginPath();g.ellipse(hx,hy,26+hh*20,(26+hh*20)*RK*.6,-.2,0,6.2832);g.fill();g.restore();}
       g.restore();g.globalAlpha=1;}
     // toppings: sorted far to near, flattened into the bowl; they fly out on the burst
-    const tops=RTOP.map(t=>{const [x,y,z]=bxy(t.a,t.r);return {t,x,y:y+2,z};}).sort((a,b)=>a.z-b.z);
-    for(const {t,x,y} of tops){let dx=x-c,dy=y-BCY;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;const k=K*(120+t.st*170);
-      g.save();g.globalAlpha=Math.max(0,1-bp*1.05);g.translate(x+dx*k,y+dy*k-bp*34*t.st);g.scale(1,RK+(1-RK)*bp);g.rotate(t.rot+th+bp*6*t.st);topping(t);g.restore();}
+    const tops=RTOP.map(t=>{const [x0,y0,z]=bxy(t.a,t.r),[x,y,h]=ride(x0,y0+2,now,t.k==="onion"?7:10);return {t,x,y,z,h};}).sort((a,b)=>a.z-b.z);
+    for(const {t,x,y,h} of tops){let dx=x-c,dy=y-BCY;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;const k=K*(120+t.st*170);
+      g.save();g.globalAlpha=Math.max(0,1-bp*1.05);g.translate(x+dx*k,y+dy*k-bp*34*t.st);g.scale(1,RK+(1-RK)*bp);g.rotate(t.rot+th+bp*6*t.st+h*.5);topping(t);g.restore();}
     if(bp<1){
       // noodle cracks: each swipe lays a glowing noodle across the bowl
       const pulse=.75+.25*Math.sin(now/90),ct=Math.cos(th),st2=Math.sin(th);
-      for(const k of CR){const pts=k.p.map(([u,v])=>[c+(u*ct-v*st2)*BRX,BCY+2+(u*st2+v*ct)*BRX*RK]);
+      for(const k of CR){const pts=k.p.map(([u,v])=>ride(c+(u*ct-v*st2)*BRX,BCY+2+(u*st2+v*ct)*BRX*RK,now,7));
         const path=()=>curve(pts,0);
         g.lineCap="round";g.lineJoin="round";g.globalAlpha=fade;
         g.strokeStyle="rgba(60,18,40,.85)";g.lineWidth=5*k.w;path();g.stroke();
@@ -242,6 +277,7 @@
     const m=f[3]||f[1];CR.push({p:walk(m[0],m[1],h+(Math.random()<.5?1:-1)*(.8+Math.random()*.6),4,.11),w:.55});}}
   function crack(){if(mode==="disco")CR.forEach(k=>{const m=k.p[k.p.length>>1];CR.push({p:walk(m[0],m[1],Math.random()*6.283,3,.1),w:.4});});
     if(mode==="ramen")CR.forEach(k=>{const m=k.p[k.p.length>>1];CR.push({p:noodle(m[0],m[1],Math.random()*6.283,8),w:.45});});
+    if(mode==="ramen"){plop(160,BCY,.6,dir*3);plop(160,BCY,.4,0);}
     busy=true;mode==="globe"?boomG():mode==="ramen"?ramenJingle():boom();go();
     function go(){ball.classList.remove("lv1","lv2");ball.classList.add("burst");burstT=performance.now();if(still)draw();
     buzz([40,30,90]);
@@ -340,12 +376,15 @@
   function mark(e){const rc=ball.getBoundingClientRect();tx=(e.clientX-rc.left-rc.width/2)/(rc.width/2);ty=-(e.clientY-rc.top-rc.height/2)/(rc.height/2);}
   function swipe(d,sp){if(busy)return;whoosh();dir=d||dir;idle=performance.now();spin=sp||.12;
     if(still){th+=dir*.7;draw();}
+    if(mode==="ramen"){const fx=160+tx*78,fy=160-ty*78;plop(fx,fy,.32+lv*.06,-dir*(1.6+lv*.5));}
     if(lv<3){(mode==="globe"?addRoutes:mode==="ramen"?addNoodles:addCracks)(tx,ty,lv===2?2:1);setLv(lv+1);mode==="globe"?ping(lv):mode==="ramen"?bloop(lv):tick(lv);buzz(12*(lv+1));}else crack();}
   // the whole disco area is the swipe zone (not just the ball); the ball keeps your finger's speed when you let go
   let trk=[];
   let fired=false;
   const vel=()=>{const a=trk[0],z=trk[trk.length-1],dtm=Math.max(16,z[1]-a[1]);return (z[0]-a[0])/dtm;};   // px per ms
-  box.addEventListener("pointerdown",e=>{unghost();if(busy)return;audio();x0=e.clientX;xs=x0;ys=e.clientY;onBall=!!e.target.closest(".dball");moved=0;fired=false;trk=[[e.clientX,performance.now()]];mark(e);try{box.setPointerCapture(e.pointerId);}catch(_){}});
+  box.addEventListener("pointerdown",e=>{unghost();if(busy)return;audio();x0=e.clientX;xs=x0;ys=e.clientY;onBall=!!e.target.closest(".dball");moved=0;fired=false;trk=[[e.clientX,performance.now()]];mark(e);
+    if(mode==="ramen"&&onBall)plop(160+tx*78,160-ty*78,.18,0);   // touch the soup: a little drip
+    try{box.setPointerCapture(e.pointerId);}catch(_){}});
   box.addEventListener("pointermove",e=>{if(x0==null)return;const dx=e.clientX-x0;moved=Math.max(moved,Math.abs(e.clientX-xs));
     th+=dx*.0128;x0=e.clientX;if(dx)dir=dx>0?1:-1;mark(e);const n=performance.now();trk.push([e.clientX,n]);while(trk.length>2&&n-trk[0][1]>90)trk.shift();spin=0;if(still)draw();
     if(!fired&&moved>=24&&Math.abs(e.clientX-xs)>Math.abs(e.clientY-ys)){fired=true;const v=vel();if(Math.abs(v)>.05)dir=v>0?1:-1;swipe(dir,.12);spin=0;}});   // sound + crack right as the swipe registers
