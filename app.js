@@ -409,19 +409,22 @@ function render(){
   const KW={club:"club dj nightlife rave",festival:"festival rave",comedy:"comedy standup stand up",theater:"theater theatre arts musical",openmic:"open mic",dance:"ecstatic dance",contact:"contact improv",sound:"sound bath",drum:"drum circle",social:"dance social salsa swing line",art:"art walk",market:"farmers market street fair flea",volunteer:"volunteer cleanup",concert:"concert live music"};
   const mine = state.kind==="mymusic"&&window.SHACK_MUSIC ? SHACK_MUSIC.ids() : null;   // "Match My Music" list
   const fresh = state.kind==="fresh"&&window.SHACK_FRESH ? SHACK_FRESH.ids() : null;   // "Just announced" list (this week)
-  evs=evs.filter(e=>!qw||!qw.length||(h=>qw.every(w=>h.includes(w)))(qS(norm([e.title,e.artists,e.venue,e.city,KW[e.kind]||e.kind,(e.genres||[]).join(" "),(e.genres||[]).includes("hiphop")?"hip hop rap rnb":""].join(" ")))))
+  // a venue page answers "what's on here?": it lists every upcoming show at that venue, whatever When / Genre /
+  // Drive / Cheap filters were last left on (those are remembered between visits and used to hide most of the list)
+  const vPage=state.venue!=="all";
+  evs=evs.filter(e=>vPage||!qw||!qw.length||(h=>qw.every(w=>h.includes(w)))(qS(norm([e.title,e.artists,e.venue,e.city,KW[e.kind]||e.kind,(e.genres||[]).join(" "),(e.genres||[]).includes("hiphop")?"hip hop rap rnb":""].join(" ")))))
     .filter(e=>state.venue==="all"||venueKey(e)===state.venue)
-    .filter(e=>state.kind==="all"||(String(state.kind).startsWith("g:")?!!(GROUPS[state.kind.slice(2)]&&GROUPS[state.kind.slice(2)].has(e.kind)):state.kind==="starred"?state.stars.has(skey(e)):state.kind==="picks"?e.added:state.kind==="mymusic"?!!(mine&&mine.has(e.id)):state.kind==="fresh"?!!(fresh&&fresh.has(e.id)):state.kind==="rave"?isRave(e):e.kind===state.kind))
-    .filter(e=>!state.sub||(state.sub==="dj"?(e.kind==="club"||(e.genres||[]).includes("electronic")):e.kind===state.sub))
-    .filter(e=>state.genre==="all"||(e.genres||[]).includes(state.genre))
-    .filter(e=>state.maxDrive>=180||!origin||(e._drive&&e._drive.mins<=state.maxDrive))
-    .filter(e=>{const r=dayRange(state.when);if(!r)return true;return e.start<=r[1]&&(e.end||e.start)>=r[0];})
-    .filter(e=>{if(!state.flags.cheap)return true;const pi=priceInfo(e);if(pi.sold)return false;if(pi.free)return true;if(pi.none)return isRec(e);return pi.est?(pi.hi!=null&&pi.hi<=40):pi.lo<=25;})
-    .filter(e=>{if(!state.flags.free)return true;const pi=priceInfo(e);return !!pi.free;})
-    .filter(e=>!state.flags.allages||likelyAllAges(e))
-    .filter(e=>!state.flags.over21||likely21(e))
-    .filter(e=>!state.flags.local||isSmall(e))
-    .filter(e=>!state.flags.transit||transitOf(e));
+    .filter(e=>vPage||state.kind==="all"||(String(state.kind).startsWith("g:")?!!(GROUPS[state.kind.slice(2)]&&GROUPS[state.kind.slice(2)].has(e.kind)):state.kind==="starred"?state.stars.has(skey(e)):state.kind==="picks"?e.added:state.kind==="mymusic"?!!(mine&&mine.has(e.id)):state.kind==="fresh"?!!(fresh&&fresh.has(e.id)):state.kind==="rave"?isRave(e):e.kind===state.kind))
+    .filter(e=>vPage||!state.sub||(state.sub==="dj"?(e.kind==="club"||(e.genres||[]).includes("electronic")):e.kind===state.sub))
+    .filter(e=>vPage||state.genre==="all"||(e.genres||[]).includes(state.genre))
+    .filter(e=>vPage||state.maxDrive>=180||!origin||(e._drive&&e._drive.mins<=state.maxDrive))
+    .filter(e=>{const r=!vPage&&dayRange(state.when);if(!r)return true;return e.start<=r[1]&&(e.end||e.start)>=r[0];})
+    .filter(e=>{if(vPage||!state.flags.cheap)return true;const pi=priceInfo(e);if(pi.sold)return false;if(pi.free)return true;if(pi.none)return isRec(e);return pi.est?(pi.hi!=null&&pi.hi<=40):pi.lo<=25;})
+    .filter(e=>{if(vPage||!state.flags.free)return true;const pi=priceInfo(e);return !!pi.free;})
+    .filter(e=>vPage||!state.flags.allages||likelyAllAges(e))
+    .filter(e=>vPage||!state.flags.over21||likely21(e))
+    .filter(e=>vPage||!state.flags.local||isSmall(e))
+    .filter(e=>vPage||!state.flags.transit||transitOf(e));
   state._shown=evs;
   const price=e=>{const m=pMid(priceInfo(e));return m??Infinity;};
   const bySort=state.kind==="starred"?"date":state.sort;   // Saved always reads by date, grouped by month
