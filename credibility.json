@@ -1,19 +1,19 @@
 {
  "note": "Weekly credibility audit (scripts/credibility.py explains the scoring). Scores are /10. 'worst' = spots to fix first.",
- "checked": "2026-12-08",
+ "checked": "2026-12-15",
  "areas": {
   "Food": {
    "score": 9.6,
-   "n": 164,
+   "n": 166,
    "sub": {
-    "hours": 9.7,
-    "location": 9.8,
-    "price": 8.9,
-    "fresh": 9.8
+    "hours": 9.6,
+    "location": 9.7,
+    "price": 9.1,
+    "fresh": 9.7
    },
    "googleHours": 96,
-   "googlePrice": 82,
-   "noHours": 4
+   "googlePrice": 86,
+   "noHours": 5
   },
   "Food trucks": {
    "score": 8.6,
@@ -81,6 +81,17 @@
   {
    "n": "Alley",
    "city": "Irvine",
+   "area": "Food",
+   "score": 3.6,
+   "why": [
+    "no hours",
+    "Google couldn't match it",
+    "typical price only"
+   ]
+  },
+  {
+   "n": "Cafeteria / Lunch Tables",
+   "city": "Temecula",
    "area": "Food",
    "score": 3.6,
    "why": [
@@ -177,17 +188,6 @@
     "street-level pin",
     "never checked"
    ]
-  },
-  {
-   "n": "Crystal Cove State Park",
-   "city": "Newport Beach",
-   "area": "Chill spots",
-   "score": 4.4,
-   "why": [
-    "hours: sources disagree",
-    "street-level pin",
-    "never checked"
-   ]
   }
  ],
  "history": [
@@ -213,6 +213,16 @@
   },
   {
    "date": "2026-12-08",
+   "Food": 9.6,
+   "Food trucks": 8.6,
+   "Afters": 9.2,
+   "Speakeasies": 9.8,
+   "Chill spots": 5.3,
+   "Markets": 10.0,
+   "Deals": 10.0
+  },
+  {
+   "date": "2026-12-15",
    "Food": 9.6,
    "Food trucks": 8.6,
    "Afters": 9.2,
