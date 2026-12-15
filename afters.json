@@ -13951,6 +13951,32 @@ null
 20
 ],
 "hu": "2026-12-08"
+},
+{
+"n": "Pechanga Fried Chicken",
+"c": "burger",
+"city": "Temecula",
+"t": [
+"~6 min walk from Pechanga Resort Casino"
+],
+"lat": 33.4543,
+"lon": -117.10136,
+"geo": "osm",
+"src": "osm",
+"added": "2026-12-15"
+},
+{
+"n": "Cafeteria / Lunch Tables",
+"c": "hall",
+"city": "Temecula",
+"t": [
+"~12 min walk from Pechanga Resort Casino"
+],
+"lat": 33.46409,
+"lon": -117.10707,
+"geo": "osm",
+"src": "osm",
+"added": "2026-12-15"
 }
 ]
 }
