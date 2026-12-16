@@ -130,7 +130,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/pappy-harriets-pioneertown-palace-tickets-pioneertown/venue/74666?page=1",
-   "how": "Ticketmaster venue page loaded via search (links to ticketweb event pages; no prices shown); 2/21 Gatta Morta new; 1/23 The Knack is cancelled (not listed by us)",
+   "how": "not reached 2026-12-16: fetch blocked: Ticketmaster venue pages HTTP 403 (two URLs)",
    "listed": 64,
    "recurring": 0,
    "lastChecked": "2026-12-16"
@@ -466,10 +466,10 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/rZ7HnEZaeWy/avalon-hollywood-events",
-   "how": "livenation venue page via search; times but no prices",
+   "how": "livenation.com Avalon venue page (4 events Dec 16-30, 10 PM, no prices)",
    "listed": 14,
    "recurring": 0,
-   "lastChecked": "2026-12-04"
+   "lastChecked": "2026-12-16"
   },
   {
    "name": "Blue Note Los Angeles",
@@ -559,7 +559,7 @@
     "theater"
    ],
    "calendar": "https://www.axs.com/uk/venues/101242",
-   "how": "AXS venue page 1 only (Disney On Ice confirmed, times match; no prices; page 2 not fetchable)",
+   "how": "cryptoarena.com Disney On Ice news page (all 8 showtimes match; no prices)",
    "listed": 24,
    "recurring": 0,
    "lastChecked": "2026-12-16"
@@ -574,7 +574,7 @@
     "theater"
    ],
    "calendar": "https://www.ticketmaster.com/dolby-theatre-tickets-hollywood/venue/74167",
-   "how": "Ticketmaster venue page 1 via search: shows + statuses, no prices",
+   "how": "losangelesballet.org Nutcracker page + dolbytheatre.com Jinkx & DeLa page (tiers $44.50-$304.50 incl. $5 facility fee)",
    "listed": 34,
    "recurring": 0,
    "lastChecked": "2026-12-16"
@@ -601,7 +601,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/echoplex-billets-los-angeles/venue/74535",
-   "how": "Ticketmaster venue pages (cached 2026-12-15) loaded, no prices; only 22 of 28 events visible so no 'missing' claimed; Flatliners time corrected to 6:00 PM",
+   "how": "livenation.com Echo 25, Dub Club, Romance Nocturno event pages (no prices)",
    "listed": 36,
    "recurring": 0,
    "lastChecked": "2026-12-16"
@@ -614,7 +614,7 @@
     "concert"
    ],
    "calendar": "https://songkick.com/venues/1039-el-rey-theatre",
-   "how": "not reached 2026-12-15: fetch blocked: AXS venue and event pages HTTP 403",
+   "how": "not reached 2026-12-16: fetch blocked: AXS event page HTTP 403",
    "listed": 23,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -627,7 +627,7 @@
     "club"
    ],
    "calendar": "https://www.vividseats.com/exchange-tickets/venue/9574",
-   "how": "vividseats venue page read via search: 21 events all match our list. Prices there are resale 'from' so not applied; official/axs not tried.",
+   "how": "not reached 2026-12-16: fetch blocked: AXS venue page HTTP 403; otherwise aggregators",
    "listed": 22,
    "recurring": 0,
    "lastChecked": "2026-12-13"
@@ -786,10 +786,10 @@
     "concert"
    ],
    "calendar": "https://www.axs.com/venues/100984",
-   "how": "not reached 2026-12-15: fetch blocked: AXS and Ticketmaster venue pages HTTP 403",
+   "how": "livenation.com Palladium venue page (Dec 17-19 shows with times; truncated after)",
    "listed": 40,
    "recurring": 0,
-   "lastChecked": "2026-12-13"
+   "lastChecked": "2026-12-16"
   },
   {
    "name": "Hollywood Pantages Theatre",
@@ -854,7 +854,7 @@
     "concert"
    ],
    "calendar": "https://www.axs.com/nz/venues/133615",
-   "how": "not reached 2026-12-15: not reached: largo-la.com/ticket-info has no calendar; only resale/aggregator pages otherwise",
+   "how": "not reached 2026-12-16: not reached: only resale/aggregator pages and largo-la.com/ticket-info (no calendar)",
    "listed": 18,
    "recurring": 0,
    "lastChecked": "2026-12-13"
@@ -1038,7 +1038,7 @@
     "concert"
    ],
    "calendar": "https://www.vividseats.com/microsoft-theater-tickets/venue/5326",
-   "how": "vividseats venue page: 4 real shows through 12/26, then LA28 Olympics events in July 2028",
+   "how": "not reached 2026-12-16: fetch blocked: AXS venue page HTTP 403; otherwise resale/aggregators",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-13"
@@ -1077,7 +1077,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-regent-theater-boletos-los-angeles/venue/74649",
-   "how": "Ticketmaster venue page 1 via search (20 events to Jan 23), no prices; page 2 stale",
+   "how": "livenation.com Regent venue page (Dec 17-26, TM links, no prices)",
    "listed": 39,
    "recurring": 0,
    "lastChecked": "2026-12-16"
@@ -1235,10 +1235,10 @@
     "comedy"
    ],
    "calendar": "https://thecomedystore.com/calendar/",
-   "how": "not reached 2026-12-16: searches only returned old showclix/tickpick pages; nothing confirmed",
+   "how": "thecomedystore.com calendar (official; Dec 16-26, leapevents links, no prices)",
    "listed": 38,
    "recurring": 0,
-   "lastChecked": "2026-12-15"
+   "lastChecked": "2026-12-16"
   },
   {
    "name": "The Continental Club",
@@ -1313,7 +1313,7 @@
     "comedy"
    ],
    "calendar": "https://groundlings.com/shows",
-   "how": "groundlings.com/shows loaded (cached copy from 2026-12-15); no prices shown; Jan weekly series added from the page's weekly pattern, not individually dated",
+   "how": "groundlings.com/shows (official; no prices); weekly-pattern dates (12/23, 12/27, 12/30) not counted",
    "listed": 19,
    "recurring": 0,
    "lastChecked": "2026-12-16"
@@ -1339,7 +1339,7 @@
     "concert"
    ],
    "calendar": "https://app.discotech.me/los-angeles/the-mayan",
-   "how": "Discotech Mayan Fridays page (Dec 18 9:30 PM, free RSVP)",
+   "how": "not reached 2026-12-16: fetch blocked: AXS venue page HTTP 403; ticketfairy page stale",
    "listed": 5,
    "recurring": 0,
    "lastChecked": "2026-12-15"
@@ -1382,7 +1382,7 @@
     "concert"
    ],
    "calendar": "https://gametime.co/roxy-theatre-tickets/venues/the_roxy_theatre",
-   "how": "not reached 2026-12-15: fetch blocked: AXS venue page HTTP 403; otherwise songkick/jambase/resale",
+   "how": "not reached 2026-12-16: fetch blocked: AXS event page HTTP 403; otherwise resale/aggregators",
    "listed": 33,
    "recurring": 0,
    "lastChecked": "2026-12-13"
@@ -1434,7 +1434,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEAl6A/the-wiltern-events",
-   "how": "livenation.com Wiltern events page (TM links, no prices); axs page failed",
+   "how": "not reached 2026-12-16: fetch blocked: Ticketmaster venue pages (two URLs) HTTP 403; otherwise aggregators",
    "listed": 73,
    "recurring": 0,
    "lastChecked": "2026-12-16"
@@ -1447,7 +1447,7 @@
     "concert"
    ],
    "calendar": "https://gametime.co/troubadour-tickets/venues/troubador_la",
-   "how": "not reached 2026-12-15: fetch blocked: HTTP 403 on two AXS URLs",
+   "how": "not reached 2026-12-16: fetch blocked: HTTP 403 on two AXS URLs",
    "listed": 33,
    "recurring": 0,
    "lastChecked": "2026-12-12"
@@ -1512,7 +1512,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketweb.com/event/lynch-mob-whisky-a-go-go-tickets/14911543?pl=wagg",
-   "how": "ticketweb Lynch Mob 12/27 page only ($40 face, all ages, doors 6 PM); no official calendar or other event pages reached",
+   "how": "ticketweb Lynch Mob 12/27 event page only ($40 face)",
    "listed": 93,
    "recurring": 0,
    "lastChecked": "2026-12-16"
@@ -1525,10 +1525,10 @@
     "concert"
    ],
    "calendar": "https://gametime.co/you-tube-theater-tickets/venues/youtube_theater",
-   "how": "youtubetheater.com Tyla news page (8 PM, Ticketmaster link, no price)",
+   "how": "youtubetheater.com/events (official; Dec 16-31, Ticketmaster links, no prices); Victoria Monet 12/18 labeled Rescheduled",
    "listed": 27,
    "recurring": 0,
-   "lastChecked": "2026-12-15"
+   "lastChecked": "2026-12-16"
   },
   {
    "name": "Zebulon",
@@ -1643,7 +1643,7 @@
     "comedy"
    ],
    "calendar": "https://improv.com/brea/calendar/",
-   "how": "not reached 2026-12-16: only Songkick reachable; improv.com not in search results",
+   "how": "not reached 2026-12-16: fetch blocked: AXS venue pages HTTP 403; improv.com not in search results",
    "listed": 108,
    "recurring": 0,
    "lastChecked": "2026-12-15"
@@ -1853,7 +1853,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/house-of-blues-anaheim-billets-anaheim/venue/74096",
-   "how": "WebSearch then WebFetch Ticketmaster venue page 1 (to Feb 12; no prices; page 2 returned stale 2026 data, ignored)",
+   "how": "not reached 2026-12-16: not reached: livenation venue page 2 showed only Mar-May 2027; Ticketmaster venue page HTTP 403",
    "listed": 57,
    "recurring": 0,
    "lastChecked": "2026-12-16"
@@ -1920,7 +1920,7 @@
     "theater"
    ],
    "calendar": "https://www.thebarclay.org/online/article/barclayjazzwinter2026",
-   "how": "not reached 2026-12-12: not reached: thebarclay.org article had no event info; others tickpick/zotspot (2025)/americanarenas",
+   "how": "not reached 2026-12-16: not reached: thebarclay.org page had no event info; others resale/aggregators",
    "listed": 19,
    "recurring": 0,
    "lastChecked": "2026-12-07"
@@ -2143,7 +2143,7 @@
     "theater"
    ],
    "calendar": "https://www.axs.com/au/venues/132433",
-   "how": "WebSearch then WebFetch AXS venue page 1 (10 of 51 events, to Jan 28; no prices); Pink Martini/Joni Mitchell google urls not resolved",
+   "how": "scfta.org homepage + pacificsymphony.org Cody Fry page (Dec 18-19 8 PM, no prices)",
    "listed": 103,
    "recurring": 0,
    "lastChecked": "2026-12-16"
@@ -2525,7 +2525,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEAltA/house-of-blues-san-diego-events",
-   "how": "livenation.com House of Blues San Diego venue page (Dec 15-26, times, TM links, no prices)",
+   "how": "not reached 2026-12-16: not reached: livenation venue page 2 started Mar 2027; AXS venue page HTTP 403",
    "listed": 83,
    "recurring": 0,
    "lastChecked": "2026-12-15"
@@ -2630,7 +2630,7 @@
     "concert"
    ],
    "calendar": "https://gametime.co/music-box-tickets/venues/music_box_sandiego",
-   "how": "musicboxsd.com/shows (official, dates/titles) + ticketweb Buckethead page ($50 adv)",
+   "how": "not reached 2026-12-16: not reached: only tickpick/jambase/songkick/consequence in search",
    "listed": 45,
    "recurring": 0,
    "lastChecked": "2026-12-15"
@@ -2723,7 +2723,7 @@
     "theater"
    ],
    "calendar": "https://sandiegotheatres.org/calendar-list",
-   "how": "calendar-list shows Nutcracker 12/17-23 and Elf 12/29-1/3 (no times/prices); other shows not loaded",
+   "how": "sandiegotheatres.org Nutcracker (Dec 17-23) and Elf (Dec 29-Jan 3) event pages, on sale, no prices",
    "listed": 70,
    "recurring": 0,
    "lastChecked": "2026-12-16"
@@ -2762,7 +2762,7 @@
     "concert"
    ],
    "calendar": "https://dice.fm/venue/soda-bar-3dql",
-   "how": "gametime page empty; only discotech (aggregator) shows Weatherbox 12/5 at 7:00 PM, not applied; no official times found",
+   "how": "not reached 2026-12-16: fetch blocked: dice.fm and AXS venue pages HTTP 403",
    "listed": 6,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -2843,7 +2843,7 @@
     "concert"
    ],
    "calendar": "https://songkick.com/venues/5342-casbah",
-   "how": "fetch blocked 2026-12-16: official casbahmusic.com/seetickets not in search results (seetickets page was only a feature article); used vividseats venue page (resale, 'from' prices) for n",
+   "how": "not reached 2026-12-16: not reached: casbahmusic.com not in search results; seetickets page was a feature article only",
    "listed": 31,
    "recurring": 0,
    "lastChecked": "2026-12-13"
@@ -3166,7 +3166,7 @@
     "theater"
    ],
    "calendar": "https://sandiegotheatres.org/calendar-list",
-   "how": "sandiegotheatres.org list (first 7 shows) and axs.com/venues/102548 (first 10) loaded, cached copies 2026-12-15; no prices; nothing new",
+   "how": "sandiegotheatres.org Love Actually event page only (no prices)",
    "listed": 45,
    "recurring": 0,
    "lastChecked": "2026-12-16"
