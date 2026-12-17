@@ -55,7 +55,7 @@ function healthHTML(){if(!HEALTH)return `<p class="bset-p">Loading venue healthâ
 let BOOK=null,bMsg="",bQ="";
 async function loadBook(){try{const sb=await C.client();const {data,error}=await sb.from("venue_contacts").select("*").order("venue").order("role");BOOK=error?false:(data||[]);}catch(e){BOOK=false;}draw();}
 const SUBJ="Your calendar on The Show Shack";
-const body=(venue,name)=>`Hi ${name?name.split(/\s+/)[0]:venue+" team"},\n\nI run The Show Shack, a free list of live shows across Southern California, and ${venue} is on it. Could you send me the link to your events calendar or feed? Then your shows update on their own every day, each linked to your own ticket page. I'd also be glad to send you a "Listed on The Show Shack" badge for your site.\n\nThanks,\nLuke`;
+const body=(venue,name)=>`Hi ${name?name.split(/\s+/)[0]:venue+" team"},\n\nI run The Show Shack, a free list of live shows across Southern California, and ${venue} is on it. Could you send me the link to your events calendar or feed? Then your shows update on their own every day, each linked to your own ticket page.\n\nThanks,\nLuke`;
 const mail=c=>`mailto:${encodeURIComponent(c.email)}?subject=${encodeURIComponent(SUBJ)}&body=${encodeURIComponent(body(c.venue,c.name))}`;
 const STATUSES=["not contacted","emailed","replied","feed received","no reply"];
 function bookHTML(){if(BOOK===null)return `<p class="bset-p">Loading contactsâ€¦</p>`;
