@@ -53,18 +53,27 @@ def act_ok(ev, s):
 
 
 # ---------------------------------------------------------------- stage 1: venue feeds
+def pages(v):
+    """Where to read a venue: its own site first (venue-sources.json "site"), then its listed calendar."""
+    out = []
+    for u in (v.get("site"), v.get("calendar")):
+        if u and u not in out:
+            out.append(u)
+    return out
+
+
 def read_all_feeds(venues, today, log):
     """Read every venue calendar, one worker per site (so one site never gets two requests at once)."""
     by_site = {}
     for v in venues:
-        by_site.setdefault(feeds._site(v.get("calendar") or ""), []).append(v)
+        by_site.setdefault(feeds._site(pages(v)[0] if pages(v) else ""), []).append(v)
 
     def work(vs):
         f, out = feeds.Fetcher(log), []
         for v in vs:
             t0 = time.time()
             try:
-                shows, how = feeds.read_venue(v.get("calendar"), f, today)
+                shows, how = feeds.read_venue(pages(v), f, today)
             except Exception as e:   # one broken site never stops the run
                 shows, how = [], f"error: {type(e).__name__}"
             out.append((v, shows, how, round(time.time() - t0, 1)))
@@ -103,7 +112,7 @@ def apply_feed(data, reg, v, shows, today, stats, counters, add=False):
                     e["time"], e["timeSrc"] = s["time"], "venue"; st["times"] += 1
                 if s["priceFrom"] is not None and (e.get("priceFrom") is None or e.get("priceEst")):
                     e["priceFrom"], e["priceTo"], e["priceEst"] = int(round(s["priceFrom"])), (int(round(s["priceTo"])) if s["priceTo"] else None), False
-                    e["priceSrc"], e["priceAsOf"] = "venue", today; st["prices"] += 1
+                    e["priceSrc"], e["priceAsOf"] = ("seller" if s.get("via") == "seller page" else "venue"), today; st["prices"] += 1
                 if s["status"] in ("sold out", "cancelled") and e.get("status") != s["status"]:
                     e["status"] = s["status"]
                 if e.get("kind") in rc.MUSIC_KINDS and not e.get("genres") and s["genres"]:
@@ -199,6 +208,7 @@ def write_report(path, rep):
           f"{rep['feed_ok']} of {rep['feed_tried']} venue calendars had a feed. From them: {fs.get('read', 0)} upcoming shows read, "
           f"{fs.get('matched', 0)} matched shows we list, {fs.get('links', 0)} links upgraded, {fs.get('times', 0)} times filled, "
           f"{fs.get('prices', 0)} prices filled, {fs.get('added', 0)} shows added.", "",
+          "How venues were read: " + ", ".join(f"{k} {n}" for k, n in sorted(rep.get("methods", {}).items(), key=lambda x: -x[1])) + ".", "",
           "| venue | how | shows | matched | links | added | secs |", "|---|---|---|---|---|---|---|"]
     for row in sorted(rep["feed_rows"], key=lambda x: (-x[2], x[0])):
         L.append("| " + " | ".join(str(x) for x in row) + " |")
@@ -243,7 +253,7 @@ def main(argv=None):
            "feed_stats": {}, "feed_rows": [], "feed_ok": 0, "feed_tried": 0}
 
     if not a.no_feeds:
-        venues = [v for v in sources.get("venues", []) if v.get("calendar")]
+        venues = [v for v in sources.get("venues", []) if pages(v)]
         if a.venues:
             venues = venues[:a.venues]
         counters = {"ids": {e.get("id") for e in data["events"]}, "added": 0}
@@ -251,6 +261,7 @@ def main(argv=None):
             rep["feed_tried"] += 1
             st = apply_feed(data, reg, v, shows, today, rep["feed_stats"], counters, a.add) if shows else {}
             rep["feed_ok"] += bool(shows)
+            rep.setdefault("methods", Counter())[how if shows else "none: " + how] += 1
             rep["feed_rows"].append((v["name"], how, st.get("read", 0), st.get("matched", 0), st.get("links", 0),
                                      st.get("added", 0) or (f"({st['added_off']} off)" if st.get("added_off") else 0), secs))
         rep["would_add"] = counters.get("would_add", [])

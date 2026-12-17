@@ -9,6 +9,9 @@ Most shows now come from code, not from reading pages: `scripts/ingest.py` (GitH
 calendar feed (The Events Calendar, iCal, schema.org JSON-LD) and Ticketmaster, merges one show listed at two venues,
 labels every price, and drops past shows. This routine fills what code can't reach. So:
 
+- **Venue sites.** A venue's `site` in venue-sources.json is its own website, checked by `scripts/venue_sites.py`
+  (the page names the venue). Search for the venue's shows there before its `calendar`, which is often a resale page.
+
 - **Links.** A show's `url` is the show's own page: the venue's page for that show, or the ticket seller's event
   page (Ticketmaster, AXS, DICE, Eventbrite, See Tickets, Tixr, TicketWeb, Etix...). A resale event page (Gametime,
   Vivid Seats, StubHub, SeatGeek, TickPick) only when no primary page exists. **Never** a venue's calendar page or a

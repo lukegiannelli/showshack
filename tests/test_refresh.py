@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
 import feeds
 import ingest
 import refresh_core as rc
+import venue_sites
 
 
 def ev(**k):
@@ -199,9 +200,70 @@ class Feeds(unittest.TestCase):
     def test_not_a_venue_site(self):
         self.assertEqual(feeds.read_venue("https://gametime.co/x/venues/y", None, "2027-01-01"), ([], "not the venue's own site"))
 
+    def test_seller_and_own_site_order(self):
+        class F:   # fake fetcher: a dict of URL -> text
+            def __init__(self, pages): self.pages, self.asked = pages, []
+            def get(self, url, accept="*/*"):
+                self.asked.append(url)
+                return self.pages.get(url)
+        lnpage = PAGE.replace("club.example.com", "www.livenation.com")
+        f = F({"https://www.livenation.com/venue/KovZ/club-events": lnpage})
+        got, how = feeds.read_venue(["https://gametime.co/x/venues/y", "https://www.livenation.com/venue/KovZ/club-events"], f, "2027-01-01")
+        self.assertEqual(how, "seller page")
+        self.assertEqual({s["via"] for s in got}, {"seller page"})
+        self.assertNotIn("https://www.livenation.com/wp-json/tribe/events/v1/events?per_page=50&start_date=2027-01-01", f.asked,
+                         "no feed hunting on a seller's site")
+        f = F({"https://club.example.com/": TICKET_PAGE})
+        got, how = feeds.read_venue(["https://club.example.com/", "https://www.livenation.com/venue/KovZ/club-events"], f, "2027-01-01")
+        self.assertEqual(how, "ticket links", "own site first")
+
+    def test_squarespace(self):
+        j = json.dumps({"upcoming": [{"title": "Cumbia Night", "startDate": 1802397600000, "fullUrl": "/events/cumbia-night"},
+                                     {"title": "No date"}]})
+        (a,) = feeds.parse_squarespace(j, "https://bar.example.com/events")
+        self.assertEqual((a["title"], a["start"], a["time"], a["url"]),
+                         ("Cumbia Night", "2027-02-11", "6:00 PM", "https://bar.example.com/events/cumbia-night"))
+
+    def test_ticket_links(self):
+        got = feeds.parse_ticket_links(TICKET_PAGE, "https://club.example.com/", "2027-01-01")
+        self.assertEqual([(s["title"], s["start"], s["url"]) for s in got], [
+            ("Eddie 9V", "2027-02-09", "https://www.ticketweb.com/event/eddie-9v-belly-up-tickets/14000001"),
+            ("Lettuce", "2027-01-15", "https://www.etix.com/ticket/p/12345/lettuce"),
+        ], "the dateless link and the link shown under two dates are dropped")
+
     def test_price_text(self):
         self.assertEqual(feeds.price_range("$15 adv / $20 dos"), (15.0, 20.0))
         self.assertEqual(feeds.price_range("Sold out"), (None, None))
+
+
+TICKET_PAGE = """<html><body>
+<article><h3>Eddie 9V</h3><p>Tuesday, Feb 9</p><a href="https://www.ticketweb.com/event/eddie-9v-belly-up-tickets/14000001">Buy Tickets</a></article>
+<article><h3>Lettuce</h3><p>1/15/27 · 8 PM</p><a href="https://www.etix.com/ticket/p/12345/lettuce">Lettuce</a></article>
+<article><h3>Gift cards</h3><a href="https://www.ticketweb.com/event/gift-card/1">Buy</a></article>
+<article><p>Mar 1</p><a href="https://www.axs.com/events/999/two-dates">Tickets</a></article>
+<article><p>Mar 2</p><a href="https://www.axs.com/events/999/two-dates">Tickets</a></article>
+</body></html>"""
+
+
+class VenueSites(unittest.TestCase):
+    def test_names_the_venue(self):
+        ok = venue_sites.names_venue
+        self.assertTrue(ok("<title>The Roxy Theatre | West Hollywood</title>", "The Roxy Theatre"))
+        self.assertTrue(ok('<meta property="og:site_name" content="Pappy &amp; Harriet\'s">', "Pappy & Harriet's"))
+        self.assertFalse(ok("<title>Domain for sale</title>", "Teragram Ballroom"))
+        self.assertFalse(ok("<title>Hollywood Events Theatre</title>", "Hollywood Palladium"), "generic words don't count")
+
+    def test_candidates_from_our_data(self):
+        venues = [{"name": "Lodge Room", "calendar": "https://www.vividseats.com/lodge-room-tickets--123"},
+                  {"name": "Own Site Club", "calendar": "https://ownsite.example.com/events/"},
+                  {"name": "One Link", "calendar": "https://gametime.co/x/venues/y"}]
+        evs = [ev(venue="Lodge Room", url="https://www.lodgeroomhlp.com/shows/a"),
+               ev(venue="Lodge Room", url="https://www.lodgeroomhlp.com/shows/b"),
+               ev(venue="Lodge Room", url="https://www.ticketmaster.com/x/event/1"),
+               ev(venue="Own Site Club", url="https://elsewhere.example.com/a"),
+               ev(venue="Own Site Club", url="https://elsewhere.example.com/b"),
+               ev(venue="One Link", url="https://onelink.example.com/a")]
+        self.assertEqual(venue_sites.from_our_data(evs, venues), {"Lodge Room": ["https://lodgeroomhlp.com/"]})
 
 
 class Apply(unittest.TestCase):
