@@ -30,7 +30,7 @@ function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"
 // u: the link the button will open (defaults to the show's own link). A seller's venue page or a search isn't this
 // show's ticket page, so the button says so instead of promising "Tickets" (beta test, Dec 2026).
 function tixWord(e,pi,u){pi=pi||priceInfo(e);if(e.kind==="volunteer")return "Sign up";if(e.kind==="openmic"||COMM.has(e.kind)||CONS.has(e.kind)||pi.free||pi.donation)return "Info";
-  const lk=linkKind(u===undefined?e.url:u);return lk==="venue"?"Venue page":lk==="search"?"Find tickets":"Tickets";}
+  const lk=linkKind(u===undefined?e.url:u);return lk==="venue"?"Venue page":lk==="search"?"Find tickets":lk==="resale"?"Resale tickets":"Tickets";}
 // r.season {from:"MM-DD",to:"MM-DD"} limits a series to part of the year (it may wrap New Year, e.g. Oct–May)
 const inSeason=(s,ds)=>{const md=ds.slice(5);return s.from<=s.to?md>=s.from&&md<=s.to:md>=s.from||md<=s.to;};
 function nextOccurrence(r,from){
@@ -81,11 +81,38 @@ function todayStr(){const t=new Date();return t.getFullYear()+"-"+String(t.getMo
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 const TICKET_RE=/(tickpick|ticketmaster|livenation|axs\.com|gametime\.co|vividseats|stubhub|seatgeek|ticketsmarter|todaytix|boxofficeticketsales|discotech\.me|feverup|insomniac\.com\/events|eventbrite|dice\.fm|seetickets|tixr|rateyourseats|timeout\.com\/tickets|songkick\.com|bandsintown|stereoboard|coachella\.com|stagecoachfestival\.com|comedy\.tickets|jambase\.com\/show)/i;
 function safeUrl(u){try{const x=new URL(u);return (x.protocol==="https:"||x.protocol==="http:")?x.href:null;}catch(e){return null;}}
-// links that open a venue's whole calendar (Gametime, Live Nation, AXS, Ticketmaster, comedy.tickets) or a web search,
-// not this show. About 1 in 5 links in events.json (mostly Gametime). The refresh can't do better for these yet.
-const VENUE_LINK_RE=/^https?:\/\/(www\.)?(gametime\.co\/[^?#]*\/venues\/|livenation\.com\/venue\/|axs\.com\/([a-z]{2}\/)?venues\/|ticketmaster\.com\/([^/?#]+\/)?venue\/|comedy\.tickets\/venue\/)/i;
-const SEARCH_LINK_RE=/^https?:\/\/(www\.)?google\.[a-z.]+\/search/i;
-function linkKind(u){if(!u)return "none";if(VENUE_LINK_RE.test(u))return "venue";if(SEARCH_LINK_RE.test(u))return "search";return "event";}
+/* ---- trust: "hide over guess" (Luke, Dec 2026). A ticket button only when the link is this show's own page.
+   Same rules as scripts/refresh_core.py link_rank: a seller's or venue's page for this show = "event", a resale
+   marketplace's page for this show = "resale", a whole-venue calendar or homepage = "venue", a web search = "search". */
+const PRIMARY_HOSTS=["ticketmaster.com","livenation.com","axs.com","ticketweb.com","etix.com","eventbrite.com","dice.fm","seetickets.us","tixr.com",
+  "frontgatetickets.com","prekindle.com","ticketsauce.com","showclix.com","universe.com","eventim.us","tickets.songkick.com","holdmyticket.com",
+  "ticketstripe.com","todaytix.com","comedy.tickets","simpletix.com","ticketleap.com","venuepilot.co","ovationtix.com","audienceview.com","tix.com",
+  "thundertix.com","ticketfly.com","tickets.com","evenue.net","ticketbud.com","posh.vip","shotgun.live","ra.co","app.discotech.me","leapevents.com"];
+const RESALE_HOSTS=["gametime.co","vividseats.com","stubhub.com","seatgeek.com","tickpick.com","viagogo.com","ticketnetwork.com","megaseats.com",
+  "rateyourseats.com","ticketsmarter.com","scorebig.com"];
+const VENUE_LINK_RE=/gametime\.co\/(?:[^?#]*\/)?venues\/|vividseats\.com\/[^?#]*-tickets-[^?#]*--\d+\/?$|livenation\.com\/venue\/|axs\.com\/(?:[a-z]{2}\/)?venues\/|ticketmaster\.com\/(?:[^?#]*\/)?venue\/|comedy\.tickets\/venue\/|stubhub\.com\/[^?#]*-tickets\/venue\/|seatgeek\.com\/venues\/|songkick\.com\/venues\/|bandsintown\.com\/v\//i;
+const SEARCH_LINK_RE=/google\.[a-z.]+\/search|bing\.com\/search|duckduckgo\.com/i;
+const LISTING_PATH_RE=/^\/?(?:(?:[a-z-]+\/)?(?:shows?|events?|calendar|upcoming|tickets?|whats-on|schedule|concerts?|comedy|music|live-music|season|performances?|lineup|list|month|all-events|events-calendar)\/?)?$/i;
+const onHost=(h,list)=>list.some(d=>h===d||h.endsWith("."+d));
+function linkKind(u){if(!u)return "none";let x;try{x=new URL(u);}catch(_){return "none";}if(!/^https?:$/.test(x.protocol))return "none";
+  if(SEARCH_LINK_RE.test(u))return "search";if(VENUE_LINK_RE.test(u))return "venue";const h=x.hostname.replace(/^www\./,"").toLowerCase();
+  if(onHost(h,RESALE_HOSTS))return "resale";if(onHost(h,PRIMARY_HOSTS))return x.pathname.replace(/\//g,"")?"event":"venue";
+  return LISTING_PATH_RE.test(x.pathname||"/")&&!x.search?"venue":"event";}
+const realLink=u=>{const k=linkKind(u);return k==="event"||k==="resale";};
+// the link a button may open: this show's own page; for free / sign-up / open-mic listings also the venue's own calendar
+// (an info page, not a ticket). Anything else (a seller's venue page, a search) gets no button.
+function tixUrl(e){if(!e)return null;const u=safeUrl(e.url);if(!u)return null;const k=linkKind(u);if(k==="event"||k==="resale")return u;
+  if(k==="venue"&&tixWord(e,undefined,"https://x.invalid/e")!=="Tickets"){const h=hostOf(u);if(!onHost(h,PRIMARY_HOSTS)&&!onHost(h,RESALE_HOSTS))return u;}
+  return null;}
+// where a listing came from, in plain words, for the "From … · checked …" line on every card
+const SRC_NAMES={"ticketmaster.com":"Ticketmaster","livenation.com":"Live Nation","axs.com":"AXS","ticketweb.com":"TicketWeb","etix.com":"Etix",
+  "eventbrite.com":"Eventbrite","dice.fm":"DICE","seetickets.us":"See Tickets","tixr.com":"Tixr","prekindle.com":"Prekindle","comedy.tickets":"Comedy.Tickets",
+  "posh.vip":"Posh","ra.co":"Resident Advisor","shotgun.live":"Shotgun","gametime.co":"Gametime","vividseats.com":"Vivid Seats","stubhub.com":"StubHub",
+  "seatgeek.com":"SeatGeek","tickpick.com":"TickPick","songkick.com":"Songkick","bandsintown.com":"Bandsintown","eventim.us":"Eventim","showclix.com":"ShowClix"};
+function srcOf(e){if(e.added)return "Luke";if(e.community)return "a show hunter's flyer";
+  if(e.src==="tm-auto"||e.tmId)return "Ticketmaster";if(/^venue/.test(e.src||""))return "the venue's own site";
+  const h=hostOf(e.url||"");if(!h)return "";const k=Object.keys(SRC_NAMES).find(d=>h===d||h.endsWith("."+d));
+  if(k)return SRC_NAMES[k];if(linkKind(e.url)==="search")return "";return h;}
 
 function buildChips(rowId,items,key){
   const row=document.getElementById(rowId);if(!row)return;
@@ -194,6 +221,13 @@ const STALE_DAYS=30;
 function checkedAge(e){if(!e||!/^\d{4}-\d\d-\d\d/.test(e.updatedAt||""))return null;const [y,m,d]=e.updatedAt.split("-").map(Number);return Math.max(0,Math.floor((Date.now()-new Date(y,m-1,d))/864e5));}
 function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,"");}catch(_){return "";}}
 function cardNote(e){return String(e.note||"").replace(APPROX_RE," ").replace(STALE_RE," ").trim();}
+// every card says where the listing came from and when it was last checked; "Link broken?" sends a one-tap report
+// (no sign-in) to Owner → Review. No confirmed page for the show: it says so instead of guessing.
+function trustLine(e,chk,stl,tix){const src=srcOf(e),when=chk==null?"":chk<1?"today":chk<2?"yesterday":fmtShort(e.updatedAt);
+  const bits=[src?"From "+src:"",when&&!stl?"checked "+when:""].filter(Boolean);
+  const noLink=!tix&&!isRec(e)&&!e.added&&!e.community&&tixWord(e,undefined,"https://x.invalid/e")==="Tickets";
+  if(!bits.length&&!noLink)return "";
+  return `<div class="note checked">${bits.length?(when&&!stl?"✓ ":"")+esc(bits.join(" · ")):""}${noLink?`${bits.length?" · ":""}No confirmed ticket link yet`:""}${tix&&!e.added&&!e.community?` · <button type="button" class="badlink" data-badlink="${esc(hid(e))}">Link broken?</button>`:""}</div>`;}
 // Ticketmaster's API gives face value; fees on top average ~29% of face value (NITO, NY primary-market study, Oct 2025)
 // and ~35% on Ticketmaster/AXS. Other sellers (Gametime, TickPick, Eventbrite...) show all-in prices under the FTC rule (May 2025).
 const FEE_TM=1.3;
@@ -245,7 +279,7 @@ function lastRideHtml(e,nc){
 function transitOf(e){const v=String(e.venue||"");for(const [re,l] of TRANSIT)if(re.test(v))return l;return null;}
 function shareText(e){const d=parseDay(e.start);const pi=priceInfo(e);
   const pr=pi.cancel?"cancelled (per Ticketmaster)":pi.sold?"sold out":pi.free?"free":pi.donation?"donation-based":pi.est?`~$${pi.lo}–$${pi.hi} (est.)`:pi.lo!=null?`from $${Math.round(pi.lo)}`:"";
-  return [e.title+(e.artists?` (${e.artists})`:""),d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})+(e.time?" · "+e.time:""),`${e.venue}, ${e.city}`,pr,e.url?tixWord(e)+": "+e.url:""].filter(Boolean).join(" · ")+"\n🛖 "+APP_URL+"#"+hid(e);}
+  return [e.title+(e.artists?` (${e.artists})`:""),d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})+(e.time?" · "+e.time:""),`${e.venue}, ${e.city}`,pr,tixUrl(e)?tixWord(e)+": "+tixUrl(e):""].filter(Boolean).join(" · ")+"\n🛖 "+APP_URL+"#"+hid(e);}
 function eatLink(e){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("local restaurants and bars near "+(e.venue||"")+", "+(e.city||""));}
 const VOL_KNOWN=/coachella|stagecoach/i;
 function volHtml(e){if(e.kind!=="festival")return "";const y=(e.start||"").slice(0,4);const name=String(e.title).replace(/·.*$/,"").replace(/\d{4}/,"").trim();
@@ -315,7 +349,7 @@ function calDur(t,st){if(st==null)return 180;let best=null,m;const rx=/(?:[–�
   return best!=null&&best>=30&&best<=14*60?best:180;}
 // "Afternoon–10 PM": the start isn't a clock time, so the event goes in as all day rather than starting at 10 PM
 const calStart=t=>/^\s*(afternoon|morning|evening|noon-?ish|all day)/i.test(String(t||""))?null:parseTime(t);
-window.shackCalEv=function(e){if(!e||!e.start)return null;const lb=leaveBy(e),u=safeUrl(e.url)||"",st=calStart(e.time);
+window.shackCalEv=function(e){if(!e||!e.start)return null;const lb=leaveBy(e),u=tixUrl(e)||"",st=calStart(e.time);
   return {uid:"show-"+hid(e),title:e.title,date:e.start,min:st,dur:calDur(e.time,st),endDate:e.kind==="festival"&&e.end?e.end:"",
     location:[e.venue,e.city].filter(Boolean).join(", "),url:u,
     desc:[e.artists,e.time?"Time: "+e.time:"Time TBA",lb?"Leave by "+lb+" (no-traffic estimate)":"",u?tixWord(e)+": "+u:"","Check the seller's page before you go. From The Show Shack"].filter(Boolean).join("\n")};};
@@ -629,7 +663,7 @@ function cardHtml(e){
     const drv = e._drive ? `<span class="drive">${e._drive.real&&!apx?"":"~"}${fmtMins(e._drive.mins)} · ${apx&&mi!=="<1"?"~":""}${mi} mi</span>${apx?`<span class="pn">to ${esc(e.city)} center · exact spot not listed</span>`:""}` :(origin ? '<span class="na">n/a</span>' : '');
     const su=mic?signupOf(e):null, micTime=String(e.time||"").replace(/\s*\(?sign[- ]?up[^)]*\)?/i,"").trim();
     const time = mic ? `<span>${esc(e.recurrence?.text||"")}${micTime?" · "+esc(micTime):""}</span>${su!=null?`<span class="signup">${ni("mic")} Sign-up ${fmtClock(su)}</span>`:e.kind==="openmic"?`<span class="signup none">${ni("mic")} Sign-up: arrive early</span>`:""}${holidayOn(e.start)?`<span class="signup hol">${esc(holidayOn(e.start))}: may be closed, check first</span>`:""}` : e.time ? `<span>${esc(e.time)}</span>` : '<span class="na">Time TBA</span>';
-    const tix=safeUrl(e.url)||(mic?null:safeUrl("https://www.google.com/search?q="+encodeURIComponent([e.title,e.venue,e.city,"tickets"].filter(Boolean).join(" "))));
+    const tix=tixUrl(e);   // hide over guess: no confirmed page for this show, no button
     const tixLabel = tix ? tixWord(e,pi,tix) : "";
     const dest = encodeURIComponent((e.venue||"")+", "+(e.city||""));
     const maps=`https://www.google.com/maps/dir/?api=1${origin&&origin.address?"&origin="+encodeURIComponent(origin.address):""}&destination=${dest}&travelmode=driving`;
@@ -660,7 +694,7 @@ function cardHtml(e){
         <div class="facts">${time}${leaveHtml}${wxSpan(e)}</div>
         ${e.priceNote&&!(pi.none&&!pi.donation)?`<div class="note">${esc(e.priceNote)}</div>`:""}
         ${cardNote(e)?`<div class="note">${esc(cardNote(e))}</div>`:""}
-        ${chk!=null&&!stl?`<div class="note checked">✓ Listing checked ${chk<1?"today":chk<2?"yesterday":esc(fmtShort(e.updatedAt))}${e.url?" · "+esc(hostOf(e.url)):""}</div>`:""}
+        ${trustLine(e,chk,stl,tix)}
         ${(tags||extraTags)?`<div class="tags">${extraTags}${tags}</div>`:""}
         ${volHtml(e)}
         <button type="button" class="bmore" data-bmore="1" aria-expanded="false">Details</button>
@@ -715,7 +749,7 @@ function splitText(e,nc){
   return [`${e.title} @ ${e.venue||""}${e.city?", "+e.city:""}`,[day,e.time].filter(Boolean).join(" · "),
     lb?`Leaving by ${lb} (no-traffic estimate)`:"",
     `${nc.n>1?"Split for "+nc.n+": about":"Night cost: about"} ${$(nc.each)}${nc.n>1?" each":""}${parts.length?" ("+parts.join(" + ")+" — food & drinks extra)":""}`,
-    e.url?e.url:""].filter(Boolean).join("\n");
+    tixUrl(e)||""].filter(Boolean).join("\n");
 }
 function surpriseMe(){
   state.surprise=null; state.venue="all"; state.view="list"; [vL,vM,vI,vV].forEach(b=>b.setAttribute("aria-pressed",String(b===vL)));
@@ -1210,8 +1244,8 @@ function tidyShows(evs){const AXS=/^(https?:\/\/(www\.)?axs\.com)\/[a-z]{2}\/(ev
   const near=(a,b)=>typeof a.lat==="number"&&typeof b.lat==="number"&&typeof a.lon==="number"&&typeof b.lon==="number"&&Math.hypot((a.lat-b.lat)*111,(a.lon-b.lon)*92)<0.4;
   const groups=new Map();evs.forEach(e=>{if(isRec(e)||!e.start||!e.title)return;const k=nt(e.title)+"|"+String(e.start).slice(0,10);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e);});
   const drop=new Set();
-  groups.forEach(g=>{if(g.length<2)return;g.forEach(w=>{if(drop.has(w)||linkKind(w.url)==="event")return;
-    const keep=g.find(s=>s!==w&&!drop.has(s)&&s.venue!==w.venue&&linkKind(s.url)==="event"&&(near(s,w)||!t1(s.time)||!t1(w.time)||t1(s.time)===t1(w.time)));
+  groups.forEach(g=>{if(g.length<2)return;g.forEach(w=>{if(drop.has(w)||realLink(w.url))return;
+    const keep=g.find(s=>s!==w&&!drop.has(s)&&s.venue!==w.venue&&realLink(s.url)&&(near(s,w)||!t1(s.time)||!t1(w.time)||t1(s.time)===t1(w.time)));
     if(!keep)return;drop.add(w);try{if(state.stars.has(skey(w))&&!state.stars.has(skey(keep)))state.stars.add(skey(keep));}catch(e){}});});
   return drop.size?evs.filter(e=>!drop.has(e)):evs;}
 function withComm(evs){return tidyShows(evs.filter(e=>!e._cx)).map(e=>e.kind==="art"&&MKT_RE.test(e.title||"")?{...e,kind:"market"}:e).concat(COMMX.filter(c=>!evs.some(e=>!e._cx&&e.title===c.title)));}

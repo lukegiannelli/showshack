@@ -60,7 +60,8 @@ SH.sb={url:"https://tdahsfxcfsgalfqhsnal.supabase.co",key:"sb_publishable_ybHSIn
 SH.music={lastfm:""};
 // call a public database function without signing in (used for live night links): SH.rpc("get_live_night",{p_id})
 SH.rpc=async(fn,args)=>{const r=await fetch(SH.sb.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SH.sb.key,"Content-Type":"application/json"},body:JSON.stringify(args||{})});
-  if(!r.ok){let m="";try{m=(await r.json()).message||"";}catch(e){}throw new Error("rpc "+r.status+(m?" "+m:""));}return r.json();};
+  if(!r.ok){let m="";try{m=(await r.json()).message||"";}catch(e){}throw new Error("rpc "+r.status+(m?" "+m:""));}
+  if(r.status===204)return null;const t=await r.text();return t?JSON.parse(t):null;};   // functions that return nothing answer 204
 
 /* ---- add to calendar: ONE way for every button in the app (shows, Your tickets, night plans, on-sale reminders).
    iPhone / iPad / Mac: a calendar file (opens Apple Calendar's "Add" sheet). Everything else: Google Calendar in a new tab

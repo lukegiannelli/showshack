@@ -93,7 +93,7 @@ function bFreshPicks(up,skip){if(!FRESH)return [];const S=freshMap(),since=isoDa
 /* ---- flip cards: real event cards in a row; tap flips to the details right there ---- */
 const LISTEN=q=>[["YouTube Music","https://music.youtube.com/search?q="],["Spotify","https://open.spotify.com/search/"],["Apple Music","https://music.apple.com/us/search?term="],["SoundCloud","https://soundcloud.com/search/people?q="]].map(([n,u])=>`<a href="${u+encodeURIComponent(q)}" target="_blank" rel="noopener">${n}</a>`).join("");
 function backSide(e){const pi=priceInfo(e),d=parseDay(e.start);
-  const tix=safeUrl(e.url),dest=encodeURIComponent((e.venue||"")+", "+(e.city||""));
+  const tix=tixUrl(e),dest=encodeURIComponent((e.venue||"")+", "+(e.city||""));
   const maps=`https://www.google.com/maps/dir/?api=1${origin&&origin.address?"&origin="+encodeURIComponent(origin.address):""}&destination=${dest}&travelmode=driving`;
   const pr=pi.sold?"Sold out":pi.free?"Free":pi.donation?"Donation · pay what you can":pi.none?(e.priceNote||"Price not listed yet"):pi.est?`≈$${Math.round(pi.lo)}–${Math.round(pi.hi)} typical`:`From $${Math.round(pi.lo)}${!pi.est&&e.priceAsOf?" · checked "+fmtShort(e.priceAsOf)+(priceStale(e)?" · may have changed":""):""}`;
   const lq=(e.kind!=="openmic"&&e.kind!=="contact")?String(e.title||"").replace(/\s*\(.*?\)\s*/g," ").split(/:| & Friends/)[0].trim():"";
@@ -548,7 +548,7 @@ function nearSta(lat,lon){if(!STA)return null;let b=null;STA.forEach(s=>{const m
 function openSheet(g){const e0=g.evs[0],name=g.k.split(" · ")[0],city=g.k.split(" · ")[1]||e0.city||"";
   const dest=encodeURIComponent(name+", "+city);
   const dir=`https://www.google.com/maps/dir/?api=1${origin&&origin.address?"&origin="+encodeURIComponent(origin.address):""}&destination=${dest}`;
-  const rows=g.evs.slice(0,6).map(e=>{const pi=priceInfo(e),d=parseDay(e.start),tix=safeUrl(e.url);
+  const rows=g.evs.slice(0,6).map(e=>{const pi=priceInfo(e),d=parseDay(e.start),tix=tixUrl(e);
     const pr=pi.sold?"Sold out":pi.free?"Free":pi.donation?"Donation":pi.none?"":pi.est?"≈$"+Math.round(pi.lo):"From $"+Math.round(pi.lo);
     return `<div class="bms-row"><span class="bms-d">${esc(d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}))}${e.time?" · "+esc(String(e.time).replace(/\s*\(.*\)/,"")):""}</span>
       <b>${esc(e.title)}</b><span class="bms-p">${esc(pr)}</span>
