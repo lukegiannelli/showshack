@@ -56,18 +56,18 @@ CANDIDATES = {
     "SoFi Stadium": ["https://www.sofistadium.com/"],
     "Teragram Ballroom": ["https://www.teragramballroom.com/"],
     "The Belasco": ["https://www.thebelasco.com/"],
-    "The Fonda Theatre": ["https://www.fondatheatre.com/"],
+    "The Fonda Theatre": ["https://www.fondatheatre.com/shows"],
     "The Glass House": ["https://www.theglasshouse.us/"],
     "The Ice House": ["https://www.icehousecomedy.com/"],
     "The Novo": ["https://www.thenovodtla.com/"],
-    "The Roxy Theatre": ["https://www.theroxy.com/"],
+    "The Roxy Theatre": ["https://www.theroxy.com/shows"],
     "The Viper Room": ["https://www.viperroom.com/"],
     "The Wiltern": ["https://www.wiltern.com/"],
-    "Troubadour": ["https://troubadour.com/"],
+    "Troubadour": ["https://www.troubadour.com/events"],
     "Whisky a Go Go": ["https://www.whiskyagogo.com/"],
     "YouTube Theater": ["https://www.youtubetheater.com/"],
     "Alex's Bar": ["https://www.alexsbar.com/"],
-    "Honda Center": ["https://www.hondacenter.com/"],
+    "Honda Center": ["https://www.ocvibe.com/hondacenter/events"],
     "House of Blues Anaheim": ["https://www.houseofblues.com/anaheim/"],
     "The Parish, House of Blues": ["https://www.houseofblues.com/anaheim/"],
     "Intuit Dome": ["https://www.intuitdome.com/"],
@@ -95,8 +95,8 @@ CANDIDATES = {
     "Genghis Cohen": ["https://www.genghiscohen.com/"],
     "Permanent Records Roadhouse": ["https://www.permanentrecordsroadhouse.com/"],
     "The Smell": ["https://www.thesmell.org/"],
-    "Walt Disney Concert Hall": ["https://www.laphil.com/events/"],
-    "Hollywood Bowl": ["https://www.hollywoodbowl.com/events/"],
+    "Walt Disney Concert Hall": ["https://www.laphil.com/events/performances"],
+    "Hollywood Bowl": ["https://www.hollywoodbowl.com/events/performances"],
     "Segerstrom Concert Hall": ["https://www.scfta.org/", "https://www.pacificsymphony.org/"],
     "Spotlight 29 Casino": ["https://www.spotlight29.com/"],
     "Soboba Casino Resort": ["https://www.soboba.com/"],
@@ -185,6 +185,8 @@ def names_venue(page, name):
 
 def score(page, url, today):
     n = len(feeds.parse_jsonld(page, url)) * 2 + len(feeds.parse_ticket_links(page, url, today))
+    n += len(feeds.parse_event_items(page, url, today)) + (20 if feeds.AEG_FILE.search(page) else 0)
+    n += 20 if "baskercdn.com" in page and "<event-calendar" in page else 0
     return n + (5 if "/wp-json/" in page or "tribe-events" in page else 0) + (3 if "squarespace" in page.lower() else 0)
 
 

@@ -73,7 +73,7 @@ def read_all_feeds(venues, today, log):
         for v in vs:
             t0 = time.time()
             try:
-                shows, how = feeds.read_venue(pages(v), f, today)
+                shows, how = feeds.read_venue(pages(v), f, today, v["name"])
             except Exception as e:   # one broken site never stops the run
                 shows, how = [], f"error: {type(e).__name__}"
             out.append((v, shows, how, round(time.time() - t0, 1)))

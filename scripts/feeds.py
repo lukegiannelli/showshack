@@ -515,15 +515,137 @@ NEVER_READ = ("google.com", "instagram.com", "facebook.com", "yelp.com", "x.com"
               "gametime.co", "vividseats.com", "stubhub.com", "tickpick.com", "seatgeek.com", "bandsintown.com")
 
 
+# ---------------------------------------------------------------- venue-group feeds behind their own calendar pages
+# AEG / Goldenvoice sites (The Roxy, The Fonda...) draw their calendar from a JSON file named on the page itself.
+AEG_FILE = re.compile(r'data-file="(https://aegwebprod\.blob\.core\.windows\.net/json/events/\d+/events\.json)"')
+# Sports games aren't shows; arenas (Honda Center) list them beside concerts.
+TEAMS = re.compile(r"\b(Anaheim Ducks|Ducks|L\.?A\.? Kings|Los Angeles Kings|Clippers|Lakers|L\.?A\.? Sparks|San Diego Gulls|"
+                   r"Ontario Reign|L\.?A\.? Galaxy|LAFC|San Diego Wave|San Diego FC|Angels|Dodgers|Padres)\b")
+GAME = re.compile(r"\b(v|vs)\b\.?\s", re.I)
+
+
+def is_game(title):
+    return bool(TEAMS.search(title or "") and GAME.search(title or ""))
+
+
+def same_venue(a, b):
+    """'The Roxy' ~ 'The Roxy Theatre', 'Fonda Theatre' ~ 'The Fonda Theatre'; 'Hollywood Bowl' !~ 'Walt Disney Concert Hall'"""
+    drop = {"the", "theatre", "theater", "los", "angeles", "la"}
+    ka = {w for w in re.findall(r"[a-z0-9]+", clean(a).lower()) if w not in drop}
+    kb = {w for w in re.findall(r"[a-z0-9]+", clean(b).lower()) if w not in drop}
+    return bool(ka and kb and (ka <= kb or kb <= ka))
+
+
+def parse_aeg(text, venue=None):
+    """AEG events.json -> shows. When the file covers more than one room, only the named venue's shows are kept."""
+    j = json.loads(text)
+    evs = [e for e in (j.get("events") or []) if isinstance(e, dict)]
+    rooms = {clean((e.get("venue") or {}).get("title")) for e in evs}
+    out = []
+    for e in evs:
+        if e.get("active") is False or e.get("private"):
+            continue
+        if venue and len(rooms) > 1 and not same_venue((e.get("venue") or {}).get("title"), venue):
+            continue
+        t = e.get("title") or {}
+        name = t.get("eventTitleText") or t.get("headlinersText")
+        d, tm = parse_when(e.get("eventDateTimeISO") or e.get("eventDateTime"))
+        if not d or not name:
+            continue
+        tk = e.get("ticketing") or {}
+        lo, hi = money(e.get("ticketPriceLow")) or None, money(e.get("ticketPriceHigh")) or None   # "$0" = not listed
+        st = str(tk.get("status") or "").lower()
+        status = ("sold out" if "sold out" in st else "cancelled" if "cancel" in st
+                  else "postponed" if "postpon" in st or "reschedul" in st else None)
+        out.append(show(name, d, tm, tk.get("eventUrl") or tk.get("url"), lo, hi, status=status, via="aeg"))
+    return out
+
+
+# LA Phil sites (Walt Disney Concert Hall, Hollywood Bowl) draw their calendar from the site's own event-instances API.
+def parse_basker(text, base_url, venue=None):
+    """One page of /api/event-instances.json -> (shows, next page number). Keeps the named venue's shows only."""
+    j = json.loads(text)
+    out = []
+    for x in j.get("docs") or []:
+        ev = x.get("event") or {}
+        v = ev.get("venue")
+        room = v.get("title") if isinstance(v, dict) else None
+        if venue and not (room and same_venue(room, venue)):
+            continue
+        c = (x.get("attributes") or {}).get("custom") or {}
+        if str(c.get("hide_from_calendar")).lower() in ("true", "yes", "1") or x.get("_status") not in (None, "published"):
+            continue
+        loc = str(x.get("startDateLocalAsUTC") or "")[:19]   # the local clock time, written as if it were UTC
+        d, tm = parse_when(loc) if loc else parse_when(x.get("startDate"))
+        if str(x.get("hideStartTime")).lower() == "true":
+            tm = None
+        name = x.get("displayTitle") or ev.get("title")
+        if not d or not name:
+            continue
+        lo = money(c.get("price_from")) or money(((ev.get("attributes") or {}).get("custom") or {}).get("price_from")) or None
+        url = urllib.parse.urljoin(base_url, x.get("url") or ev.get("url") or "") or None
+        out.append(show(name, d, tm, url, lo, None, via="laphil"))
+    return out, j.get("nextPage")
+
+
+def read_basker(root, fetch, venue, max_pages=8):
+    shows, page = [], 1
+    while page and max_pages:
+        txt = fetch.get(f"{root}/api/event-instances.json?depth=2&limit=50&page={page}", accept="application/json")
+        if not txt or not txt.lstrip().startswith("{"):
+            break
+        try:
+            got, nxt = parse_basker(txt, root + "/", venue)
+        except ValueError:
+            break
+        shows += got
+        page = nxt if isinstance(nxt, int) and nxt > page else None
+        max_pages -= 1
+    return shows
+
+
+# Troubadour-style list pages: one <div class="eventItem"> per show with a date line, a title link and a ticket button.
+def parse_event_items(page, base_url, today):
+    out = []
+    for blk in re.split(r'<div class="eventItem\b', page)[1:]:
+        dm = re.search(r'<div class="date">(.*?)</div>', blk, re.S)
+        tm = re.search(r'<h3 class="title[^"]*">\s*<a href="([^"]+)"[^>]*>(.*?)</a>', blk, re.S)
+        if not dm or not tm:
+            continue
+        title = clean(tm.group(2))
+        d = _guess_date(clean(dm.group(1)), today)
+        if not d or not title or re.search(r"\bclosed\b", title, re.I):
+            continue
+        tk = re.search(r'<a href="([^"]+)"[^>]*class="tickets[^"]*"[^>]*>(.*?)</a>', blk, re.S)
+        url = urllib.parse.urljoin(base_url, html.unescape(tk.group(1) if tk else tm.group(1)))
+        status = "sold out" if tk and re.search(r"sold\s*out", clean(tk.group(2)), re.I) else None
+        out.append(show(title, d, None, url, status=status, via="list"))
+    return out
+
+
 def _on(site, domains):
     return any(site == d or site.endswith("." + d) for d in domains)
 
 
-def read_page(url, fetch, today, own_site):
+def read_page(url, fetch, today, own_site, name=None):
     """One calendar page -> (shows, method). Own sites get every reader; a seller's venue page gets JSON-LD only."""
     page = fetch.get(url, accept="text/html")
     if not page:
         return [], "unreachable"
+    if own_site and name and "baskercdn.com" in page and "<event-calendar" in page:
+        p = urllib.parse.urlparse(url)
+        got = read_basker(f"{p.scheme}://{p.netloc}", fetch, name)
+        if got:
+            return got, "laphil"
+    m = AEG_FILE.search(page) if own_site else None
+    if m:
+        txt = fetch.get(m.group(1), accept="application/json")
+        try:
+            got = parse_aeg(txt, name) if txt and txt.lstrip().startswith("{") else []
+        except ValueError:
+            got = []
+        if got:
+            return got, "aeg"
     if own_site:
         for ics in ics_links(page, url):
             txt = fetch.get(ics, accept="text/calendar")
@@ -548,6 +670,9 @@ def read_page(url, fetch, today, own_site):
                 got = []
             if got:
                 return got, "squarespace"
+    got = parse_event_items(page, url, today)
+    if got:
+        return got, "event list"
     got = parse_ticket_links(page, url, today)
     if got:
         return got, "ticket links"
@@ -574,9 +699,10 @@ def read_tribe(root, fetch, today, max_pages=6):
     return shows
 
 
-def read_venue(urls, fetch, today):
+def read_venue(urls, fetch, today, name=None):
     """Try a venue's calendar pages in order (its own site first, then a seller's venue page) and return the first
-    that reads: (shows, method). urls: a URL or a list of them."""
+    that reads: (shows, method). urls: a URL or a list of them. name: the venue, for feeds that cover several rooms.
+    Sports games are left out."""
     urls = [urls] if isinstance(urls, str) else [u for u in (urls or []) if u]
     why, roots_tried = "no calendar", set()
     for url in urls:
@@ -590,10 +716,11 @@ def read_venue(urls, fetch, today):
             root = f"{p.scheme}://{p.netloc}"
             if root not in roots_tried:
                 roots_tried.add(root)
-                got = read_tribe(root, fetch, today)
+                got = [x for x in read_tribe(root, fetch, today) if not is_game(x["title"])]
                 if got:
                     return got, "tribe"
-        got, how = read_page(url, fetch, today, own)
+        got, how = read_page(url, fetch, today, own, name)
+        got = [x for x in got if not is_game(x["title"])]
         if got:
             return got, how
         why = how if how != "unreachable" or why == "no calendar" else why

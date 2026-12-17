@@ -172,6 +172,35 @@ PAGE = """<html><head><script type="application/ld+json">
 </script></head><body><a href="/calendar/?ical=1">iCal</a><a href="https://other.example.com/x.ics">x</a></body></html>"""
 
 
+AEG_JSON = json.dumps({"meta": {}, "events": [
+    {"eventId": "1", "active": True, "title": {"eventTitleText": "Joey Cash", "headlinersText": "Joey Cash"},
+     "eventDateTimeISO": "2026-12-16T20:00:00-08:00", "ticketPriceLow": "$0", "ticketPriceHigh": "$0",
+     "ticketing": {"status": "Buy Tickets", "eventUrl": "https://www.axs.com/events/1/joey-cash-tickets"}, "venue": {"title": "The Roxy"}},
+    {"eventId": "2", "active": True, "title": {"eventTitleText": "Kingdom of Giants"}, "eventDateTimeISO": "2026-12-17T19:00:00-08:00",
+     "ticketPriceLow": "$25.00", "ticketPriceHigh": "$30.00",
+     "ticketing": {"status": "Sold Out", "eventUrl": "https://www.axs.com/events/2/kog-tickets"}, "venue": {"title": "The Roxy"}},
+    {"eventId": "3", "active": False, "title": {"eventTitleText": "Pulled"}, "eventDateTimeISO": "2026-12-18T19:00:00-08:00",
+     "ticketing": {}, "venue": {"title": "The Roxy"}}]})
+AEG_PAGE = '<div class="c-axs-events__container" data-file="https://aegwebprod.blob.core.windows.net/json/events/81/events.json" data-id="1"></div>'
+BASKER_PAGE = '<script src="https://themes.baskercdn.com/files/x/bundle.js"></script><event-calendar data-component default-venue="laphil">'
+BASKER_JSON = json.dumps({"docs": [
+    {"displayTitle": "Chanticleer", "startDate": "2026-12-17T04:00:00.000Z", "startDateLocalAsUTC": "2026-12-16T20:00:00.000Z",
+     "url": "/events/instances/6z04cm86/2026-12-16/chanticleer-3", "_status": "published", "hideStartTime": False,
+     "attributes": {"custom": {"price_from": 39, "hide_from_calendar": "Inherit"}},
+     "event": {"title": "Chanticleer", "venue": {"title": "Walt Disney Concert Hall"}}},
+    {"displayTitle": "Summer Night", "startDateLocalAsUTC": "2027-07-04T20:00:00.000Z", "url": "/events/instances/a/b/c",
+     "_status": "published", "attributes": {"custom": {}}, "event": {"title": "Summer Night", "venue": {"title": "Hollywood Bowl"}}},
+    {"displayTitle": "Draft", "startDateLocalAsUTC": "2026-12-20T20:00:00.000Z", "_status": "draft",
+     "event": {"venue": {"title": "Walt Disney Concert Hall"}}}], "nextPage": None})
+EVENT_ITEMS = """<div class="eventList__wrapper list" id="list"> <div class="eventItem entry clearfix"> <div class="thumb"></div>
+<div class="info clearfix"> <div class="date"> Wed. Dec 16 </div> <div class="presented-by">Troubadour Presents:</div>
+<h3 class="title title-withTagline "> <a href="https://www.troubadour.com/events/detail/blackbear-1700613" title="More Info">blackbear</a> </h3>
+<h4 class="tagline"> Fin Peach </h4> </div> <div class="buttons"> <a href="https://www.axs.com/events/1700613/blackbear-tickets?skin=troubadour&amp;x=1" target="_blank" class="tickets onsalenow " title="Buy Tickets for blackbear ">SOLD OUT</a></div> </div>
+<div class="eventItem entry clearfix"> <div class="info clearfix"> <div class="date"> Sun. Dec 20 </div> <h3 class="title "> <a href="https://www.troubadour.com/events/detail/closed-for-the-holidays" title="More Info">CLOSED FOR THE HOLIDAYS </a> </h3> </div></div>
+<div class="eventItem entry clearfix"> <div class="info clearfix"> <div class="date"> Sat. Jan 9 </div> <h3 class="title "> <a href="/events/detail/wilt-1" title="More Info">Wilt</a> </h3> </div></div>
+</div>"""
+
+
 class Feeds(unittest.TestCase):
     def test_tribe(self):
         shows, nxt = feeds.parse_tribe(TRIBE)
@@ -257,6 +286,57 @@ class Feeds(unittest.TestCase):
             def get(self, url, accept="*/*"): return self.pages.get(url)
         got, how = feeds.read_page("https://improv.com/irvine/", F({"https://improv.com/irvine/": SHOW_LINKS_IMPROV}), "2026-12-16", True)
         self.assertEqual((how, len(got)), ("show links", 3))
+
+    def test_aeg_feed(self):
+        a, b = feeds.parse_aeg(AEG_JSON, "The Roxy Theatre")
+        self.assertEqual((a["title"], a["start"], a["time"], a["url"], a["priceFrom"], a["status"]),
+                         ("Joey Cash", "2026-12-16", "8:00 PM", "https://www.axs.com/events/1/joey-cash-tickets", None, None),
+                         "$0 means no price listed, not free")
+        self.assertEqual((b["priceFrom"], b["priceTo"], b["status"]), (25.0, 30.0, "sold out"))
+        class F:
+            def __init__(self, pages): self.pages = pages
+            def get(self, url, accept="*/*"): return self.pages.get(url)
+        f = F({"https://www.theroxy.com/shows": AEG_PAGE,
+               "https://aegwebprod.blob.core.windows.net/json/events/81/events.json": AEG_JSON})
+        got, how = feeds.read_venue("https://www.theroxy.com/shows", f, "2026-12-16", "The Roxy Theatre")
+        self.assertEqual((how, len(got)), ("aeg", 2))
+
+    def test_aeg_feed_keeps_the_named_room(self):
+        j = json.loads(AEG_JSON)
+        j["events"][1]["venue"]["title"] = "The Novo"
+        got = feeds.parse_aeg(json.dumps(j), "The Roxy Theatre")
+        self.assertEqual([s["title"] for s in got], ["Joey Cash"])
+
+    def test_laphil_feed(self):
+        got, nxt = feeds.parse_basker(BASKER_JSON, "https://www.laphil.com/", "Walt Disney Concert Hall")
+        self.assertEqual([(s["title"], s["start"], s["time"], s["url"], s["priceFrom"]) for s in got], [
+            ("Chanticleer", "2026-12-16", "8:00 PM", "https://www.laphil.com/events/instances/6z04cm86/2026-12-16/chanticleer-3", 39.0)],
+            "the Bowl's show and the unpublished one are left out")
+        self.assertIsNone(nxt)
+        class F:
+            def __init__(self, pages): self.pages, self.asked = pages, []
+            def get(self, url, accept="*/*"):
+                self.asked.append(url)
+                return self.pages.get(url)
+        f = F({"https://www.hollywoodbowl.com/events/performances": BASKER_PAGE,
+               "https://www.hollywoodbowl.com/api/event-instances.json?depth=2&limit=50&page=1": BASKER_JSON})
+        got, how = feeds.read_venue("https://www.hollywoodbowl.com/events/performances", f, "2026-12-16", "Hollywood Bowl")
+        self.assertEqual((how, [s["title"] for s in got]), ("laphil", ["Summer Night"]))
+
+    def test_event_list(self):
+        got = feeds.parse_event_items(EVENT_ITEMS, "https://www.troubadour.com/events", "2026-12-16")
+        self.assertEqual([(s["title"], s["start"], s["url"], s["status"]) for s in got], [
+            ("blackbear", "2026-12-16", "https://www.axs.com/events/1700613/blackbear-tickets?skin=troubadour&x=1", "sold out"),
+            ("Wilt", "2027-01-09", "https://www.troubadour.com/events/detail/wilt-1", None)],
+            "the title is the headliner, not the opener; the closed night is left out")
+
+    def test_games_are_not_shows(self):
+        self.assertTrue(feeds.is_game("Anaheim Ducks v Vancouver Canucks"))
+        self.assertTrue(feeds.is_game("Anaheim Ducks vs. Colorado Avalanche"))
+        self.assertFalse(feeds.is_game("Greta Van Fleet"))
+        self.assertFalse(feeds.is_game("Comedians vs. Critics"))
+        self.assertTrue(feeds.same_venue("Fonda Theatre", "The Fonda Theatre"))
+        self.assertFalse(feeds.same_venue("Hollywood Bowl", "Walt Disney Concert Hall"))
 
     def test_price_text(self):
         self.assertEqual(feeds.price_range("$15 adv / $20 dos"), (15.0, 20.0))
