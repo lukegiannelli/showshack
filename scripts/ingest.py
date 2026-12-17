@@ -262,6 +262,11 @@ def main(argv=None):
             st = apply_feed(data, reg, v, shows, today, rep["feed_stats"], counters, a.add) if shows else {}
             rep["feed_ok"] += bool(shows)
             rep.setdefault("methods", Counter())[how if shows else "none: " + how] += 1
+            # per-venue read log for the owner panel's venue health: the last day a feed gave shows, and how
+            vr = data.setdefault("venueReads", {}).setdefault(v["name"], {})
+            vr.update({"how": how if shows else "none: " + how, "checked": today})
+            if shows:
+                vr.update({"lastRead": today, "shows": len(shows)})
             rep["feed_rows"].append((v["name"], how, st.get("read", 0), st.get("matched", 0), st.get("links", 0),
                                      st.get("added", 0) or (f"({st['added_off']} off)" if st.get("added_off") else 0), secs))
         rep["would_add"] = counters.get("would_add", [])
