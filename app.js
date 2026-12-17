@@ -207,7 +207,8 @@ function grouponOf(e){const g=GROUPON[e.venue];if(!g||e.kind!=="comedy"||!safeUr
   if((g.until&&(g.until<today||(e.start&&e.start>g.until)))||!g.chk||g.chk<old)return null;return g;}
 // a resale marketplace's price (often above face value); the refresh labels it priceKind "resale"
 const RESALE_SRC=/^(gametime|vividseats|stubhub|seatgeek|tickpick|viagogo)/i;
-function isResale(e){return e.priceKind?e.priceKind==="resale":RESALE_SRC.test(String(e.priceSrc||""));}
+// priceSrc decides (later jobs update it); priceKind in the file is only a note for people reading the data
+function isResale(e){return RESALE_SRC.test(String(e.priceSrc||""));}
 function priceInfo(e){
   if(e.status==="cancelled") return {sold:true,cancel:true};
   if(e.status==="sold out") return {sold:true};
