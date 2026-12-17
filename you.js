@@ -193,8 +193,14 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("button[data-re
 document.addEventListener("change",ev=>{if(ev.target.closest("input[data-rem]")&&remState&&remState.on)remSave().catch(()=>{});},true);
 
 /* ===== report a missing show ===== */
-function missHTML(){if(!C.user)return `<p class="bset-p">Know a show that's not on here? Sign in above and tell us, or add it yourself from a flyer on Home.</p><div class="bset-acts"><button type="button" data-qflyer>📸 Add one from a flyer</button></div>`;
-  return `<form class="bmiss-f" data-miss-form><textarea name="w" maxlength="300" rows="2" required placeholder="Artist, venue and date, e.g. Khruangbin at the Observatory, Dec 12">${E(missDraft)}</textarea>
+function huntRow(){const H=window.SHACK_HUNT;if(!H)return "";
+  if(H.can())return `<div class="bset-acts"><button type="button" data-qflyer>📸 Add one from a flyer</button></div>`;
+  if(H.status()==="asked")return `<p class="bset-p">You've asked to be a show hunter ✓ Once you're on the list you can add shows from flyers.</p>`;
+  return `<p class="bset-p">Want to add shows yourself? Show hunters are people on the Shack's list who add shows from flyers.</p><div class="bset-acts"><button type="button" data-hunt-ask>Ask to be a show hunter</button></div>`;}
+document.addEventListener("shack-hunter",()=>{const el=$("bMiss");if(el)el.innerHTML=missHTML();});
+document.addEventListener("click",ev=>{if(!ev.target.closest("[data-hunt-ask]"))return;ev.preventDefault();ev.stopPropagation();const y=$("bYou");if(y&&y.open)dlgClose(y);if(window.SHACK_HUNT)SHACK_HUNT.ask();},true);
+function missHTML(){if(!C.user)return `<p class="bset-p">Know a show that's not on here? Sign in above and tell us.</p>`;
+  return huntRow()+`<form class="bmiss-f" data-miss-form><textarea name="w" maxlength="300" rows="2" required placeholder="Artist, venue and date, e.g. Khruangbin at the Observatory, Dec 12">${E(missDraft)}</textarea>
     <input name="l" type="url" maxlength="300" placeholder="Link to the listing (optional)"><button type="submit" class="bpass-share">Send it in</button></form>${missMsg?`<p class="bset-msg">${E(missMsg)}</p>`:""}`;}
 document.addEventListener("submit",async ev=>{const f=ev.target.closest("[data-miss-form]");if(!f)return;ev.preventDefault();ev.stopPropagation();
   const what=f.w.value.trim(),link=f.l.value.trim();if(what.length<3)return;
@@ -240,9 +246,26 @@ document.addEventListener("submit",async ev=>{const f=ev.target.closest("[data-w
     if(error)throw error;f.outerHTML=`<p class="wrongf-ok">Thanks, sent ✓ We'll check it.</p>`;}
   catch(err){btn.disabled=false;say(/cap/.test(String(err&&err.message))?"That's 10 reports today. Thanks! Try again tomorrow.":"Couldn't send that. Try again.");}},true);
 
+/* ===== owner: show hunters (supabase/show-hunters.sql). Only people on this list can add shows. ===== */
+let HUNTERS=null,huntMsg="";
+function huntersHTML(){if(HUNTERS===null)return "";
+  if(HUNTERS===false)return `<h4 class="badm-h">🎯 Show hunters</h4><p class="bset-p">Needs the show hunter database update first (supabase/show-hunters.sql). Until then, anyone signed in can still add flyer shows.</p>`;
+  const who=x=>`<b>${E(x.name||x.email||"Someone")}</b><span>${x.name&&x.email?E(x.email)+" · ":""}${x.note?"“"+E(x.note)+"” · ":""}${E(new Date(x.at||x.since).toLocaleDateString("en-US",{month:"short",day:"numeric"}))}</span>`;
+  const R=HUNTERS.requests||[],H=HUNTERS.hunters||[];
+  return `<h4 class="badm-h">🎯 Show hunters (${H.length})</h4><p class="bset-p">Only people on this list (and you) can add shows.</p>
+    ${R.length?`<p class="bset-p"><b>${R.length}</b> asked to join:</p><ul class="badm-list">${R.map(x=>`<li><div>${who(x)}</div><button type="button" class="bpass-share" data-adm="hunt-on" data-id="${E(x.user_id)}">Add</button><button type="button" class="bpass-share" data-adm="hunt-off" data-id="${E(x.user_id)}">Skip</button></li>`).join("")}</ul>`:""}
+    ${H.length?`<ul class="badm-list">${H.map(x=>`<li><div>${who(x)}</div><button type="button" class="bpass-share" data-adm="hunt-off" data-id="${E(x.user_id)}">Remove</button></li>`).join("")}</ul>`:""}
+    <form class="bmiss-f" data-hunt-add><input name="e" type="email" required maxlength="200" placeholder="Add by sign-in email (they sign in once first)" autocomplete="off"><button type="submit" class="bpass-share">Add</button></form>${huntMsg?`<p class="bset-msg">${E(huntMsg)}</p>`:""}`;}
+document.addEventListener("submit",async ev=>{const f=ev.target.closest("[data-hunt-add]");if(!f)return;ev.preventDefault();ev.stopPropagation();
+  try{const sb=await C.client();const {data,error}=await sb.rpc("admin_add_hunter_by_email",{p_email:f.e.value.trim()});if(error)throw error;
+    huntMsg=data?"Added ✓":"No Shack account with that email yet. Ask them to sign in once, then add them.";}
+  catch(e){huntMsg="Couldn't add that. Try again.";}
+  await refreshAdmin();},true);
+
 /* ===== owner review: flyer shows, missing-show reports, coverage gaps ===== */
 async function refreshAdmin(){if(!C.user)return;try{const sb=await C.client();const {data}=await sb.rpc("is_admin");admin=!!data;
-  if(admin){const r=await sb.rpc("admin_review");review=r.data||null;const c=await sb.rpc("admin_counts");counts=c.data||[];
+  if(admin){const h=await sb.rpc("admin_hunters");HUNTERS=h.error?false:(h.data||{hunters:[],requests:[]});
+    const r=await sb.rpc("admin_review");review=r.data||null;const c=await sb.rpc("admin_counts");counts=c.data||[];
     try{const er=await sb.rpc("admin_errors");ERRS=er.error?null:(er.data||[]);}catch(e){ERRS=null;}}
   const s=$("bYou");if(s&&s.open&&(admin||SH.store.raw("shack-owner")==="1")){if(!$("bAdm"))redrawYou();else $("bAdm").innerHTML=admHTML(SH.store.raw("shack-owner")==="1");}}catch(e){}}
 // errors on people's phones, last 7 days (core.js sends them; supabase/feedback.sql)
@@ -275,6 +298,7 @@ function admHTML(owner){if(!admin)return owner?`<p class="bset-p">You opened own
   const fl=review.flyers||[],all=review.missing||[],ms=all.filter(x=>x.kind!=="wrong"),wr=all.filter(x=>x.kind==="wrong"),d=s=>new Date(s+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
   const listed=new Set((state.events||[]).filter(e=>!e.community).map(e=>e.start+"|"+String(e.venue).toLowerCase()));
   return `<p class="bset-p"><b>${fl.length}</b> flyer show${fl.length===1?"":"s"} · <b>${ms.length}</b> missing-show report${ms.length===1?"":"s"} · <b>${wr.length}</b> wrong-listing report${wr.length===1?"":"s"}</p>
+    ${huntersHTML()}
     ${wr.length?`<h4 class="badm-h">Listings people say are wrong</h4><ul class="badm-list">${wr.map(x=>`<li><div><b>${E(x.what)}</b><span>${E(new Date(x.created_at).toLocaleDateString("en-US",{month:"short",day:"numeric"}))}${x.link?` · <a href="${E(x.link)}" target="_blank" rel="noopener">listing ↗</a>`:""}</span></div><button type="button" class="bpass-share" data-adm="added" data-id="${E(x.id)}">Fixed</button><button type="button" class="bpass-share" data-adm="skip" data-id="${E(x.id)}">Skip</button></li>`).join("")}</ul>`:""}
     ${fl.length?`<ul class="badm-list">${fl.map(x=>`<li class="${x.status==="hidden"?"off":""}"><div><b>${E(x.title)}</b><span>${E(d(x.start))} · ${E(x.venue)}, ${E(x.city)}${x.reports?` · ⚠ ${x.reports} report${x.reports>1?"s":""}`:""}${listed.has(x.start+"|"+String(x.venue).toLowerCase())?" · now on the official list":""}</span></div>
       ${x.flyer_path?`<a class="bpass-share" href="${E(SH.sb.url+"/storage/v1/object/public/flyers/"+x.flyer_path)}" target="_blank" rel="noopener">Flyer</a>`:""}<button type="button" class="bpass-share" data-adm="${x.status==="hidden"?"show":"hide"}" data-id="${E(x.id)}">${x.status==="hidden"?"Restore":"Hide"}</button></li>`).join("")}</ul>`:""}
@@ -316,6 +340,7 @@ document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-de
 document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-adm]");if(!b)return;ev.preventDefault();ev.stopPropagation();const a=b.dataset.adm,id=b.dataset.id;b.disabled=true;
   try{const sb=await C.client();
     if(a==="claim"){const {data,error}=await sb.rpc("claim_admin");if(error)throw error;say(data?"You're the admin ✓":"Someone already claimed admin.");}
+    if(a==="hunt-on"||a==="hunt-off"){const {error}=await sb.rpc("admin_set_hunter",{p_user:id,p_on:a==="hunt-on"});if(error)throw error;huntMsg=a==="hunt-on"?"Added ✓":"";}
     if(a==="hide"||a==="show")await sb.rpc("admin_set_show",{p_id:id,p_status:a==="hide"?"hidden":"live"});
     if(a==="added"||a==="skip")await sb.rpc("admin_set_missing",{p_id:id,p_status:a==="added"?"added":"skipped"});
     await refreshAdmin();}catch(e){b.disabled=false;say("Couldn't do that. Try again.");}},true);

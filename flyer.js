@@ -118,9 +118,34 @@ let F=null;   // {file, blob, fields, ack}
 function sheet(html){let el=$("flySheet");if(!el){el=document.createElement("div");el.id="flySheet";el.className="fly-sheet";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Add a show from a flyer");document.body.appendChild(el);}
   el.innerHTML=`<div class="fly-card"><div class="fly-h"><b>📸 Add a show from a flyer</b><button type="button" class="fly-x" data-fly="close" aria-label="Close">✕</button></div>${html}</div>`;el.hidden=false;document.documentElement.classList.add("fly-open");}
 function close(){const el=$("flySheet");if(el)el.hidden=true;document.documentElement.classList.remove("fly-open");F=null;}
-function start(){
+/* ===== show hunters: only people on Luke's list add shows (supabase/show-hunters.sql enforces it on the server) ===== */
+// HUNT: "hunter" | "asked" | "no" | "old" (server not updated yet: everyone signed in can add, as before) | null (signed out / unknown)
+let HUNT=null;
+async function huntStatus(force){if(!C.user){HUNT=null;return null;}if(HUNT&&!force)return HUNT;
+  try{const sb=await C.client();const {data,error}=await sb.rpc("my_hunter_status");
+    HUNT=error?(/my_hunter_status|PGRST202|404/.test(String(error.code)+" "+String(error.message))?"old":null):(data||"no");}catch(e){HUNT=null;}
+  return HUNT;}
+const canAdd=()=>HUNT==="hunter"||HUNT==="old";
+function showAdd(){const on=canAdd(),b=$("bFlyAdd"),sub=document.querySelector("#bFlyBox .bfly-sub");if(b)b.hidden=!on;if(sub)sub.hidden=!on;
+  document.documentElement.classList.toggle("shack-hunter",on);document.dispatchEvent(new CustomEvent("shack-hunter"));}
+C.onUser(()=>{HUNT=null;showAdd();huntStatus().then(showAdd);});
+showAdd();
+function askSheet(){sheet(HUNT==="asked"?`<p class="fly-p">You've asked to be a show hunter. Once you're on the list, you can add shows from flyers here.</p><p class="fly-small">Know a show that's missing? Use <b>Tell us it's missing</b> and we'll add it.</p>`
+  :`<p class="fly-p">Adding shows is for <b>show hunters</b>: people on the Shack's list, so every show you see is one we can stand behind.</p>
+    <p class="fly-small">Want to be one? Ask below. A short note helps (where you go out, what you're into).</p>
+    <form class="fly-f" data-hunt-form><label>Note (optional)<input name="note" maxlength="200" placeholder="e.g. I'm at the Observatory most weekends"></label>
+    <button class="fly-main" type="submit">Ask to be a show hunter</button></form>`);}
+document.addEventListener("submit",async ev=>{const f=ev.target.closest("[data-hunt-form]");if(!f)return;ev.preventDefault();ev.stopPropagation();
+  const b=f.querySelector(".fly-main");b.disabled=true;b.textContent="Sending…";
+  try{const sb=await C.client();const {data,error}=await sb.rpc("ask_to_hunt",{p_note:f.note.value.trim()||null});if(error)throw error;HUNT=data||"asked";showAdd();
+    if(canAdd()){start();return;}sheet(`<p class="fly-p">Sent ✓ You'll be able to add shows once you're on the list.</p>`);}
+  catch(e){b.disabled=false;b.textContent="Ask to be a show hunter";f.insertAdjacentHTML("beforeend",`<p class="fly-warn">Couldn't send that. Check your connection and try again.</p>`);}},true);
+window.SHACK_HUNT={can:canAdd,status:()=>HUNT,ask:()=>{if(!C.user){if(window.SHACK_YOU)SHACK_YOU.open("signin");return;}huntStatus().then(()=>canAdd()?start():askSheet());}};
+
+async function start(){
   if(!C.user){sheet(`<p class="fly-p">Sign in first so the Shack knows who added what (it keeps out spam). It's free and takes a minute.</p>
       <button type="button" class="fly-main" data-fly="signin">Sign in with email</button>`);return;}
+  await huntStatus();if(!canAdd()){askSheet();return;}
   F={};sheet(`<p class="fly-p">Take a clear, straight-on photo of the flyer. Your phone reads it and fills in the details. You check them before anything is added.</p>
     <label class="fly-main">📷 Take or choose a photo<input type="file" accept="image/*" capture="environment" data-fly-file hidden></label>
     <p class="fly-small">The flyer picture is shown to everyone with the listing. Nothing else about you is.</p>`);}
@@ -176,5 +201,5 @@ document.addEventListener("submit",async ev=>{const f=ev.target.closest("[data-f
     sheet(`<p class="fly-p">🎉 <b>${E(c.title)}</b> is on the Shack. Thanks for adding it!</p><p class="fly-small">It shows in <b>From flyers</b> on Home${findVenue(c.venue,c.city)?" and in the show list":""}.</p>
       <button type="button" class="fly-main" data-fly="again">Add another flyer</button>`);await load();}
   catch(e){const m=String(e&&(e.message||e.code)||"");btn.disabled=false;btn.textContent="Check and add";
-    box.innerHTML=`<p class="fly-warn">${/duplicate|unique|23505/i.test(m)?"Someone already added this exact show. 🙌":/cap: 5/.test(m)?"That's 5 flyers today, thanks! Try again tomorrow.":/cap: 40/.test(m)?"You have 40 upcoming flyer shows already.":/date out/.test(m)?"That date doesn't look right. Pick a date from today to a year out.":"Couldn't add it. Check your connection and try again."}</p>`;}},true);
+    box.innerHTML=`<p class="fly-warn">${/duplicate|unique|23505/i.test(m)?"Someone already added this exact show. 🙌":/cap: 5/.test(m)?"That's 5 flyers today, thanks! Try again tomorrow.":/cap: 40/.test(m)?"You have 40 upcoming flyer shows already.":/date out/.test(m)?"That date doesn't look right. Pick a date from today to a year out.":/row-level security|42501/.test(m)?"Adding shows is for show hunters. Ask to join from the Add a flyer button.":"Couldn't add it. Check your connection and try again."}</p>`;}},true);
 })();
