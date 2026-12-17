@@ -699,7 +699,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://placentia.org/337/Placentia-Fresh-Farmers-Market",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.88839,
+   "lon": -117.8668,
+   "geo": "place"
   },
   {
    "id": "mkt-seal-beach-village",
@@ -729,7 +732,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.75989,
+   "lon": -118.07744,
+   "geo": "place"
   },
   {
    "id": "mkt-dana-point-harbor",
@@ -759,7 +765,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://danapointharbor.com/",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.46161,
+   "lon": -117.6955,
+   "geo": "amenity"
   },
   {
    "id": "mkt-fullerton-wed",
@@ -789,7 +798,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://www.cityoffullerton.com/government/departments/parks-recreation/city-events/wednesday-certified-farmers-market",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.86671,
+   "lon": -117.93761,
+   "geo": "place"
   },
   {
    "id": "mkt-lake-forest",
@@ -819,7 +831,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://lakeforestca.gov/es/node/1925",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.66486,
+   "lon": -117.6562,
+   "geo": "building"
   },
   {
    "id": "mkt-tustin-wed",
@@ -849,7 +864,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.74128,
+   "lon": -117.82374,
+   "geo": "place"
   },
   {
    "id": "mkt-brea",
@@ -879,7 +897,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.92033,
+   "lon": -117.88386,
+   "geo": "building"
   },
   {
    "id": "mkt-anaheim",
@@ -913,7 +934,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://downtownanaheim.com/farmers-market",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.83407,
+   "lon": -117.91577,
+   "geo": "amenity"
   },
   {
    "id": "mkt-anaheim-summer",
@@ -947,7 +971,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://downtownanaheim.com/farmers-market",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.83407,
+   "lon": -117.91577,
+   "geo": "amenity"
   },
   {
    "id": "mkt-farmakis",
@@ -981,7 +1008,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.48369,
+   "lon": -117.66862,
+   "geo": "secondary"
   },
   {
    "id": "mkt-laguna-hills",
@@ -1011,7 +1041,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.61178,
+   "lon": -117.70901,
+   "geo": "place"
   },
   {
    "id": "mkt-seal-beach-pier",
@@ -1041,7 +1074,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.73974,
+   "lon": -118.10581,
+   "geo": "place"
   },
   {
    "id": "mkt-bodhi",
@@ -1071,7 +1107,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.75909,
+   "lon": -117.91543,
+   "geo": "building"
   },
   {
    "id": "mkt-aliso-viejo",
@@ -1101,7 +1140,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.57663,
+   "lon": -117.72696,
+   "geo": "amenity"
   },
   {
    "id": "mkt-buena-park",
@@ -1131,7 +1173,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.84652,
+   "lon": -117.99341,
+   "geo": "place"
   },
   {
    "id": "mkt-newport-harbor",
@@ -1161,7 +1206,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.62134,
+   "lon": -117.90531,
+   "geo": "building"
   },
   {
    "id": "mkt-mission-viejo",
@@ -1191,7 +1239,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://www.missionviejo.gov/events/farmers-market-and-crafts-150",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.5948,
+   "lon": -117.65777,
+   "geo": "amenity"
   },
   {
    "id": "mkt-costa-mesa-soco",
@@ -1221,7 +1272,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.69273,
+   "lon": -117.92478,
+   "geo": "place"
   },
   {
    "id": "mkt-yorba-linda",
@@ -1251,7 +1305,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.88683,
+   "lon": -117.81609,
+   "geo": "amenity"
   },
   {
    "id": "mkt-fullerton-free",
@@ -1281,7 +1338,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.90025,
+   "lon": -117.90966,
+   "geo": "amenity"
   },
   {
    "id": "mkt-stonegate",
@@ -1311,7 +1371,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://cityofirvine.gov/node/16676",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.70698,
+   "lon": -117.73968,
+   "geo": "amenity"
   },
   {
    "id": "mkt-ladera",
@@ -1341,7 +1404,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.55155,
+   "lon": -117.6365,
+   "geo": "building"
   },
   {
    "id": "mkt-laguna-niguel",
@@ -1371,7 +1437,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.56882,
+   "lon": -117.70948,
+   "geo": "building"
   },
   {
    "id": "mkt-garden-grove",
@@ -1401,7 +1470,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://www.visitanaheim.org/things-to-do/shopping/farmers-markets/",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.77462,
+   "lon": -117.94085,
+   "geo": "place"
   },
   {
    "id": "mkt-newport-pier",
@@ -1431,7 +1503,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://visitnewportbeach.com/events/newport-beach-farmers-market-sundays/",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.60792,
+   "lon": -117.92881,
+   "geo": "historic"
   },
   {
    "id": "mkt-tustin-district",
@@ -1461,7 +1536,10 @@
    "priceAsOf": null,
    "priceSrc": null,
    "url": "https://awm.oc.gov/service-areas/oc-agricultural-commissionersealer-weights-measures-33",
-   "updatedAt": "2026-12-17"
+   "updatedAt": "2026-12-17",
+   "lat": 33.69841,
+   "lon": -117.8227,
+   "geo": "tertiary"
   }
  ],
  "seasonal": [
