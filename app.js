@@ -14,7 +14,7 @@ function noMatchHtml(q){const n=norm(q),vs=[],ws=n.split(/[^a-z0-9]+/).filter(w=
   if(n.length>=3){const seen=new Set();for(const e of state._up||state.events||[]){const k=(e.venue||"")+" · "+(e.city||"");if(!seen.has(k)&&hit(e.venue)){seen.add(k);vs.push(k);}if(vs.length>=4)break;}}
   return `<div class="empty bnomatch"><strong>No shows match “${esc(q)}”</strong>${dym?`<span class="bdym">Did you mean <button type="button" data-qdym="${esc(dym)}">${esc(dym)}</button>?</span>`:""}Check the spelling, try part of the name, or set the filters above to All.
     ${vs.length?`<span class="bnm-v">Venues with that name:</span><span class="bnm-row">${vs.map(k=>`<button type="button" class="chip" data-qvenue="${esc(k)}">${esc(k.split(" · ")[0])} →</button>`).join("")}</span>`:""}
-    <span class="bnm-v">Not on the Shack yet?</span>${q.trim().length>=2&&!dym?`<button type="button" class="bwatch" data-qwatch="${esc(q.trim())}">${window.SHACK_MUSIC&&SHACK_MUSIC.watching&&SHACK_MUSIC.watching(q.trim())?"🔔 Watching “"+esc(q.trim())+"”":"🔔 Alert me when “"+esc(q.trim())+"” plays a Shack venue"}</button>`:""}<span class="bnm-row"><button type="button" class="chip" data-qflyer>📸 Add it from a flyer</button><button type="button" class="chip" data-qmiss="${esc(q)}">Tell us it's missing</button></span></div>`;}
+    <span class="bnm-v">Not on the Shack yet?</span>${q.trim().length>=2&&!dym?`<button type="button" class="bwatch" data-qwatch="${esc(q.trim())}">${window.SHACK_MUSIC&&SHACK_MUSIC.watching&&SHACK_MUSIC.watching(q.trim())?"🔔 Watching “"+esc(q.trim())+"”":"🔔 Alert me when “"+esc(q.trim())+"” plays a Shack venue"}</button>`:""}<span class="bnm-row">${window.SHACK_HUNT&&SHACK_HUNT.can()?`<button type="button" class="chip" data-qflyer>📸 Add it from a flyer</button>`:""}<button type="button" class="chip" data-qmiss="${esc(q)}">Tell us it's missing</button></span></div>`;}
 const KINDS = [["all","All"],["starred","★ Interested"],["rave","Raves & DJs"],["festival","Festivals"],["concert","Concerts"],["comedy","Comedy"],["theater","Theater & arts"],["openmic","Open mics"],["dance","Ecstatic dance"],["contact","Contact improv"],["sound","Sound baths"],["drum","Drum circles"],["social","Dance socials"],["art","Art walks"],["market","Markets & street fairs"],["volunteer","Volunteer"]];
 const CONS=new Set(["dance","contact","sound","drum"]);
 // Vibe groups (new home screen): each maps to several kinds.
@@ -1284,7 +1284,7 @@ let paintedFrom=null;
       else el.textContent="Not refreshed yet";
     },()=>{});
   }
-  if(myUid) document.getElementById("addOpen").hidden=false;
+  // "＋ Add a show" opens a GitHub issue that only the repo owner can publish, so it stays owner-mode only (#owner above)
   db.collection("picks").onSnapshot(snap=>{
     state.picks=snap.docs.map(d=>({id:d.id,...d.data()})).filter(e=>e.title&&e.start);
     render();
