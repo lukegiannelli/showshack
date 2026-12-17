@@ -61,10 +61,10 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
         const good = evs.find(e => tixUrl(e)), venueOnly = evs.find(e => linkKind(e.url) === "venue" && !tixUrl(e));
         const box = document.createElement("div"); box.id = "trustTest"; box.innerHTML = cardHtml(good); document.body.append(box);
         return { good: box.textContent, gate: !!box.querySelector("[data-badlink]"),
-          venue: venueOnly ? cardHtml(venueOnly) : "", seller: tixUrl({ url: "https://www.gametime.co/venues/the-observatory" }) };
+          venue: venueOnly ? cardHtml(venueOnly) : "", seller: [tixUrl({ url: "https://gametime.co/roxy-theatre-tickets/venues/the_roxy_theatre" }), tixUrl({ url: "https://www.gametime.co/venues/the-observatory" })] };
       });
       ok("Cards say where a show came from", /From /.test(r.good), r.good.slice(0, 200));
-      ok("A venue page never becomes a ticket button", r.seller === null && (!r.venue || /No confirmed ticket link/.test(r.venue)));
+      ok("A venue page never becomes a ticket button", r.seller.every(x => x === null) && (!r.venue || /No confirmed ticket link/.test(r.venue)));
       ok("Cards with a ticket link have Link broken?", r.gate);
       await p.click("#trustTest [data-badlink]"); await p.waitForTimeout(800);
       ok("Link broken? sends a report without signing in", !!sent && sent.p_kind === "wrong" && /^[a-z0-9]{12,40}$/.test(sent.p_device || ""), JSON.stringify(sent));

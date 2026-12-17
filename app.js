@@ -90,7 +90,7 @@ const PRIMARY_HOSTS=["ticketmaster.com","livenation.com","axs.com","ticketweb.co
   "thundertix.com","ticketfly.com","tickets.com","evenue.net","ticketbud.com","posh.vip","shotgun.live","ra.co","app.discotech.me","leapevents.com"];
 const RESALE_HOSTS=["gametime.co","vividseats.com","stubhub.com","seatgeek.com","tickpick.com","viagogo.com","ticketnetwork.com","megaseats.com",
   "rateyourseats.com","ticketsmarter.com","scorebig.com"];
-const VENUE_LINK_RE=/gametime\.co\/[^?#]*\/venues\/|vividseats\.com\/[^?#]*-tickets-[^?#]*--\d+\/?$|livenation\.com\/venue\/|axs\.com\/(?:[a-z]{2}\/)?venues\/|ticketmaster\.com\/(?:[^?#]*\/)?venue\/|comedy\.tickets\/venue\/|stubhub\.com\/[^?#]*-tickets\/venue\/|seatgeek\.com\/venues\/|songkick\.com\/venues\/|bandsintown\.com\/v\//i;
+const VENUE_LINK_RE=/gametime\.co\/(?:[^?#]*\/)?venues\/|vividseats\.com\/[^?#]*-tickets-[^?#]*--\d+\/?$|livenation\.com\/venue\/|axs\.com\/(?:[a-z]{2}\/)?venues\/|ticketmaster\.com\/(?:[^?#]*\/)?venue\/|comedy\.tickets\/venue\/|stubhub\.com\/[^?#]*-tickets\/venue\/|seatgeek\.com\/venues\/|songkick\.com\/venues\/|bandsintown\.com\/v\//i;
 const SEARCH_LINK_RE=/google\.[a-z.]+\/search|bing\.com\/search|duckduckgo\.com/i;
 const LISTING_PATH_RE=/^\/?(?:(?:[a-z-]+\/)?(?:shows?|events?|calendar|upcoming|tickets?|whats-on|schedule|concerts?|comedy|music|live-music|season|performances?|lineup|list|month|all-events|events-calendar)\/?)?$/i;
 const onHost=(h,list)=>list.some(d=>h===d||h.endsWith("."+d));
