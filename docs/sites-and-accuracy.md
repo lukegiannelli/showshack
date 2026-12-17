@@ -63,6 +63,21 @@ SeatGeek setup (Luke, 3 minutes, free): seatgeek.com/account/develop → create 
 repo Settings → Secrets → Actions → new secret `SEATGEEK_CLIENT_ID`. Without it the step does nothing.
 SeatGeek prices are mostly resale, so they fill "no price" but don't count as on target.
 
+## Dec 17 rework: core and outer ring, cheaper Claude runs
+
+Luke kept the 120-mile radius and split it (`scripts/rings.py`):
+
+| Ring | Where | Who checks | How often |
+|---|---|---|---|
+| Core | Orange County + Long Beach (~720 upcoming shows, 55 venues) | Code (venue feeds + Ticketmaster) and Claude | Every day; next 14 days seen in 48h |
+| Outer | The rest of the 120 miles (~2,300 shows, 155 venues) | Code daily; Claude only for what code can't confirm | Claude Mon + Thu; next 14 days seen in 4 days |
+
+- A Ticketmaster match now counts as "seen" (`scripts/tm_prices.py` sets `updatedAt`). It matches ~2,280 shows a day
+  for free, so most of the checking moved from Claude to code.
+- New outer-ring shows come only from Ticketmaster and venue feeds. Sweeps, Instagram and promoter lists are core only.
+- Claude runs: 5:38 AM refresh reads core venues daily, outer on Mon/Thu; the 2:47 PM pass is core only, next 7 days;
+  the Monday audit reads "Link broken?" reports first. Prompts: see the thread report of Dec 17.
+
 ## Plan A: 95% of the next 14 days (free)
 
 Math: ~712 shows in 14 days across ~120 venues. 48-hour freshness means every venue with a show in the window gets
