@@ -775,7 +775,7 @@
    "listed": 15,
    "recurring": 0,
    "lastChecked": "2026-12-04",
-   "site": "https://www.hollywoodbowl.com/events/"
+   "site": "https://www.hollywoodbowl.com/events/performances"
   },
   {
    "name": "Hollywood Improv",
@@ -1287,7 +1287,7 @@
    "listed": 19,
    "recurring": 0,
    "lastChecked": "2026-12-05",
-   "site": "https://www.fondatheatre.com/"
+   "site": "https://www.fondatheatre.com/shows"
   },
   {
    "name": "The Ford",
@@ -1412,7 +1412,7 @@
    "listed": 33,
    "recurring": 0,
    "lastChecked": "2026-12-13",
-   "site": "https://www.theroxy.com/"
+   "site": "https://www.theroxy.com/shows"
   },
   {
    "name": "The Torch at LA Memorial Coliseum",
@@ -1478,7 +1478,8 @@
    "how": "not reached 2026-12-16: fetch blocked: HTTP 403 on two AXS URLs",
    "listed": 33,
    "recurring": 0,
-   "lastChecked": "2026-12-12"
+   "lastChecked": "2026-12-12",
+   "site": "https://www.troubadour.com/events"
   },
   {
    "name": "UCB Franklin",
@@ -1530,7 +1531,8 @@
    "how": "laphil.com individual event pages (Chanticleer, Sing-Along, Celebrating Christmas Dec 18-20)",
    "listed": 50,
    "recurring": 0,
-   "lastChecked": "2026-12-15"
+   "lastChecked": "2026-12-15",
+   "site": "https://www.laphil.com/events/performances"
   },
   {
    "name": "Whisky a Go Go",
@@ -1875,7 +1877,8 @@
    "how": "gametime venue page via search (dates/times/resale, no event URLs); official site not read",
    "listed": 13,
    "recurring": 0,
-   "lastChecked": "2026-12-14"
+   "lastChecked": "2026-12-14",
+   "site": "https://www.ocvibe.com/hondacenter/events"
   },
   {
    "name": "House of Blues Anaheim",
