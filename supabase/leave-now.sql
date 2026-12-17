@@ -1,4 +1,4 @@
--- The Show Shack · "Leave now" pings. Applied 2026-11-28.
+-- The Show Shack · "Leave now" pings. Applied 2026-11-28. Switched off Dec 2026 (supabase/cuts-dec-2026.sql).
 -- push_subscriptions.leave_now: the switch (You -> Reminders -> "On show day: when to leave…"), on by default.
 -- Edge Function "leave-now" (supabase/functions/leave-now): hourly; one ping in the hour before you should leave for a
 -- show you starred today (start - drive time with no traffic - 15 min), only if you've set a start point. Once per show.

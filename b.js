@@ -135,7 +135,6 @@ function swapFlip(fc,on){if(on)askStart();if(on&&!document.documentElement.class
 $("bPicks").addEventListener("click",flipRowClick,true);
 $("bFresh").addEventListener("click",flipRowClick,true);
 window.SHACK_FLIP={html:flipCardHtml,click:flipRowClick};   // flyer.js builds its "From flyers" row with these
-$("bDrop").addEventListener("click",flipRowClick,true);
 $("bBec").addEventListener("click",flipRowClick,true);
 /* ---- because you starred X: one of your starred shows (a new one each day), and upcoming shows that share its genre, venue or kind ---- */
 function bBecause(up){const starred=up.filter(e=>state.stars.has(skey(e)));if(!starred.length)return null;
@@ -155,9 +154,6 @@ function outDays(){const today=todayStr(),days=new Set();
 function streak(){const wk=new Set([...outDays()].map(weekNo)),now=weekNo(todayStr());let w=wk.has(now)?now:now-1,n=0;while(wk.has(w)){n++;w--;}
   let best=0,run=0;[...wk].sort((a,b)=>a-b).forEach((x,i,a)=>{run=i&&x===a[i-1]+1?run+1:1;best=Math.max(best,run);});
   return {n,thisWeek:wk.has(now),best};}
-/* ---- price dropped: tickets that got cheaper since the Shack last checked (priceWas → priceFrom), soonest show first ---- */
-function bDrops(up){return up.filter(e=>!e.added&&e.priceWas!=null&&e.priceFrom!=null&&Math.round(e.priceWas)>Math.round(e.priceFrom)&&!priceInfo(e).sold)
-  .map(e=>({e,pct:(e.priceWas-e.priceFrom)/e.priceWas})).sort((a,b)=>a.e.start.localeCompare(b.e.start)||b.pct-a.pct).slice(0,8).map(x=>x.e);}
 
 /* ---- Home: the secondary rows live behind "More from the Shack" (remembers if you keep it open) ---- */
 function setMore(on,save){const b=$("bMoreBtn"),inn=$("bMoreIn");if(!b||!inn)return;inn.hidden=!on;b.setAttribute("aria-expanded",String(on));b.classList.toggle("on",on);
@@ -293,9 +289,6 @@ function after(){
     const bc=bBecause(up),bsig=bc?skey(bc.s)+bc.xs.map(skey).join("|"):"";$("bBecBox").hidden=!bc;
     if(bsig!==$("bBec").dataset.sig){$("bBec").dataset.sig=bsig;if(bc){const tt=String(bc.s.title).split(/[:(]/)[0].trim();$("bBecH").textContent="Because you're into "+(tt.length>30?tt.slice(0,30).replace(/\s+\S*$/,"")+"…":tt);
       $("bBec").innerHTML=bc.xs.map(e=>flipCardHtml(e,`<i style="--vc:#FFC66B"></i>${esc((e.genres||[]).find(x=>(bc.s.genres||[]).includes(x))||(venueKey(e)===venueKey(bc.s)?"Same venue":"Same vibe"))}`)).join("");}}
-    const dr=bDrops(up),dsig=dr.map(e=>skey(e)+e.priceFrom).join("|");$("bDropBox").hidden=!dr.length;
-    if(dsig!==$("bDrop").dataset.sig){$("bDrop").dataset.sig=dsig;$("bDropN").textContent=dr.length?"cheaper than last check":"";
-      $("bDrop").innerHTML=dr.map(e=>flipCardHtml(e,`<i style="--vc:#7ee0b8"></i>↓ $${Math.round(e.priceWas)} → $${Math.round(e.priceFrom)}`)).join("");}
     const fr=bFreshPicks(up,new Set(wp?wp.picks.slice(0,5).map(p=>skey(p.e)):[]));
     const fsig=fr.map(skey).join("|")+(origin?"o":"");
     $("bFreshBox").hidden=!fr.length;
@@ -338,7 +331,7 @@ function trust(){const m=window.SHACK_META||{},el=$("bInfo");if(!el||!state.even
 /* ---- What's new: a one-time sheet (again from Settings) with a "Show me" for each thing ---- */
 const WN_VER="2026-11";
 const WHATSNEW=[["🍜","Space ramen","Pull the disco ball down. Four swipes serve a random food spot and afters.",()=>{goHome();setTimeout(()=>$("disco").scrollIntoView({behavior:"smooth",block:"center"}),250);}],
-  ["🆕","New rows on Home","Just announced, Price dropped, Because you're into, and your going-out streak.",()=>{goHome();setMore(true);setTimeout(()=>{const t=[$("bBecBox"),$("bDropBox"),$("bFreshBox")].find(x=>x&&!x.hidden);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});},250);}],
+  ["🆕","New rows on Home","Just announced, Because you're into, and your going-out streak.",()=>{goHome();setMore(true);setTimeout(()=>{const t=[$("bBecBox"),$("bFreshBox")].find(x=>x&&!x.hidden);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});},250);}],
   ["🌙","Your nights, saved","Every plan you build is kept in Saved. Do a past night again with one tap.",()=>{const t=document.querySelector('#bTabs [data-tab="saved"]');if(t)t.click();}],
   ["⏱","Smarter planning","Drag stops to reorder, the forecast, and drive vs rideshare home.",()=>{const t=document.querySelector('#bTabs [data-tab="budget"]');if(t)t.click();setTimeout(()=>{const n=$("bNight");if(n)n.scrollIntoView({behavior:"smooth",block:"start"});},200);}],
   ["🎟️","Show passport","Your stamps and badges live together on the You tab. Tap a stamp to log past shows, and compare with a friend.",()=>{if(window.SHACK_YOU)SHACK_YOU.open("pass");}],
@@ -655,8 +648,7 @@ function badges(infos){const bv=infos.filter(v=>BEEN.has(v.k)),n=BEEN.size,rg=ne
     ["💃","Free mover","Stamp an ecstatic dance or contact improv space",cnt(v=>spot("dance")(v)||spot("contact")(v)),1],
     ["🥁","Drum circle","Stamp a drum circle",cnt(spot("drum")),1],["🤝","Community helper","Stamp a volunteer spot",cnt(spot("volunteer")),1],
     ["🎤","Open mic brave","Stamp 3 open-mic spots",cnt(spot("openmic")),3],["🔁","Repeat customer","Log 3 shows at one venue",rep,3],
-    ["🌙","Night architect","Plan 3 nights that happened",nights,3],
-    ["👥","Crew builder","Get 3 friends on the Shack (You → Friends)",+(SH.store.raw("shack-friends-n")||0),3]]
+    ["🌙","Night architect","Plan 3 nights that happened",nights,3]]
     .map(([ic,n2,how,have,need])=>({ic,n:n2,how,have:Math.min(have,need),need,on:have>=need}));}
 // badges you earned since you last looked fill in with a little animation, once
 const BSEEN=new Set(ld("shack-bseen",[]));

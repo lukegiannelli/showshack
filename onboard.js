@@ -5,7 +5,7 @@
    · 7 food, drinks each, monthly fun budget · 8 summary.
    Steps 3-7 fill the Plan a night box on Saved: the walkthrough sets those same controls and fires their own change
    events, so drive times, gas splits and every Night out price use the answers right away (app.js keeps one source).
-   Name, friend code and the leaderboard live on the You tab. Shown once to first-time visitors who open the app itself
+   Your name lives on the You tab. Shown once to first-time visitors who open the app itself
    (not a friend's night link or a show link). Settings → "Replay the welcome" shows it again. ---- */
 (()=>{
 if(!window.SH)return;
@@ -41,7 +41,7 @@ const STEPS=[
    sea:()=>`<input class="ob-in ob-bob" name="l" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Paste a playlist or profile link" aria-label="Playlist or profile link">
      <input class="ob-in ob-bob" name="a" autocomplete="off" autocapitalize="words" placeholder="Or type artists: Khruangbin, Fred again.." aria-label="Artists you love seeing live">
      ${typedNames().length?`<p class="ob-fine">Already have: ${E(typedNames().slice(0,6).join(", "))}</p>`:""}${msgP}${acts("music",true)}`},
-  {k:"ob_3_start",h:"Where do you push off from?",p:"A city or ZIP is plenty. It powers drive times and \"leave by\" pings, and it stays on your phone.",
+  {k:"ob_3_start",h:"Where do you push off from?",p:"A city or ZIP is plenty. It powers drive times, and it stays on your phone.",
    sea:()=>`<input class="ob-in ob-bob" name="s" autocomplete="address-level2" placeholder="e.g. Santa Ana or 92701" aria-label="City or ZIP you head out from" value="${E(startLabel())}">
      <div class="ob-row ob-bob"><button type="button" class="ob-chip" data-ob="loc">📍 Use where I am now</button></div>${msgP}${acts("start",true)}`},
   {k:"ob_4_range",h:"How far will you paddle?",p:"Shows past this drive stay hidden until you widen it. You can change it any time.",
@@ -70,7 +70,7 @@ const STEPS=[
        (food||dr)&&["Food · drinks",[food,dr?`${dr>=4?"4+":dr} drink${dr===1?"":"s"} each`:""].filter(Boolean).join(" · ")],
        +pr.budget>0&&["Monthly budget","$"+E(pr.budget)]].filter(Boolean);
      return `<ul class="ob-sum ob-bob">${bits.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join("")}</ul>
-       <div class="ob-acts"><button type="button" class="ob-go" data-ob="finish">Start exploring</button><button type="button" class="ob-skip" data-ob="signin">Sign in to sync and add friends</button></div>`}}
+       <div class="ob-acts"><button type="button" class="ob-go" data-ob="finish">Start exploring</button><button type="button" class="ob-skip" data-ob="signin">Sign in to sync</button></div>`}}
 ];
 
 // anonymous drop-off counts: how many devices reached each step (track.js; one count per device per day)

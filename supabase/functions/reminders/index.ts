@@ -1,12 +1,12 @@
 // The Show Shack · reminders (Supabase Edge Function, free plan).
 // Called once a day by pg_cron (with the x-cron-token header): for everyone who turned on reminders, sends a phone
-// notification the day before a show they're interested in (★), and when a show they're interested in drops in price.
+// notification the day before a show they're interested in (★). (Price-drop pings were cut in Dec 2026.)
 // Also "Just announced": when a show first appears (fresh.json) by an artist you listen to (follow_artists, from Match my
 // music, plus names you typed) or at a venue you follow (radar-prefs pinV), one bundled ping for the day.
 // Also "On sale today": a show you starred whose presale or public on-sale opens today (presaleAt / onSaleAt), unless you
 // already marked it "Got tickets" (shack-tix). The daily run is 9 AM Pacific, an hour before most on-sales open.
-// Also "Your weekend" (Thursdays): up to 3 picks for Fri–Sun — shows you starred, shows your friends starred, then new
-// matches for artists you listen to / venues you follow — plus who among your friends is into what. Sent only when there's
+// Also "Your weekend" (Thursdays): up to 3 picks for Fri–Sun — shows you starred, then new matches for artists you
+// listen to / venues you follow (friends were cut in Dec 2026). Sent only when there's
 // something to say; switch: push_subscriptions.weekend_picks. A dry run with {dry:true, weekend:true} previews it any day.
 // Also: a signed-in person can call it with {test:true} to get a test notification on their own devices.
 // Each reminder is sent once (push_log). Dead subscriptions (the phone unsubscribed) are cleaned up.
@@ -95,12 +95,8 @@ Deno.serve(async (req) => {
       }
       const sale = e.presaleAt === today ? "Presale" : e.onSaleAt === today ? "On sale" : "";
       if (sale && !got[k] && e.start >= today && e.status !== "cancelled" && e.status !== "sold out") {
-        const to = mine.filter((s) => s.remind_day_before || s.price_drops);
+        const to = mine.filter((s) => s.remind_day_before);
         if (to.length) plan.push({ user: p.user_id, key: `sale:${k}:${today}`, subs: to, msg: { title: `🎟 ${sale} today: ` + e.title, body: [fmtDay(e.start), where, "Usually opens at 10 AM"].filter(Boolean).join(" · "), url: APP + "#" + hid(e.id) } });
-      }
-      if (e.priceChangedAt === today && e.priceWas > e.priceFrom && e.start >= today) {
-        const to = mine.filter((s) => s.price_drops);
-        if (to.length) plan.push({ user: p.user_id, key: `drop:${k}:${e.priceFrom}`, subs: to, msg: { title: "Price drop: " + e.title, body: `Now from $${Math.round(e.priceFrom)} (was $${Math.round(e.priceWas)}) · ${where}`, url: APP + "#" + hid(e.id) } });
       }
     }
   }
@@ -148,7 +144,7 @@ Deno.serve(async (req) => {
     }
   } catch (_) { /* fresh.json or follow_artists not there yet: skip just-announced today */ }
 
-  // "Your weekend": Thursdays at the daily run. Starred first, then what friends starred, then music / followed-venue matches.
+  // "Your weekend": Thursdays at the daily run. Starred first, then music / followed-venue matches.
   const dow = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short" }).format(new Date());
   if (dow === "Thu" || (dry && body.weekend)) {
     try {
@@ -157,12 +153,6 @@ Deno.serve(async (req) => {
       const wkEvs = evs.filter((e) => e.start && days.includes(e.start) && e.status !== "cancelled");
       if (wkEvs.length) {
         const wkByKey = new Map(wkEvs.map((e) => ["e:" + e.id, e]));
-        const { data: fr } = await db.from("friends").select("user_id,friend_id").in("user_id", users);
-        const fids = [...new Set((fr || []).map((r: any) => r.friend_id))];
-        const { data: fpp } = fids.length ? await db.from("passports").select("user_id,data").in("user_id", fids) : { data: [] };
-        const { data: fprof } = fids.length ? await db.from("profiles").select("user_id,name").in("user_id", fids) : { data: [] };
-        const nameOf = new Map((fprof || []).map((r: any) => [r.user_id, String(r.name || "").trim().split(/\s+/)[0]]));
-        const starsOf = new Map((fpp || []).map((r: any) => [r.user_id, (r.data?.k?.["radar-stars"]?.v || []) as string[]]));
         const { data: fa } = await db.from("follow_artists").select("user_id,names").in("user_id", users);
         const artistsOf = new Map((fa || []).map((r: any) => [r.user_id, r.names || []]));
         const short = (s: string) => fmtDay(s).split(",")[0];   // "Fri"
@@ -170,13 +160,9 @@ Deno.serve(async (req) => {
           const to = subs.filter((s) => s.user_id === p.user_id && s.weekend_picks !== false);
           if (!to.length) continue;
           const mineStars: string[] = p.data?.k?.["radar-stars"]?.v || [];
-          const friendIds = (fr || []).filter((r: any) => r.user_id === p.user_id).map((r: any) => r.friend_id);
-          const fWho = new Map<string, string[]>();
-          for (const f of friendIds) for (const k of starsOf.get(f) || []) if (wkByKey.has(k) && nameOf.get(f)) fWho.set(k, [...(fWho.get(k) || []), nameOf.get(f)!]);
-          const picks: { e: any; who?: string[] }[] = [], seenK = new Set<string>();
-          const add = (k: string, who?: string[]) => { const e = wkByKey.get(k); if (!e || seenK.has(k) || picks.length >= 3) return; seenK.add(k); picks.push({ e, who }); };
-          for (const k of mineStars) add(k, fWho.get(k));
-          for (const [k, who] of [...fWho.entries()].sort((a, b) => b[1].length - a[1].length)) add(k, who);
+          const picks: { e: any }[] = [], seenK = new Set<string>();
+          const add = (k: string) => { const e = wkByKey.get(k); if (!e || seenK.has(k) || picks.length >= 3) return; seenK.add(k); picks.push({ e }); };
+          for (const k of mineStars) add(k);
           if (picks.length < 3) {
             const typed: string[] = p.data?.k?.["shack-music"]?.v?.typed || [];
             const mute = new Set((p.data?.k?.["shack-music"]?.v?.mute || []).map(N));
@@ -187,17 +173,16 @@ Deno.serve(async (req) => {
           }
           if (!picks.length) continue;   // nothing to say: no ping
           picks.sort((a, b) => a.e.start.localeCompare(b.e.start));
-          const crew = picks.find((x) => x.who && x.who.length);
           const line = picks.map((x) => `${short(x.e.start)}: ${x.e.title}`).join(" · ");
           const msg = picks.length === 1
-            ? { title: "This weekend: " + picks[0].e.title, body: [short(picks[0].e.start), picks[0].e.time, [picks[0].e.venue, picks[0].e.city].filter(Boolean).join(", "), crew ? `👥 ${crew.who!.slice(0, 2).join(" & ")} starred it` : ""].filter(Boolean).join(" · "), url: APP + "#" + hid(picks[0].e.id) }
-            : { title: `Your weekend: ${picks.length} picks`, body: line + (crew ? ` · 👥 ${crew.who!.slice(0, 2).join(" & ")} into ${crew.e.title}` : ""), url: APP };
+            ? { title: "This weekend: " + picks[0].e.title, body: [short(picks[0].e.start), picks[0].e.time, [picks[0].e.venue, picks[0].e.city].filter(Boolean).join(", ")].filter(Boolean).join(" · "), url: APP + "#" + hid(picks[0].e.id) }
+            : { title: `Your weekend: ${picks.length} picks`, body: line, url: APP };
           plan.push({ user: p.user_id, key: `wknd:${days[0]}`, subs: to, msg });
           // a Friday show in this ping already covers its "Tomorrow" reminder: one ping that morning, not two
           for (const x of picks) { const i = plan.findIndex((y) => y.user === p.user_id && y.key === `tmrw:e:${x.e.id}:${x.e.start}`); if (i >= 0) plan.splice(i, 1); }
         }
       }
-    } catch (_) { /* friends / follow tables missing: skip the weekend ping this week */ }
+    } catch (_) { /* follow table missing: skip the weekend ping this week */ }
   }
 
   const todo = plan.filter((x) => !done.has(x.user + "|" + x.key));

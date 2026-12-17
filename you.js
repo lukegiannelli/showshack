@@ -1,7 +1,7 @@
-/* ---- The Show Shack · You tab. One place for your account, sync, reminders, friends, sharing and help:
-   · You sheet (bottom tab): sign-in + sync (cloud.js), reminders (push), friends + leaderboard (social.js), Share, report a
+/* ---- The Show Shack · You tab. One place for your account, sync, reminders, your name, sharing and help:
+   · You sheet (bottom tab): sign-in + sync (cloud.js), reminders (push), your Shack name (social.js), Share, report a
      missing show, settings, and for the owner: Review (flyer shows + missing-show reports + weekly coverage gaps).
-   · Share sheet: one place for every kind of share (passport picture, compare passports, invite a friend, send a night).
+   · Share sheet: one place for every kind of share (passport picture, compare passports, share the app, send a night).
    · Gentle sign-in nudge after your 3rd ★ (once). One-time explainer of ★ Interested / Follow / ✓ Been on Saved.
    · Offline: anything that needs the internet says so instead of failing quietly.
    · Empty search: venue suggestions + "add it from a flyer" / "tell us it's missing". ---- */
@@ -28,7 +28,7 @@ addEventListener("submit",ev=>{if(navigator.onLine)return;if(!ev.target.closest(
 /* ===== the You sheet ===== */
 function youHTML(){const u=C.user,owner=SH.store.raw("shack-owner")==="1";
   return `<div class="btitle byou-title"><h1 id="bYouH">You</h1><p class="byou-hi">${u?`Hey, <span id="bYouName">${E((window.SHACK_ME&&SHACK_ME()||{}).full||"there")}</span>`:"Make the Shack yours"}</p></div>
-    ${u?"":`<p class="bset-p byou-lede">Everything works without an account. Sign in (just your email, free) to sync across devices, get reminders and see friends.</p>`}
+    ${u?"":`<p class="bset-p byou-lede">Everything works without an account. Sign in (just your email, free) to sync across devices and get reminders.</p>`}
     ${bbSec()}
     ${nightsSec()}
     ${recapSec()}
@@ -36,7 +36,7 @@ function youHTML(){const u=C.user,owner=SH.store.raw("shack-owner")==="1";
     <section class="byou-sec byou-plan" id="bYouPlan"><h3>🌊 Your nights out</h3><p class="bset-p">Where you leave from, who's rolling with you, and what you want to spend. Drive times, the map rings and every Night out price use these.</p></section>
     ${window.SHACK_TIX?SHACK_TIX.sectionHTML():""}
     <section class="byou-sec"><h3>☁ Account &amp; sync</h3>${window.shackCloudHTML?shackCloudHTML():""}</section>
-    <section class="byou-sec"><h3>👥 Friends &amp; leaderboard</h3>${window.shackSocialHTML?shackSocialHTML():""}</section>
+    <section class="byou-sec"><h3>🙋 Your name</h3>${window.shackSocialHTML?shackSocialHTML():""}</section>
     <details class="byou-more" data-ymore${moreOpen()?" open":""}><summary><span>More</span><small>${E(moreList())}</small></summary>
     ${window.SHACK_MUSIC?SHACK_MUSIC.sectionHTML():""}
     ${remShown()?`<section class="byou-sec"><h3>🔔 Reminders</h3><div id="bRem">${remHTML()}</div></section>`:""}
@@ -45,14 +45,15 @@ function youHTML(){const u=C.user,owner=SH.store.raw("shack-owner")==="1";
     </details>
     ${u&&(admin||owner)?`<section class="byou-sec byou-adm"><h3>📊 Owner: Hivemind808 &amp; review</h3>${insHTML()}<div id="bAdm">${admHTML(owner)}</div></section>`:""}
     <div class="bset-acts byou-foot"><button type="button" data-yset>⚙ Settings &amp; your data</button></div><p class="bset-p byou-priv"><a href="privacy.html">Privacy</a></p>`;}
-/* ===== bulletin board: updates on your starred shows (price drops, just on sale), worked out in app.js.
-   Each note stays until you clear it (×); a new change on the same show is a new note. The You tab gets a dot for an unseen price drop (not price rises or on-sale notes) until you open You. */
+/* ===== bulletin board: updates on your starred shows (just went on sale), worked out in app.js.
+   Each note stays until you clear it (×). The You tab gets a dot for an unseen note until you open You.
+   Price-drop notes were cut in Dec 2026 (they needed constant upkeep). */
 const BBK="shack-bb-gone",BBS="shack-bb-seen";
 const bbGone=()=>new Set(SH.store.get(BBK,[])||[]);
 const bbItems=()=>{const g=bbGone();return (window.SHACK_BULLETIN||[]).filter(x=>!g.has(x.id));};
 function bbHide(ids){const g=[...bbGone(),...ids];SH.store.set(BBK,[...new Set(g)].slice(-150));bbDot();
   const sec=$("bYouBB");if(sec)sec.outerHTML=bbSec()||"";}
-function bbDot(){const t=$("bYouTab"),seen=new Set(SH.store.get(BBS,[])||[]);if(t)t.classList.toggle("bdot",bbItems().some(x=>x.c==="down"&&!seen.has(x.id)));}
+function bbDot(){const t=$("bYouTab"),seen=new Set(SH.store.get(BBS,[])||[]);if(t)t.classList.toggle("bdot",bbItems().some(x=>!seen.has(x.id)));}
 function bbSeen(){const xs=bbItems();if(!xs.length)return;SH.store.set(BBS,[...new Set([...(SH.store.get(BBS,[])||[]),...xs.map(x=>x.id)])].slice(-150));bbDot();}
 function bbSec(){const xs=bbItems();if(!xs.length)return "";
   const d=s=>{const x=new Date(String(s||"").slice(0,10)+"T12:00");return isNaN(x)?"":x.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});};
@@ -158,14 +159,12 @@ async function refreshRem(){if(!C.user){remState=null;drawRem();return;}
     if(sub){const sb=await C.client();const {data}=await sb.from("push_subscriptions").select("*").eq("endpoint",sub.endpoint).maybeSingle();row=data;}
     remState={on:!!(sub&&row),tmrw:row?row.remind_day_before:true,drop:row?row.price_drops:true,newv:row&&row.new_shows!=null?row.new_shows:true,wknd:row&&row.weekend_picks!=null?row.weekend_picks:true,leave:row&&row.leave_now!=null?row.leave_now:true,reg:!!reg};}catch(e){remState={on:false,tmrw:true,drop:true,newv:true,wknd:true,leave:true,reg:false};}
   drawRem();}
-function remHTML(){if(!C.user)return `<p class="bset-p">Sign in above, then turn on a ping the day before shows you're interested in (★) and when their price drops.</p>`;
+function remHTML(){if(!C.user)return `<p class="bset-p">Sign in above, then turn on a ping the day before shows you're interested in (★) and when they go on sale.</p>`;
   if(isIOS&&!standalone)return `<p class="bset-p">On iPhone, reminders work from the Home Screen app: tap <b>Share → Add to Home Screen</b>, open the Shack from there, then turn this on.</p>`;
   const s=remState||{on:false,tmrw:true,drop:true,newv:true,wknd:true,leave:true,reg:true};
-  return `<label class="bso-t"><input type="checkbox" data-rem="tmrw"${s.tmrw?" checked":""}> The day before a show I'm interested in</label>
-    <label class="bso-t"><input type="checkbox" data-rem="drop"${s.drop?" checked":""}> When a show I'm interested in drops in price</label>
+  return `<label class="bso-t"><input type="checkbox" data-rem="tmrw"${s.tmrw?" checked":""}> The day before a show I'm interested in, and the day it goes on sale</label>
     <label class="bso-t"><input type="checkbox" data-rem="newv"${s.newv!==false?" checked":""}> When an artist I listen to or a venue I follow announces a show</label>
-    <label class="bso-t"><input type="checkbox" data-rem="wknd"${s.wknd!==false?" checked":""}> Thursdays: my weekend picks, and what friends are into</label>
-    <label class="bso-t"><input type="checkbox" data-rem="leave"${s.leave!==false?" checked":""}> On show day: when to leave for shows I'm interested in${typeof origin!=="undefined"&&origin?"":" (set your start point for drive times)"}</label>
+    <label class="bso-t"><input type="checkbox" data-rem="wknd"${s.wknd!==false?" checked":""}> Thursdays: my weekend picks</label>
     <div class="bset-acts">${s.on?`<button type="button" data-rem="test">Send me a test</button><button type="button" data-rem="off">Turn reminders off on this device</button>`:`<button type="button" data-rem="on">Turn on reminders</button>`}</div>
     ${remMsg?`<p class="bset-msg">${E(remMsg)}</p>`:""}${s.on?`<p class="bset-p">On for this device · sent around 9 AM.</p>`:""}`;}
 function drawRem(){const el=$("bRem");if(el)el.innerHTML=remHTML();}
@@ -173,20 +172,20 @@ async function remOn(){remMsg="";const reg=await swReg();if(!reg){remMsg="Open t
   const perm=await Notification.requestPermission();if(perm!=="granted"){remMsg="Notifications are blocked. Allow them for the Shack in your browser or phone settings, then try again.";drawRem();return;}
   const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
   const j=sub.toJSON(),sb=await C.client(),box=$("bRem");
-  const tm=box?box.querySelector('[data-rem="tmrw"]').checked:true,dr=box?box.querySelector('[data-rem="drop"]').checked:true,nv=remNew(box);
-  const {error}=await remWrite(row=>sb.from("push_subscriptions").upsert(row),{endpoint:j.endpoint,user_id:C.user.id,p256dh:j.keys.p256dh,auth_key:j.keys.auth,remind_day_before:tm,price_drops:dr,new_shows:nv,weekend_picks:remWk(box),leave_now:remLv(box)});
+  const tm=box?box.querySelector('[data-rem="tmrw"]').checked:true,nv=remNew(box);
+  // price_drops / leave_now columns stay in the table, unused (those pings were cut in Dec 2026)
+  const {error}=await remWrite(row=>sb.from("push_subscriptions").upsert(row),{endpoint:j.endpoint,user_id:C.user.id,p256dh:j.keys.p256dh,auth_key:j.keys.auth,remind_day_before:tm,new_shows:nv,weekend_picks:remWk(box)});
   if(error){remMsg=/cap/.test(error.message)?"Reminders are already on for 6 devices. Turn one off first.":"Couldn't save that. Try again.";drawRem();return;}
   remMsg="Reminders are on ✓";await refreshRem();}
 async function remOff(){const reg=await swReg();const sub=reg&&await reg.pushManager.getSubscription();
   if(sub){try{const sb=await C.client();await sb.from("push_subscriptions").delete().eq("endpoint",sub.endpoint);}catch(e){}try{await sub.unsubscribe();}catch(e){}}
   remMsg="Reminders are off on this device.";await refreshRem();}
 async function remSave(){const reg=await swReg();const sub=reg&&await reg.pushManager.getSubscription();if(!sub)return;const box=$("bRem");
-  const sb=await C.client();await remWrite(row=>sb.from("push_subscriptions").update(row).eq("endpoint",sub.endpoint),{remind_day_before:box.querySelector('[data-rem="tmrw"]').checked,price_drops:box.querySelector('[data-rem="drop"]').checked,new_shows:remNew(box),weekend_picks:remWk(box),leave_now:remLv(box)});remMsg="Saved ✓";drawRem();}
-const remLv=box=>{const x=box&&box.querySelector('[data-rem="leave"]');return x?x.checked:true;};
+  const sb=await C.client();await remWrite(row=>sb.from("push_subscriptions").update(row).eq("endpoint",sub.endpoint),{remind_day_before:box.querySelector('[data-rem="tmrw"]').checked,new_shows:remNew(box),weekend_picks:remWk(box)});remMsg="Saved ✓";drawRem();}
 const remWk=box=>{const x=box&&box.querySelector('[data-rem="wknd"]');return x?x.checked:true;};
 const remNew=box=>{const x=box&&box.querySelector('[data-rem="newv"]');return x?x.checked:true;};
 // write a reminders row; if the database doesn't have the "new_shows" switch yet, save the other two and carry on
-async function remWrite(go,row){let r=await go(row);if(r.error&&/new_shows|weekend_picks|leave_now/.test(r.error.message||"")){const {new_shows,weekend_picks,leave_now,...rest}=row;r=await go(rest);}return r;}
+async function remWrite(go,row){let r=await go(row);if(r.error&&/new_shows|weekend_picks/.test(r.error.message||"")){const {new_shows,weekend_picks,...rest}=row;r=await go(rest);}return r;}
 async function remTest(){try{const sb=await C.client();const {data}=await sb.auth.getSession();const r=await fetch(SH.sb.url+"/functions/v1/reminders",{method:"POST",headers:{"Content-Type":"application/json",apikey:SH.sb.key,Authorization:"Bearer "+data.session.access_token},body:JSON.stringify({test:true})});
   const j=await r.json();remMsg=j.sent?"Test sent ✓ It should pop up in a few seconds.":"Couldn't reach this device. Turn reminders off and on again.";}catch(e){remMsg="Couldn't send the test. Try again.";}drawRem();}
 document.addEventListener("click",ev=>{const b=ev.target.closest("button[data-rem]");if(!b)return;ev.preventDefault();const a=b.dataset.rem;b.disabled=true;
@@ -332,7 +331,7 @@ function shareHTML(){const nights=window.NIGHT&&NIGHT.allNights?NIGHT.allNights(
       ${stamps?row("compare","👥","Compare passports","A link a friend opens to see what you both have"):""}
       ${!stamps?`<p class="bset-p">Stamp a venue (Venues → I've been here) to share your passport.</p>`:""}
       <p class="bshr-h">The Shack</p>
-      ${row("invite","🤙",C.user?"Invite a friend":"Share the Shack",C.user?"They join as your friend on the Shack":"Send the app to a friend")}
+      ${row("invite","🤙","Share the Shack","Send the app to a friend")}
     </div><button type="button" class="binfo-ok" data-close>Done</button>`;}
 function openShare(){const y=$("bYou");if(y&&y.open)dlgClose(y);const d=ensureDialog("bShareDlg","bShareH");d.querySelector(".binfo-in").innerHTML=shareHTML();dlgOpen(d);}
 window.SHACK_SHARE={open:openShare};
@@ -340,7 +339,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-shr]");i
   if(k==="year"&&window.SHACK_PASS)SHACK_PASS.shareYear(b.querySelector("b"));
   if(k==="compare"&&window.SHACK_PASS)SHACK_PASS.compare(b.querySelector("b"));
   if(k==="night"&&window.NIGHT&&NIGHT.shareNight){const x=NIGHT.allNights().find(n=>n.id===b.dataset.id);if(x)NIGHT.shareNight(x.p,b.querySelector("b"),x.id);}
-  if(k==="invite"){const inv=document.querySelector('[data-so="invite"]');if(C.user&&inv)inv.click();else if(C.user){openYou();setTimeout(()=>{const i=document.querySelector('[data-so="invite"]');if(i)i.click();else say("Pick your name in Friends first, then invite.");},400);}else{const s=$("shareApp");if(s)s.click();}}},true);
+  if(k==="invite"){const s=$("shareApp");if(s)s.click();}},true);
 
 /* ===== sign-in nudge after your 3rd ★ (once) ===== */
 addEventListener("shack:store",ev=>{if(!ev.detail||ev.detail.key!=="radar-stars"||C.user||SH.store.raw("shack-nudge-signin"))return;
