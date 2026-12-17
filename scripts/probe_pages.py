@@ -1,4 +1,4 @@
-"""Temporary: read a few public venue calendar pages and data files (robots.txt respected) and print their structure."""
+"""Temporary: read a few public calendar data feeds (robots.txt respected) and print their structure."""
 import os, re, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import feeds
@@ -10,34 +10,23 @@ def get(u, accept="*/*"):
     print("   chars", len(h))
     return h
 def sq(s, n): return re.sub(r"\s+", " ", s)[:n]
-for site in ["https://www.theroxy.com/shows", "https://www.fondatheatre.com/shows"]:
-    h = get(site)
-    df = re.findall(r'data-file="([^"]+)"', h)
-    print("   data-file:", df)
-    for u in df[:1]:
-        j = get(u, "application/json")
-        try:
-            d = json.loads(j)
-            print("   TYPE", type(d).__name__, (list(d.keys())[:20] if isinstance(d, dict) else len(d)))
-            ev = d if isinstance(d, list) else (d.get("events") or d.get("data") or [])
-            print("   COUNT", len(ev))
-            for e in ev[:2]:
-                print("   EVENT:", json.dumps(e)[:3500])
-        except Exception as e:
-            print("   json error", e, sq(j, 300))
-h = get("https://www.troubadour.com/events")
-for m in list(re.finditer(r'loadMore', h))[:3]:
-    print("   LM:", sq(h[max(0, m.start()-600): m.start()+600], 1200))
-print("   data-file:", re.findall(r'data-file="([^"]+)"', h), "aegweb:", re.findall(r'https://aegwebprod[^"\']+json[^"\']*', h)[:5])
-h = get("https://www.icehousecomedy.com/")
-for m in list(re.finditer(r'tockify', h))[:6]:
-    print("   TK:", sq(h[max(0, m.start()-300): m.start()+300], 600))
-h = get("https://www.laphil.com/events/performances")
-b = re.findall(r'src="(https://themes\.baskercdn\.com/[^"]+bundle\.js[^"]*)"', h)
-if b:
-    js = get(b[0].replace("&amp;", "&"))
-    for pat in [r'/api/[A-Za-z0-9_/\-{}$.]+', r'performances[A-Za-z0-9_/\-?=&.]*', r'https?://[a-z0-9.-]+/[a-z0-9_/\-]*(?:api|graphql|search|events)[a-z0-9_/\-]*']:
-        print("   PAT", pat, sorted(set(re.findall(pat, js)))[:40])
-    for m in list(re.finditer(r'event-calendar|EventCalendar|eventCalendar', js))[:3]:
-        print("   EC:", sq(js[max(0, m.start()-200): m.start()+1800], 2000))
+js = get("https://themes.baskercdn.com/files/8c84a02f-c614-46a9-a4ab-9fbfa4394f47/assets/bundle.js?v=8c84a02f-c614-46a9-a4ab-9fbfa4394f47&c=1bf15826ca8d571d976b4bdef9262b25a52acce79442612adc316d839f6c0abb")
+for m in list(re.finditer(r'event-instances', js))[:4]:
+    print("   EI:", sq(js[max(0, m.start()-1200): m.start()+800], 2000))
+for u in ["https://www.laphil.com/api/event-instances.json", "https://www.hollywoodbowl.com/api/event-instances.json"]:
+    j = get(u, "application/json")
+    try:
+        d = json.loads(j)
+        print("   KEYS", list(d.keys())[:20] if isinstance(d, dict) else len(d))
+        docs = d.get("docs") or d.get("results") or d.get("data") or (d if isinstance(d, list) else [])
+        print("   N", len(docs), {k: d[k] for k in d if not isinstance(d[k], (list, dict))} if isinstance(d, dict) else "")
+        for e in docs[:2]:
+            print("   DOC:", json.dumps(e)[:3500])
+    except Exception as e:
+        print("   err", e, sq(j, 500))
+t = get("https://tockify.com/api/feeds/ics/theicehouse", "text/calendar")
+print("   ICS:", t[:1500])
+if t: print("   parsed", len(feeds.parse_ics(t)), [ (x.get("title"), x.get("start"), x.get("time"), x.get("url")) for x in feeds.parse_ics(t)[:5]])
+h = get("https://www.troubadour.com/events/events_ajax/12?category=0&venue=0&team=0&exclude=&per_page=12&came_from_page=event-list-page")
+print("   AJAX:", sq(h, 1500))
 print("\n".join(LOG))
