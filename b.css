@@ -89,6 +89,8 @@
 .btools[hidden]{display:none}
 .btools .label{font-size:10px}
 .bfbtn[aria-expanded="true"]{background:#F6EEE6;color:#17141F}
+.bfbtn.bfon{background:#F6EEE6;color:#17141F;font-weight:700}   /* a filter is on (app.js syncFiltBtn) */
+.empty .bclearf{display:flex;margin:12px auto 0}
 .ui-b #flagRow{display:flex;flex-wrap:wrap;gap:8px}
 .ui-b #flagRow[hidden]{display:none}
 .ui-b #flagRow>.label{display:none}

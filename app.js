@@ -27,7 +27,10 @@ let myUid=null, amOwner=false, dbRef=null;
 const REGIONS = ["Orange County","Los Angeles","Inland Empire","San Diego","Desert","Ventura","Other"];
 function region(e){const la=e.lat,lo=e.lon;if(typeof la!=="number"||typeof lo!=="number")return "Other";if(lo>-116.75)return "Desert";if(la<33.38)return "San Diego";if(lo<-118.65)return "Ventura";if(la<=33.95&&lo>=-118.12&&lo<=-117.41)return "Orange County";if(lo<=-117.65)return "Los Angeles";return "Inland Empire";}
 function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
-function tixWord(e,pi){pi=pi||priceInfo(e);if(e.kind==="volunteer")return "Sign up";if(e.kind==="openmic"||COMM.has(e.kind)||CONS.has(e.kind)||pi.free||pi.donation)return "Info";return "Tickets";}
+// u: the link the button will open (defaults to the show's own link). A seller's venue page or a search isn't this
+// show's ticket page, so the button says so instead of promising "Tickets" (beta test, Dec 2026).
+function tixWord(e,pi,u){pi=pi||priceInfo(e);if(e.kind==="volunteer")return "Sign up";if(e.kind==="openmic"||COMM.has(e.kind)||CONS.has(e.kind)||pi.free||pi.donation)return "Info";
+  const lk=linkKind(u===undefined?e.url:u);return lk==="venue"?"Venue page":lk==="search"?"Find tickets":"Tickets";}
 // r.season {from:"MM-DD",to:"MM-DD"} limits a series to part of the year (it may wrap New Year, e.g. Oct–May)
 const inSeason=(s,ds)=>{const md=ds.slice(5);return s.from<=s.to?md>=s.from&&md<=s.to:md>=s.from||md<=s.to;};
 function nextOccurrence(r,from){
@@ -57,9 +60,9 @@ function skey(e){return (e.added?"p:":"e:")+e.id;}
 function saveStars(){try{SH.store.put("radar-stars",JSON.stringify([...state.stars]));}catch(e){} clearTimeout(starT); starT=setTimeout(flushStars,500);}
 async function flushStars(){if(!starRef)return; if(starBusy){starAgain=true;return;} starBusy=true; try{await starRef.set({ids:[...state.stars]});}catch(e){if(e&&e.code==="invalid_argument")starRef=null;} starBusy=false; if(starAgain){starAgain=false;flushStars();}}
 function updateStarChip(){const c=document.getElementById("kindRow-starred");if(c)c.textContent="★ Interested"+(starCount>0?" · "+starCount:"");}
-try{const s=JSON.parse(SH.store.raw("radar-prefs")||"{}");Object.assign(state,{kind:s.kind||"all",genre:s.genre||"all",maxDrive:s.maxDrive||180,sort:s.sort||"date",venue:"all",hideTBA:!!s.hideTBA,when:s.when||"any",flags:s.flags||{},car:s.car||1,mpg:+s.mpg>0?+s.mpg:25,gas:+s.gas>0?+s.gas:5.85,food:s.food!=null?+s.food:0,drinks:s.drinks!=null?+s.drinks:0,home:s.home||"drive",budget:+s.budget>0?+s.budget:0,pinV:Array.isArray(s.pinV)?s.pinV:[],poolOn:!!s.poolOn});}catch(e){}
+try{const s=JSON.parse(SH.store.raw("radar-prefs")||"{}");Object.assign(state,{kind:s.kind||"all",genre:s.genre||"all",maxDrive:s.maxDrive||180,sort:s.sort||"date",venue:"all",hideTBA:!!s.hideTBA,when:s.when||"any",flags:{},car:s.car||1,mpg:+s.mpg>0?+s.mpg:25,gas:+s.gas>0?+s.gas:5.85,food:s.food!=null?+s.food:0,drinks:s.drinks!=null?+s.drinks:0,home:s.home||"drive",budget:+s.budget>0?+s.budget:0,pinV:Array.isArray(s.pinV)?s.pinV:[],poolOn:!!s.poolOn});}catch(e){}
 if(String(state.kind).startsWith("g:")||state.kind==="fresh")state.kind="all";
-function savePrefs(){try{SH.store.put("radar-prefs",JSON.stringify({kind:state.kind,genre:state.genre,maxDrive:state.maxDrive,sort:state.sort,venue:state.venue,hideTBA:!!state.hideTBA,when:state.when,flags:state.flags,car:state.car,mpg:state.mpg,gas:state.gas,food:state.food,drinks:state.drinks,home:state.home,budget:state.budget,pinV:state.pinV,poolOn:!!state.poolOn}));}catch(e){}}
+function savePrefs(){try{SH.store.put("radar-prefs",JSON.stringify({kind:state.kind,genre:state.genre,maxDrive:state.maxDrive,sort:state.sort,venue:state.venue,hideTBA:!!state.hideTBA,when:state.when,car:state.car,mpg:state.mpg,gas:state.gas,food:state.food,drinks:state.drinks,home:state.home,budget:state.budget,pinV:state.pinV,poolOn:!!state.poolOn}));}catch(e){}}
 
 function driveEstimate(lat,lon){
   if(!origin||typeof origin.lat!=="number"||typeof lat!=="number"||typeof lon!=="number") return null;
@@ -78,6 +81,11 @@ function todayStr(){const t=new Date();return t.getFullYear()+"-"+String(t.getMo
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 const TICKET_RE=/(tickpick|ticketmaster|livenation|axs\.com|gametime\.co|vividseats|stubhub|seatgeek|ticketsmarter|todaytix|boxofficeticketsales|discotech\.me|feverup|insomniac\.com\/events|eventbrite|dice\.fm|seetickets|tixr|rateyourseats|timeout\.com\/tickets|songkick\.com|bandsintown|stereoboard|coachella\.com|stagecoachfestival\.com|comedy\.tickets|jambase\.com\/show)/i;
 function safeUrl(u){try{const x=new URL(u);return (x.protocol==="https:"||x.protocol==="http:")?x.href:null;}catch(e){return null;}}
+// links that open a venue's whole calendar (Gametime, Live Nation, AXS, Ticketmaster, comedy.tickets) or a web search,
+// not this show. About 1 in 5 links in events.json (mostly Gametime). The refresh can't do better for these yet.
+const VENUE_LINK_RE=/^https?:\/\/(www\.)?(gametime\.co\/[^?#]*\/venues\/|livenation\.com\/venue\/|axs\.com\/([a-z]{2}\/)?venues\/|ticketmaster\.com\/([^/?#]+\/)?venue\/|comedy\.tickets\/venue\/)/i;
+const SEARCH_LINK_RE=/^https?:\/\/(www\.)?google\.[a-z.]+\/search/i;
+function linkKind(u){if(!u)return "none";if(VENUE_LINK_RE.test(u))return "venue";if(SEARCH_LINK_RE.test(u))return "search";return "event";}
 
 function buildChips(rowId,items,key){
   const row=document.getElementById(rowId);if(!row)return;
@@ -87,6 +95,21 @@ function buildChips(rowId,items,key){
     row.appendChild(b);});
 }
 state.when=state.when||"any"; state.flags=state.flags||{}; state.view="list"; state.car=state.car||1;
+/* Filters that are on, in plain words. The Filters button shows how many, and an empty list names them with one
+   Clear button, so a filter left on never hides shows without saying so (beta test, Dec 2026). */
+const FLAG_WORD={free:"Free only",cheap:"Free / under $25",allages:"All ages",over21:"21+",local:"Small & local",transit:"Transit-friendly"};
+function activeFilters(){const a=Object.keys(FLAG_WORD).filter(k=>state.flags[k]).map(k=>FLAG_WORD[k]);
+  if(state.genre&&state.genre!=="all"){const g=(typeof GENRES!=="undefined"?GENRES:[]).find(x=>x[0]===state.genre);a.push("Genre: "+(g?String(g[1]).replace(/<[^>]*>/g,"").trim():state.genre));}
+  return a;}
+function syncFiltBtn(){const b=document.getElementById("bFilt");if(!b)return;const n=Object.keys(FLAG_WORD).filter(k=>state.flags[k]).length;
+  b.textContent=n?"Filters · "+n:"Filters";b.classList.toggle("bfon",!!n);}
+function noneHint(){const a=activeFilters(),far=origin&&state.maxDrive<180;
+  const parts=[];if(a.length)parts.push("On now: "+esc(a.join(", "))+".");if(state.when!=="any")parts.push("Showing "+(state.when==="tonight"?"tonight":"this weekend")+" only.");if(far)parts.push("Max drive is "+state.maxDrive+" min.");
+  return (parts.length?parts.join(" ")+" ":"Try a longer max drive or a wider search. ")+(a.length||state.when!=="any"?'<button type="button" class="chip bclearf" data-clearf>Clear filters</button>':"");}
+document.addEventListener("click",ev=>{if(!ev.target.closest("[data-clearf]"))return;state.flags={};state.genre="all";state.when="any";state.sub="";
+  document.querySelectorAll("#flagRow .chip[data-f]").forEach(c=>c.setAttribute("aria-pressed","false"));
+  document.querySelectorAll("#genreRow .chip").forEach(c=>c.setAttribute("aria-pressed",String(c.id==="genreRow-all")));
+  savePrefs();render();});
 buildChips("whenRow",[["any","Any day"],["tonight","Tonight"],["weekend","This weekend"]],"when");
 buildChips("kindRow",KINDS,"kind");
 (function(){const row=document.getElementById("flagRow");const first=row.querySelector(".range");
@@ -419,7 +442,7 @@ function render(){
     .filter(e=>vPage||state.genre==="all"||(e.genres||[]).includes(state.genre))
     .filter(e=>vPage||state.maxDrive>=180||!origin||(e._drive&&e._drive.mins<=state.maxDrive))
     .filter(e=>{const r=!vPage&&dayRange(state.when);if(!r)return true;return e.start<=r[1]&&(e.end||e.start)>=r[0];})
-    .filter(e=>{if(vPage||!state.flags.cheap)return true;const pi=priceInfo(e);if(pi.sold)return false;if(pi.free)return true;if(pi.none)return isRec(e);return pi.est?(pi.hi!=null&&pi.hi<=40):pi.lo<=25;})
+    .filter(e=>{if(vPage||!state.flags.cheap)return true;const pi=priceInfo(e);if(pi.sold)return false;if(pi.free||pi.donation)return true;if(pi.none)return false;return pi.est?(pi.hi!=null&&pi.hi<=25):pi.lo<=25;})   // an estimate counts only if its whole typical range is $25 or less
     .filter(e=>{if(vPage||!state.flags.free)return true;const pi=priceInfo(e);return !!pi.free;})
     .filter(e=>vPage||!state.flags.allages||likelyAllAges(e))
     .filter(e=>vPage||!state.flags.over21||likely21(e))
@@ -439,7 +462,8 @@ function render(){
   const vHead=state.venue!=="all"?venueHeader(state.venue):"";
   if(!state.events.length&&state.loadErr){list.innerHTML=loadErrHtml();return;}
   if(!state.events.length){list.innerHTML='<div class="empty"><strong>No shows yet</strong>The daily refresh adds concerts and festivals here with dates, prices and drive times. Check back after the next run.</div>';return;}
-  if(!evs.length&&!state.surprise){list.innerHTML = vHead + (state.venue!=="all"&&(state._up||[]).some(e=>venueKey(e)===state.venue)?'<div class="empty"><strong>Filters are hiding this venue\'s shows</strong>Set Show and Genre to All, and When to Any day.</div>':""); if(state.venue!=="all")return; list.innerHTML = state.kind==="starred" ? '<div class="empty"><strong>Nothing marked Interested yet</strong>Tap ☆ on any show you might go to. It lands here, and the Shack can remind you the day before (You tab).</div>' : state.kind==="picks" ? '<div class="empty"><strong>No added shows yet</strong>Tap ＋ Add a show to pin a gig you heard about. It shows up here and at the top of the full list.</div>' : (state.q ? noMatchHtml(sq.value.trim()) : '<div class="empty"><strong>Nothing matches these filters</strong>Try a longer max drive or set Genre to All.</div>');return;}
+  syncFiltBtn();
+  if(!evs.length&&!state.surprise){list.innerHTML = vHead + (state.venue!=="all"&&(state._up||[]).some(e=>venueKey(e)===state.venue)?'<div class="empty"><strong>Filters are hiding this venue\'s shows</strong>Set Show and Genre to All, and When to Any day.</div>':""); if(state.venue!=="all")return; list.innerHTML = state.kind==="starred" ? '<div class="empty"><strong>Nothing marked Interested yet</strong>Tap ☆ on any show you might go to. It lands here, and the Shack can remind you the day before (You tab).</div>' : state.kind==="picks" ? '<div class="empty"><strong>No added shows yet</strong>Tap ＋ Add a show to pin a gig you heard about. It shows up here and at the top of the full list.</div>' : (state.q ? noMatchHtml(sq.value.trim()) : '<div class="empty"><strong>Nothing matches these filters</strong>'+noneHint()+'</div>');return;}
   let surpriseHtml="";
   if(state.surprise){const pick=(state._up||evs).find(e=>skey(e)===state.surprise);
     // Disco pick: no banner, the picked show just lands on top of the normal list (one-shot).
@@ -602,7 +626,7 @@ function cardHtml(e){
     const su=mic?signupOf(e):null, micTime=String(e.time||"").replace(/\s*\(?sign[- ]?up[^)]*\)?/i,"").trim();
     const time = mic ? `<span>${esc(e.recurrence?.text||"")}${micTime?" · "+esc(micTime):""}</span>${su!=null?`<span class="signup">${ni("mic")} Sign-up ${fmtClock(su)}</span>`:e.kind==="openmic"?`<span class="signup none">${ni("mic")} Sign-up: arrive early</span>`:""}${holidayOn(e.start)?`<span class="signup hol">${esc(holidayOn(e.start))}: may be closed, check first</span>`:""}` : e.time ? `<span>${esc(e.time)}</span>` : '<span class="na">Time TBA</span>';
     const tix=safeUrl(e.url)||(mic?null:safeUrl("https://www.google.com/search?q="+encodeURIComponent([e.title,e.venue,e.city,"tickets"].filter(Boolean).join(" "))));
-    const tixLabel = tix ? tixWord(e,pi) : "";
+    const tixLabel = tix ? tixWord(e,pi,tix) : "";
     const dest = encodeURIComponent((e.venue||"")+", "+(e.city||""));
     const maps=`https://www.google.com/maps/dir/?api=1${origin&&origin.address?"&origin="+encodeURIComponent(origin.address):""}&destination=${dest}&travelmode=driving`;
     const tags=(e.genres||[]).map(g=>`<span class="tag">${esc((GENRES.find(x=>x[0]===g)||[g,g])[1])}</span>`).join("");
@@ -868,7 +892,13 @@ se.onclick=openForm; sc.onclick=closeForm;
 function applyOrigin(o){origin=o;showStart();render();}
 try{const s=JSON.parse(SH.store.raw("radar-origin")||"null");if(s&&typeof s.lat==="number")origin=s;}catch(e){}
 showStart();
+let ZIPS=null;
+async function zipPlace(text){const m=/^\s*(9\d{4})(-\d{4})?\s*$/.exec(String(text||""))||/\b(9[0-6]\d{3})\b/.exec(String(text||""));if(!m)return null;
+  try{ZIPS=ZIPS||await fetch("zips.json?v=1").then(r=>r.ok?r.json():{});}catch(e){ZIPS=null;return null;}
+  const z=ZIPS[m[1]];return z?{lat:z[0],lon:z[1],label:z[2]+" "+m[1],approx:true}:null;}
 async function geocode(text){
+  // a bare ZIP (92701) needs no lookup service: the ZIP's center point is close enough for drive times
+  if(/^\s*9\d{4}(-\d{4})?\s*$/.test(String(text||""))){const z=await zipPlace(text);if(z)return z;}
   if(sampleFn){
     try{
       const r=await sampleFn.json('Geocode this address in Southern California. Reply with only JSON like {"lat":33.7455,"lon":-117.8677,"label":"Santa Ana"} where label is the neighborhood or city name (never the street address). If you cannot place it, reply {"lat":null,"lon":null,"label":null}.\n\nAddress: '+text,{modelTier:"quick"});
@@ -880,6 +910,7 @@ async function geocode(text){
     const j=await r.json();
     if(j&&j[0]){const la=+j[0].lat,lo=+j[0].lon;if(Math.abs(la-34)<3&&Math.abs(lo+118)<3){const nm=String(j[0].display_name||"").split(",");return {lat:la,lon:lo,label:(nm[2]||nm[1]||"").trim()};}}
   }catch(e){}
+  const zp=await zipPlace(text);if(zp)return zp;   // "Main St 92701" when the lookup services can't be reached
   const g=cityGuess(text);
   if(g){const k=Object.keys(CITIES).find(k=>CITIES[k][0]===g.lat);return {...g,label:k.replace(/\b\w/g,c=>c.toUpperCase())};}
   return null;
@@ -1161,7 +1192,23 @@ let VOPEN={};fetch("venues.json").then(r=>r.ok?r.json():{}).then(j=>{VOPEN=j||{}
    Markets the daily refresh files under "art" (flea markets, Smorgasburg, the Mercato) are re-filed as "market" here. */
 const MKT_RE=/farmers'? market|mercato|smorgasburg|flea market|trading post|antique market|night market/i;
 let COMMX=[];
-function withComm(evs){return evs.filter(e=>!e._cx).map(e=>e.kind==="art"&&MKT_RE.test(e.title||"")?{...e,kind:"market"}:e).concat(COMMX.filter(c=>!evs.some(e=>!e._cx&&e.title===c.title)));}
+/* The same show listed twice under two venue names (beta test, Dec 2026): "The Parish, House of Blues" and "House of
+   Blues Anaheim", or a Gametime venue-page copy next to the seller's own listing. Same title on the same day, where one
+   copy has the show's own ticket link and the other only a venue page or a search, and the two are in the same building
+   (under 400 m apart) or start at the same time. Keeps the copy with the show's own link (a star on the other copy moves
+   to it). Two copies that both have their own links stay: those can be two real shows (two tours, two productions).
+   Also: AXS links for another country (axs.com/nz/...) open the same event on the US site. */
+function tidyShows(evs){const AXS=/^(https?:\/\/(www\.)?axs\.com)\/[a-z]{2}\/(events\/)/i;
+  evs=evs.map(e=>e.url&&AXS.test(e.url)?{...e,url:e.url.replace(AXS,"$1/$3")}:e);
+  const nt=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g,""),t1=t=>(String(t||"").toUpperCase().replace(/\s+/g,"").match(/^\d{1,2}(:\d\d)?[AP]M/)||[""])[0];
+  const near=(a,b)=>typeof a.lat==="number"&&typeof b.lat==="number"&&typeof a.lon==="number"&&typeof b.lon==="number"&&Math.hypot((a.lat-b.lat)*111,(a.lon-b.lon)*92)<0.4;
+  const groups=new Map();evs.forEach(e=>{if(isRec(e)||!e.start||!e.title)return;const k=nt(e.title)+"|"+String(e.start).slice(0,10);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e);});
+  const drop=new Set();
+  groups.forEach(g=>{if(g.length<2)return;g.forEach(w=>{if(drop.has(w)||linkKind(w.url)==="event")return;
+    const keep=g.find(s=>s!==w&&!drop.has(s)&&s.venue!==w.venue&&linkKind(s.url)==="event"&&(near(s,w)||!t1(s.time)||!t1(w.time)||t1(s.time)===t1(w.time)));
+    if(!keep)return;drop.add(w);try{if(state.stars.has(skey(w))&&!state.stars.has(skey(keep)))state.stars.add(skey(keep));}catch(e){}});});
+  return drop.size?evs.filter(e=>!drop.has(e)):evs;}
+function withComm(evs){return tidyShows(evs.filter(e=>!e._cx)).map(e=>e.kind==="art"&&MKT_RE.test(e.title||"")?{...e,kind:"market"}:e).concat(COMMX.filter(c=>!evs.some(e=>!e._cx&&e.title===c.title)));}
 fetch("community.json?v=5").then(r=>r.ok?r.json():{}).then(j=>{j=j||{};window.SHACK_SEASONAL=Array.isArray(j.seasonal)?j.seasonal:[];
   COMMX=(j.events||[]).filter(e=>e.title&&e.recurrence&&typeof e.lat==="number").map(e=>({...e,_cx:1}));
   if(state.loaded&&state.events.length){state.events=withComm(state.events);render();}}).catch(()=>{});
