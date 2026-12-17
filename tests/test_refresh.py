@@ -231,6 +231,33 @@ class Feeds(unittest.TestCase):
             ("Lettuce", "2027-01-15", "https://www.etix.com/ticket/p/12345/lettuce"),
         ], "the dateless link and the link shown under two dates are dropped")
 
+    def test_show_links(self):
+        today = "2026-12-16"
+        # Improv: date, weekday, act, time and button all inside one link to the venue's own page
+        got = feeds.parse_event_links(SHOW_LINKS_IMPROV, "https://improv.com/irvine/", today)
+        self.assertEqual([(s["title"], s["start"], s["time"]) for s in got], [
+            ("Bo Johnson", "2026-12-16", "8:00 PM"),
+            ("Steve-O", "2027-01-02", None), ("Steve-O", "2027-01-03", None),
+        ], "a range gives each night; another Improv's page and the menu link are left out")
+        # Whisky / Comedy Store: title link, then the date line, then a More Info link to the same page
+        got = feeds.parse_event_links(SHOW_LINKS_AFTER, "https://club.example.com/", today)
+        self.assertEqual([(s["title"], s["start"], s["time"], s["url"]) for s in got], [
+            ("Gene Loves Jezebel", "2026-12-17", "6:00 PM", "https://club.example.com/tm-event/gene-loves-jezebel/"),
+            ("Late Night at The Store", "2026-12-18", "11:30 PM", "https://club.example.com/calendar/show/3659/late-night"),
+        ], "the weekly run with no date is skipped, and a date never carries over to the next show")
+        # Blue Note: the date is its own link to the same page as the title link
+        got = feeds.parse_event_links(SHOW_LINKS_SPLIT, "https://jazz.example.com/la/", today)
+        self.assertEqual([(s["title"], s["start"]) for s in got], [
+            ("A Swingin' Little Christmas", "2026-12-17"), ("A Swingin' Little Christmas", "2026-12-18"),
+            ("Christmas with Niia", "2026-12-22")])
+
+    def test_show_links_are_last_resort(self):
+        class F:
+            def __init__(self, pages): self.pages = pages
+            def get(self, url, accept="*/*"): return self.pages.get(url)
+        got, how = feeds.read_page("https://improv.com/irvine/", F({"https://improv.com/irvine/": SHOW_LINKS_IMPROV}), "2026-12-16", True)
+        self.assertEqual((how, len(got)), ("show links", 3))
+
     def test_price_text(self):
         self.assertEqual(feeds.price_range("$15 adv / $20 dos"), (15.0, 20.0))
         self.assertEqual(feeds.price_range("Sold out"), (None, None))
@@ -243,6 +270,22 @@ TICKET_PAGE = """<html><body>
 <article><p>Mar 1</p><a href="https://www.axs.com/events/999/two-dates">Tickets</a></article>
 <article><p>Mar 2</p><a href="https://www.axs.com/events/999/two-dates">Tickets</a></article>
 </body></html>"""
+
+
+SHOW_LINKS_IMPROV = """<nav><a href="/irvine/comics/">All comics</a><a href="/brea/comic/someone/">Dec 16 Wed Someone 8pm</a></nav>
+<ul><li><a href="https://improv.com/irvine/comic/bo+johnson/">Dec 16 <em>Wed</em> Bo Johnson 8:00pm Buy Now</a></li>
+<li><a href="https://improv.com/irvine/comic/steve-o/">Jan 2-3 <em>Sat-Sun</em> Steve-O 3 shows Buy Now</a></li></ul>"""
+SHOW_LINKS_AFTER = """<div class="show"><h2><a href="/tm-event/gene-loves-jezebel/">Gene Loves Jezebel</a></h2>
+<p>Thu December 17, 2026 6:00 PM PST (Doors: 6:00 PM)</p><hr><p>$25</p>
+<a href="https://www.ticketweb.com/event/gene-loves-jezebel/1">Buy Tickets</a> <a href="/tm-event/gene-loves-jezebel/">More Info</a></div>
+<div class="show"><h3><a href="/shows/sunday-company">The Sunday Company</a></h3><p>Sundays @ 7:30pm</p></div>
+<div class="show"><h2><a href="/calendar/show/3659/late-night">Late Night at The Store</a></h2><span>Low Ticket Warning</span>
+<p>Friday, December 18, 11:30 PM</p><a href="/calendar/show/3659/late-night">More Info</a></div>"""
+SHOW_LINKS_SPLIT = """<li><a href="https://jazz.example.com/la/tm-event/lynch-xmas/" title="more info">Dec 17 - 18</a></li>
+<h3><a href="https://jazz.example.com/la/tm-event/lynch-xmas/">A Swingin' Little Christmas</a></h3>
+<a href="https://jazz.example.com/la/tm-event/lynch-xmas/">Tickets</a>
+<li><a href="https://jazz.example.com/la/tm-event/niia-3/">Dec 22</a></li>
+<h3><a href="https://jazz.example.com/la/tm-event/niia-3/">Christmas with Niia</a></h3>"""
 
 
 class VenueSites(unittest.TestCase):
