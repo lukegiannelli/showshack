@@ -426,7 +426,7 @@
 "til": 26.0,
 "gid": "ChIJYRxXCTnGwoARRisFMg-cGS8",
 "hs": "g",
-"hu": "2026-12-05",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
@@ -704,7 +704,7 @@
 "til": 26.0,
 "gid": "ChIJ_eT0k_ZU2YAR_Bpap6q7R3c",
 "hs": "g",
-"hu": "2026-12-05",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
@@ -763,7 +763,7 @@
 "til": 26.0,
 "gid": "ChIJFRqQV1hT2YARxYLwmn8tUoA",
 "hs": "g",
-"hu": "2026-12-05",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
@@ -1117,7 +1117,7 @@
 "til": 25.0,
 "gid": "ChIJQ_l_2xMn3YAR1ZZqloOnXJg",
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
@@ -2202,13 +2202,17 @@
 "h": "Open 24 hours",
 "til": 30,
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
 0,
 10080
 ]
+],
+"gp": [
+20,
+30
 ]
 },
 {
@@ -2910,7 +2914,7 @@
 "src": "osm",
 "gid": "ChIJZ_1uw0fGwoARfKCD7TFSP8U",
 "hs": "g",
-"hu": "2026-12-05",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
@@ -3803,7 +3807,7 @@
 "h": "Till 9 PM, midnight Fri–Sat",
 "til": 24.0,
 "hs": "g",
-"hu": "2026-12-05",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
@@ -6247,7 +6251,7 @@ null
 "gid": "ChIJq-DFobTHwoARLWXvwi_3XP4",
 "til": 24.5,
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
@@ -6655,7 +6659,7 @@ null
 "src": "osm",
 "gid": "ChIJ4TCvJKXbwoARrL4iN9Mk2xY",
 "hs": "g",
-"hu": "2026-12-05",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
@@ -6664,12 +6668,12 @@ null
 ],
 [
 1,
-600,
+540,
 1320
 ],
 [
 2,
-600,
+540,
 1320
 ],
 [
@@ -8099,7 +8103,7 @@ null
 "src": "osm",
 "gid": "ChIJ4QRo2K5T2YAR6m0tXq8mYYM",
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
@@ -8160,7 +8164,7 @@ null
 "src": "osm",
 "gid": "ChIJFfo0PiRT2YAR7vcFRrAAQLQ",
 "hs": "g",
-"hu": "2026-12-05",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
@@ -8200,7 +8204,7 @@ null
 ],
 "gp": [
 20,
-70
+80
 ]
 },
 {
@@ -8404,7 +8408,7 @@ null
 "src": "osm",
 "gid": "ChIJZfEOBrJU2YARhgtI2_fjDQw",
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
@@ -8465,7 +8469,7 @@ null
 "src": "osm",
 "gid": "ChIJS0KTGsJV2YARZ5mZkyb5LXc",
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
@@ -8506,7 +8510,8 @@ null
 "gp": [
 10,
 20
-]
+],
+"gone": 1
 },
 {
 "n": "Min Sok Chon",
@@ -8949,7 +8954,7 @@ null
 "src": "osm",
 "gid": "ChIJIQfiZPWx3IARBp40JpscNDs",
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
@@ -9254,7 +9259,7 @@ null
 "src": "osm",
 "gid": "ChIJ6Sq_Tdl_24AR3cLU6IfQQHc",
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
@@ -10178,7 +10183,7 @@ null
 "src": "osm",
 "gid": "ChIJBZ6Qsjv92oARniHYB3NW580",
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-17",
 "wk": [
 [
 1,
@@ -10377,7 +10382,7 @@ null
 "h": "Till 10 PM, 11 PM Fri–Sat",
 "til": 23.0,
 "hs": "g",
-"hu": "2026-12-05",
+"hu": "2026-12-17",
 "wk": [
 [
 0,
