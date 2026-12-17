@@ -12,7 +12,7 @@ on:
     - cron: "45 14 * * *"   # 6:45 AM PST / 7:45 AM PDT, after the 5:38 AM Claude refresh
   workflow_dispatch:
   pull_request:
-    paths: [scripts/ingest.py, scripts/feeds.py, scripts/refresh_core.py, scripts/tm_prices.py, tests/test_refresh.py, .github/workflows/refresh.yml]
+    paths: [scripts/ingest.py, scripts/feeds.py, scripts/refresh_core.py, scripts/tm_prices.py, scripts/venue_sites.py, venue-sources.json, tests/test_refresh.py, .github/workflows/refresh.yml]
 permissions:
   contents: read
 jobs:
@@ -65,17 +65,30 @@ jobs:
       TM_API_KEY: ${{ secrets.TM_API_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Unit tests (offline)
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
-      - name: Dry run (reads venue feeds and Ticketmaster, writes nothing)
+      - name: Venue sites (finds and checks each venue's own site; writes only to the runner)
+        run: |
+          python3 scripts/venue_sites.py --check --out venue-sites.json
+          cp venue-sources.json /tmp/venue-sources.json
+          python3 scripts/venue_sites.py --apply venue-sites.json --sources /tmp/venue-sources.json
+          python3 -c "import json;d=json.load(open('venue-sites.json'));print('\n'.join(f'{k}\t{v[\"site\"]}\t{v[\"readable\"]}' for k,v in sorted(d['found'].items())));print('DROPPED',d['dropped'])"
+      - name: Dry run before (venue list as on main, no Ticketmaster)
+        run: |
+          git show ${{ github.event.pull_request.base.sha }}:venue-sources.json > /tmp/venue-sources-main.json
+          cp events.json /tmp/events-before.json
+          python3 scripts/ingest.py /tmp/events-before.json --dry-run --no-tm --sources /tmp/venue-sources-main.json --report refresh-report-before.md | tail -1
+      - name: Dry run after (reads venue feeds and Ticketmaster, writes nothing)
         run: |
           cp events.json /tmp/events.json
-          python3 scripts/ingest.py /tmp/events.json --dry-run --report refresh-report.md
-          cat refresh-report.md
-          cat refresh-report.md >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/ingest.py /tmp/events.json --dry-run --sources /tmp/venue-sources.json --report refresh-report.md
+          { echo "Before: $(grep -m1 'venue calendars had a feed' refresh-report-before.md)"; echo; cat refresh-report.md; } > report.md
+          cat report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
           git diff --exit-code events.json venue-sources.json
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: refresh-report, path: refresh-report.md, if-no-files-found: ignore }
+        with: { name: refresh-report, path: "report.md\nrefresh-report-before.md\nvenue-sites.json", if-no-files-found: ignore }

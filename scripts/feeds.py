@@ -24,6 +24,7 @@ PAUSE = 1.0          # seconds between requests to one site
 TIMEOUT = 20
 MAX_BYTES = 3_000_000
 # calendar URLs on these sites are someone else's listing of the venue, not the venue's own data
+# kept for older callers; read_venue uses SELLER_PAGES / NEVER_READ below
 NOT_A_VENUE_SITE = ("gametime.co", "vividseats.com", "stubhub.com", "seatgeek.com", "tickpick.com", "ticketmaster.com",
                     "livenation.com", "axs.com", "songkick.com", "bandsintown.com", "google.com", "instagram.com",
                     "facebook.com", "eventbrite.com", "dice.fm", "comedy.tickets", "yelp.com", "allevents.in",
@@ -298,14 +299,137 @@ class Fetcher:
         return self._raw(url, accept=accept)
 
 
-def read_venue(calendar, fetch, today, max_pages=6):
-    """Returns (shows, method) for one venue calendar URL, or ([], reason)."""
-    site = _site(calendar)
-    if not calendar or not calendar.startswith("http") or any(site == d or site.endswith("." + d) for d in NOT_A_VENUE_SITE):
-        return [], "not the venue's own site"
-    p = urllib.parse.urlparse(calendar)
-    root = f"{p.scheme}://{p.netloc}"
-    # 1. The Events Calendar REST
+# ---------------------------------------------------------------- 4. Squarespace event collections
+def parse_squarespace(text, base_url=""):
+    """A Squarespace events page with ?format=json: {"upcoming": [{title, startDate (ms), fullUrl}, ...]}"""
+    j = json.loads(text)
+    out = []
+    for it in (j.get("upcoming") or j.get("items") or []):
+        ms = it.get("startDate")
+        if not isinstance(ms, (int, float)) or not it.get("title"):
+            continue
+        dt = datetime.fromtimestamp(ms / 1000, tz=timezone.utc).astimezone(LA)
+        t = None if (dt.hour, dt.minute) == (0, 0) else clock_of(dt)
+        url = urllib.parse.urljoin(base_url, it.get("fullUrl") or "") or None
+        out.append(show(it["title"], dt.date().isoformat(), t, url, via="squarespace"))
+    return out
+
+
+# ---------------------------------------------------------------- 5. ticket links on a venue's own calendar page
+# Many venue sites list each show with a "Buy tickets" link straight to the seller's event page. We take a link only when
+# its block of the page also names a date; ingest then uses it only when the date AND the act match a show we list.
+SELLER_EVENT = re.compile(
+    r"https?://(?:www\.)?(?:ticketweb\.com/event/|ticketmaster\.com/[^\s\"'<>]*event/|axs\.com/(?:[a-z]{2}/)?events/\d|"
+    r"etix\.com/ticket/p/|[a-z0-9-]*\.?seetickets\.us/event/|tixr\.com/groups/[^/\s\"']+/events/|dice\.fm/event/|"
+    r"eventbrite\.com/e/|showclix\.com/event/|prekindle\.com/event/|ticketsauce\.com/|holdmyticket\.com/event/|"
+    r"venuepilot\.co/events/|tickets\.songkick\.com/events/|universe\.com/events/)[^\s\"'<>]*", re.I)
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+DATE_TXT = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(20\d\d))?\b"
+                      r"|(?<![$\d.])\b(\d{1,2})/(\d{1,2})(?:/(20\d\d|\d\d))?\b", re.I)
+GENERIC_LINK = re.compile(r"^(buy|get|purchase)?\s*(tickets?|tix|rsvp|more info|info|details|buy now|sold out|on sale.*|learn more)$", re.I)
+
+
+def _guess_date(txt, today):
+    """the LAST date written in the text (the one closest to the link), with the year from the text or the next one"""
+    hits = list(DATE_TXT.finditer(txt))
+    if not hits:
+        return None
+    named = [h for h in hits if h.group(1)]   # "Feb 9" beats "2/9", which can also be a price ("$10/12")
+    m = (named or hits)[-1]
+    try:
+        if m.group(1):
+            mo, d, y = MONTHS[m.group(1).lower()[:3]], int(m.group(2)), m.group(3)
+        else:
+            mo, d, y = int(m.group(4)), int(m.group(5)), m.group(6)
+            if y and len(y) == 2:
+                y = "20" + y
+        t0 = datetime.fromisoformat(today).date()
+        if y:
+            return datetime(int(y), mo, d).date().isoformat()
+        for yy in (t0.year, t0.year + 1):
+            c = datetime(yy, mo, d).date()
+            if (c - t0).days >= -1:
+                return c.isoformat()
+    except (ValueError, KeyError):
+        return None
+    return None
+
+
+def parse_ticket_links(page, base_url, today):
+    """(title, date, seller event URL) for each seller link whose block names a date. Title comes from the link text,
+    else the nearest heading before the link. A link that appears with two different dates is dropped (unsure)."""
+    out, seen = [], {}
+    for m in re.finditer(r"<a\b[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", page, re.S | re.I):
+        href = html.unescape(m.group(1))
+        if not SELLER_EVENT.match(href):
+            continue
+        before = page[max(0, m.start() - 2500):m.start()]
+        blocks = re.split(r"(?i)<(?:article|li|tr)\b", before)   # stay inside this show's card when the page has cards
+        block = clean(blocks[-1] if len(blocks) > 1 else before[-900:])
+        d = _guess_date(block, today)
+        if not d:
+            continue
+        title = clean(m.group(2))
+        if not title or GENERIC_LINK.match(title) or len(title) < 3:
+            hs = re.findall(r"<h[1-6][^>]*>(.*?)</h[1-6]>", blocks[-1] if len(blocks) > 1 else before[-900:], re.S | re.I)
+            title = clean(hs[-1]) if hs else ""
+        if not title:
+            continue
+        url = href.split("#")[0]
+        if url in seen and seen[url] != d:
+            seen[url] = None
+            continue
+        seen[url] = d
+        out.append(show(title, d, None, url, via="ticket links"))
+    return [s for s in out if seen.get(s["url"])]
+
+
+SELLER_PAGES = ("livenation.com", "dice.fm", "eventbrite.com", "axs.com", "ticketmaster.com", "songkick.com",
+                "seetickets.us", "tixr.com", "etix.com", "ticketweb.com", "comedy.tickets")
+NEVER_READ = ("google.com", "instagram.com", "facebook.com", "yelp.com", "x.com", "twitter.com", "linktr.ee",
+              "gametime.co", "vividseats.com", "stubhub.com", "tickpick.com", "seatgeek.com", "bandsintown.com")
+
+
+def _on(site, domains):
+    return any(site == d or site.endswith("." + d) for d in domains)
+
+
+def read_page(url, fetch, today, own_site):
+    """One calendar page -> (shows, method). Own sites get every reader; a seller's venue page gets JSON-LD only."""
+    page = fetch.get(url, accept="text/html")
+    if not page:
+        return [], "unreachable"
+    if own_site:
+        for ics in ics_links(page, url):
+            txt = fetch.get(ics, accept="text/calendar")
+            if txt and "BEGIN:VCALENDAR" in txt:
+                got = parse_ics(txt)
+                if got:
+                    return got, "ical"
+    got = parse_jsonld(page, url)
+    if got and not own_site:
+        for x in got:
+            x["via"] = "seller page"
+    if got:
+        return got, "jsonld" if own_site else "seller page"
+    if not own_site:
+        return [], "no feed found"
+    if "squarespace" in page.lower():
+        j = fetch.get(url + ("&" if "?" in url else "?") + "format=json", accept="application/json")
+        if j and j.lstrip().startswith("{"):
+            try:
+                got = parse_squarespace(j, url)
+            except ValueError:
+                got = []
+            if got:
+                return got, "squarespace"
+    got = parse_ticket_links(page, url, today)
+    if got:
+        return got, "ticket links"
+    return [], "no feed found"
+
+
+def read_tribe(root, fetch, today, max_pages=6):
     url = f"{root}/wp-json/tribe/events/v1/events?per_page=50&start_date={today}"
     shows, pages = [], 0
     while url and pages < max_pages:
@@ -318,20 +442,31 @@ def read_venue(calendar, fetch, today, max_pages=6):
             break
         shows += got
         pages += 1
-        url = nxt if nxt and _site(nxt) == site else None
-    if shows:
-        return shows, "tribe"
-    # 2 + 3 read the calendar page itself
-    page = fetch.get(calendar, accept="text/html")
-    if not page:
-        return [], "calendar page unreachable"
-    for ics in ics_links(page, calendar):
-        txt = fetch.get(ics, accept="text/calendar")
-        if txt and "BEGIN:VCALENDAR" in txt:
-            got = parse_ics(txt)
-            if got:
-                return got, "ical"
-    got = parse_jsonld(page, calendar)
-    if got:
-        return got, "jsonld"
-    return [], "no feed found"
+        url = nxt if nxt and _site(nxt) == _site(root) else None
+    return shows
+
+
+def read_venue(urls, fetch, today):
+    """Try a venue's calendar pages in order (its own site first, then a seller's venue page) and return the first
+    that reads: (shows, method). urls: a URL or a list of them."""
+    urls = [urls] if isinstance(urls, str) else [u for u in (urls or []) if u]
+    why, roots_tried = "no calendar", set()
+    for url in urls:
+        site = _site(url)
+        if not url.startswith("http") or _on(site, NEVER_READ):
+            why = "not the venue's own site"
+            continue
+        own = not _on(site, SELLER_PAGES)
+        if own:
+            p = urllib.parse.urlparse(url)
+            root = f"{p.scheme}://{p.netloc}"
+            if root not in roots_tried:
+                roots_tried.add(root)
+                got = read_tribe(root, fetch, today)
+                if got:
+                    return got, "tribe"
+        got, how = read_page(url, fetch, today, own)
+        if got:
+            return got, how
+        why = how if how != "unreachable" or why == "no calendar" else why
+    return [], why

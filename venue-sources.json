@@ -94,7 +94,8 @@
    "how": "gametime page was unreadable (nav only); vividseats venue page lists 7 events with URLs",
    "listed": 8,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-05",
+   "site": "https://fantasyspringsresort.com/"
   },
   {
    "name": "FIND Food Bank",
@@ -133,7 +134,8 @@
    "how": "not reached 2026-12-16: fetch blocked: Ticketmaster venue pages HTTP 403 (two URLs)",
    "listed": 64,
    "recurring": 0,
-   "lastChecked": "2026-12-16"
+   "lastChecked": "2026-12-16",
+   "site": "https://pappyandharriets.com/"
   },
   {
    "name": "Perez Art District",
@@ -160,7 +162,8 @@
    "how": "vividseats venue page via search: showroom shows 8 PM with prices; comedy lounge not on it",
    "listed": 9,
    "recurring": 0,
-   "lastChecked": "2026-12-03"
+   "lastChecked": "2026-12-03",
+   "site": "https://www.spotlight29.com/"
   },
   {
    "name": "Aurea Vista",
@@ -266,7 +269,8 @@
    "how": "comedy.tickets venue page (8 shows Dec 15-23, none Dec 24-29, next Jan 6)",
    "listed": 109,
    "recurring": 0,
-   "lastChecked": "2026-12-15"
+   "lastChecked": "2026-12-15",
+   "site": "https://improv.com/ontario/"
   },
   {
    "name": "Pechanga Resort Casino",
@@ -416,7 +420,8 @@
    "how": "AXS venue page (10 of 21 events, no prices); page 2 only a stale October copy",
    "listed": 22,
    "recurring": 0,
-   "lastChecked": "2026-12-16"
+   "lastChecked": "2026-12-16",
+   "site": "https://academy.la/"
   },
   {
    "name": "Ace Mission Studios",
@@ -469,7 +474,8 @@
    "how": "livenation.com Avalon venue page (4 events Dec 16-30, 10 PM, no prices)",
    "listed": 14,
    "recurring": 0,
-   "lastChecked": "2026-12-16"
+   "lastChecked": "2026-12-16",
+   "site": "https://avalonhollywood.com/"
   },
   {
    "name": "Blue Note Los Angeles",
@@ -495,7 +501,8 @@
    "how": "AXS venue page via search (page 1 of 2)",
    "listed": 2,
    "recurring": 0,
-   "lastChecked": "2026-12-10"
+   "lastChecked": "2026-12-10",
+   "site": "https://www.bmostadium.com/"
   },
   {
    "name": "Catalina Jazz Club",
@@ -509,7 +516,8 @@
    "how": "livenation venue page via search: ~42 events w/ times + ticketweb links, no prices",
    "listed": 43,
    "recurring": 0,
-   "lastChecked": "2026-12-15"
+   "lastChecked": "2026-12-15",
+   "site": "https://www.catalinajazzclub.com/"
   },
   {
    "name": "Claremont Chamber Gallery",
@@ -577,7 +585,8 @@
    "how": "losangelesballet.org Nutcracker page + dolbytheatre.com Jinkx & DeLa page (tiers $44.50-$304.50 incl. $5 facility fee)",
    "listed": 34,
    "recurring": 0,
-   "lastChecked": "2026-12-16"
+   "lastChecked": "2026-12-16",
+   "site": "https://dolbytheatre.com/events"
   },
   {
    "name": "Downtown & Midtown galleries",
@@ -617,7 +626,8 @@
    "how": "not reached 2026-12-16: fetch blocked: AXS event page HTTP 403",
    "listed": 23,
    "recurring": 0,
-   "lastChecked": "2026-12-04"
+   "lastChecked": "2026-12-04",
+   "site": "https://www.theelrey.com/"
   },
   {
    "name": "Exchange LA",
@@ -630,7 +640,8 @@
    "how": "not reached 2026-12-16: fetch blocked: AXS venue page HTTP 403; otherwise aggregators",
    "listed": 22,
    "recurring": 0,
-   "lastChecked": "2026-12-13"
+   "lastChecked": "2026-12-13",
+   "site": "https://exchangela.com/"
   },
   {
    "name": "Fairfax High School",
@@ -723,7 +734,8 @@
    "how": "gametime venue page via search (times+prices, 13 events)",
    "listed": 15,
    "recurring": 0,
-   "lastChecked": "2026-12-04"
+   "lastChecked": "2026-12-04",
+   "site": "https://www.lagreektheatre.com/"
   },
   {
    "name": "Heritage Square",
@@ -762,7 +774,8 @@
    "how": "LA Phil 2027 announcement lists only Opening Night 6/5, Taskmaster 6/22-23 (sold out), Roots Picnic 6/25 (on sale since 11/13/26), July 4 weekend fireworks w/ The B-52s (7/2-4), Zelda 8/25 (sold out), Dave Koz 8/29. Full season Feb 2027; single tickets May 4 2027. Nothing new.",
    "listed": 15,
    "recurring": 0,
-   "lastChecked": "2026-12-04"
+   "lastChecked": "2026-12-04",
+   "site": "https://www.hollywoodbowl.com/events/"
   },
   {
    "name": "Hollywood Improv",
@@ -775,7 +788,8 @@
    "how": "WebSearch then WebFetch livenation venue page (stored copy 12/16): times + ticketweb links, no prices",
    "listed": 38,
    "recurring": 0,
-   "lastChecked": "2026-12-16"
+   "lastChecked": "2026-12-16",
+   "site": "https://improv.com/hollywood/"
   },
   {
    "name": "Hollywood Palladium",
@@ -816,7 +830,8 @@
    "how": "livenation.com Kia Forum venue page (5 shows Dec 15-29) + Gracie Abrams event page; no prices",
    "listed": 35,
    "recurring": 0,
-   "lastChecked": "2026-12-15"
+   "lastChecked": "2026-12-15",
+   "site": "https://thekiaforum.com/events"
   },
   {
    "name": "LA County beaches (rotates)",
@@ -896,7 +911,8 @@
    "how": "vividseats venue page only lists 3 events; gametime page unreadable (nav only); seatgeek page stale (Oct-Nov 2026); lodgeroomhlp.com not found in search",
    "listed": 16,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-05",
+   "site": "https://lodgeroomhlp.com/"
   },
   {
    "name": "Los Angeles Memorial Coliseum",
@@ -909,7 +925,8 @@
    "how": "tickpick event page 12/12 works (7:30 PM, from $86); no official calendar read",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": "2026-12-12"
+   "lastChecked": "2026-12-12",
+   "site": "https://www.lacoliseum.com/"
   },
   {
    "name": "Louie's",
@@ -976,7 +993,8 @@
    "how": "gametime venue page (22 rows); no event URLs on page so venue page used",
    "listed": 20,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-05",
+   "site": "https://www.laorpheum.com/"
   },
   {
    "name": "Oxnard Performing Arts Center",
@@ -1094,7 +1112,8 @@
    "how": "seatgeek venue page via search; all concerts already listed; Jun 12 not on page",
    "listed": 9,
    "recurring": 1,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-05",
+   "site": "https://www.rosebowlstadium.com/"
   },
   {
    "name": "ROW DTLA",
@@ -1146,7 +1165,8 @@
    "how": "not reached 2026-12-11: budget || AXS venue page and seatgeek venue page returned no listings; gametime-style sources not found; no allowed-source times found",
    "listed": 11,
    "recurring": 0,
-   "lastChecked": "2026-12-04"
+   "lastChecked": "2026-12-04",
+   "site": "https://www.shrineauditorium.com/"
   },
   {
    "name": "SoFi Stadium",
@@ -1185,7 +1205,8 @@
    "how": "vividseats venue page lists only 6 events (Nov 12-Dec 18)",
    "listed": 6,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-05",
+   "site": "https://www.soundnightclub.com/"
   },
   {
    "name": "Teragram Ballroom",
@@ -1199,7 +1220,8 @@
    "how": "WebSearch then WebFetch gametime venue page (resale from-prices, no event URLs, partly collapsed after Mar 4)",
    "listed": 44,
    "recurring": 0,
-   "lastChecked": "2026-12-13"
+   "lastChecked": "2026-12-13",
+   "site": "https://www.teragramballroom.com/"
   },
   {
    "name": "The Belasco",
@@ -1264,7 +1286,8 @@
    "how": "not reached 2026-12-06: search gave only tickpick/eventworld/songkick; no official or seller page read",
    "listed": 19,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-05",
+   "site": "https://www.fondatheatre.com/"
   },
   {
    "name": "The Ford",
@@ -1290,7 +1313,8 @@
    "how": "gametime empty, DICE stale, TM unreadable; nothing confirmed",
    "listed": 3,
    "recurring": 0,
-   "lastChecked": "2026-12-03"
+   "lastChecked": "2026-12-03",
+   "site": "https://www.theglasshouse.us/"
   },
   {
    "name": "The Granada LA",
@@ -1329,7 +1353,8 @@
    "how": "WebSearch then WebFetch gametime venue page: 34 shows with times, no prices or event URLs",
    "listed": 29,
    "recurring": 0,
-   "lastChecked": "2026-12-13"
+   "lastChecked": "2026-12-13",
+   "site": "https://www.icehousecomedy.com/"
   },
   {
    "name": "The Mayan",
@@ -1371,7 +1396,8 @@
    "how": "AXS venue page via search: event list w/ times + AXS event links, no prices",
    "listed": 12,
    "recurring": 0,
-   "lastChecked": "2026-12-15"
+   "lastChecked": "2026-12-15",
+   "site": "https://www.thenovodtla.com/"
   },
   {
    "name": "The Roxy Theatre",
@@ -1385,7 +1411,8 @@
    "how": "not reached 2026-12-16: fetch blocked: AXS event page HTTP 403; otherwise resale/aggregators",
    "listed": 33,
    "recurring": 0,
-   "lastChecked": "2026-12-13"
+   "lastChecked": "2026-12-13",
+   "site": "https://www.theroxy.com/"
   },
   {
    "name": "The Torch at LA Memorial Coliseum",
@@ -1424,7 +1451,8 @@
    "how": "vividseats venue page via search shows only Palaye Royale 5/15",
    "listed": 1,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-05",
+   "site": "https://www.viperroom.com/"
   },
   {
    "name": "The Wiltern",
@@ -1515,7 +1543,8 @@
    "how": "ticketweb Lynch Mob 12/27 event page only ($40 face)",
    "listed": 93,
    "recurring": 0,
-   "lastChecked": "2026-12-16"
+   "lastChecked": "2026-12-16",
+   "site": "https://www.whiskyagogo.com/"
   },
   {
    "name": "YouTube Theater",
@@ -1567,7 +1596,8 @@
    "how": "songkick only (aggregator, no times); unconfirmed adds seen: 12/10 Mitchum Yacoub, 12/17 Pearl Charles, 12/20 Bad Cop/Bad Cop; Drag the River 12/4 also lists Limbeck",
    "listed": 5,
    "recurring": 0,
-   "lastChecked": "2026-12-04"
+   "lastChecked": "2026-12-04",
+   "site": "https://www.alexsbar.com/"
   },
   {
    "name": "Aliso Beach (near Lost Pier Café)",
@@ -1803,7 +1833,8 @@
    "how": "TM venue page via search (page 1 of 2 to Feb 5, ticketweb URLs, no prices)",
    "listed": 28,
    "recurring": 0,
-   "lastChecked": "2026-12-14"
+   "lastChecked": "2026-12-14",
+   "site": "https://www.gardenamp.com/"
   },
   {
    "name": "Gina Woodruff Gallery",
@@ -1896,7 +1927,8 @@
    "how": "gametime venue page via search (no event URLs); Pablo Barrey 12/18 not on it",
    "listed": 21,
    "recurring": 0,
-   "lastChecked": "2026-12-03"
+   "lastChecked": "2026-12-03",
+   "site": "https://www.intuitdome.com/"
   },
   {
    "name": "Ipso Facto",
@@ -1936,7 +1968,8 @@
    "how": "improv.com/irvine/calendar (official; Dec 16-28, no prices) + comedy.tickets Doug Benson page",
    "listed": 94,
    "recurring": 0,
-   "lastChecked": "2026-12-15"
+   "lastChecked": "2026-12-15",
+   "site": "https://improv.com/irvine/"
   },
   {
    "name": "La Mirada Theatre",
@@ -2146,7 +2179,8 @@
    "how": "scfta.org homepage + pacificsymphony.org Cody Fry page (Dec 18-19 8 PM, no prices)",
    "listed": 103,
    "recurring": 0,
-   "lastChecked": "2026-12-16"
+   "lastChecked": "2026-12-16",
+   "site": "https://www.scfta.org/"
   },
   {
    "name": "Segerstrom Hall",
@@ -2159,7 +2193,8 @@
    "how": "TodayTix ABT Nutcracker page via search (Dec 19-24, from-prices); scfta.org not reached",
    "listed": 12,
    "recurring": 0,
-   "lastChecked": "2026-12-14"
+   "lastChecked": "2026-12-14",
+   "site": "https://scfta.org/"
   },
   {
    "name": "Sevilla Nightclub",
@@ -2343,7 +2378,8 @@
    "how": "gametime page empty; only resale aggregators in search; nothing confirmed",
    "listed": 4,
    "recurring": 0,
-   "lastChecked": "2026-12-03"
+   "lastChecked": "2026-12-03",
+   "site": "https://timenightclub.com/"
   },
   {
    "name": "Veterans Memorial Stadium",
@@ -2448,7 +2484,8 @@
    "how": "AXS venue pages 1-2 (no prices shown); confirmed through Jan 7",
    "listed": 110,
    "recurring": 0,
-   "lastChecked": "2026-12-16"
+   "lastChecked": "2026-12-16",
+   "site": "https://bellyup.com/"
   },
   {
    "name": "Champion Ballroom",
@@ -2541,7 +2578,8 @@
    "how": "livenation venue page via search: dates+times, no prices",
    "listed": 10,
    "recurring": 0,
-   "lastChecked": "2026-12-03"
+   "lastChecked": "2026-12-03",
+   "site": "https://www.humphreysconcerts.com/"
   },
   {
    "name": "InCahoots San Diego",
@@ -2633,7 +2671,8 @@
    "how": "not reached 2026-12-16: not reached: only tickpick/jambase/songkick/consequence in search",
    "listed": 45,
    "recurring": 0,
-   "lastChecked": "2026-12-15"
+   "lastChecked": "2026-12-15",
+   "site": "https://musicboxsd.com/shows"
   },
   {
    "name": "Observatory North Park",
@@ -2778,7 +2817,8 @@
    "how": "only songkick readable; 12/3,12/4,12/6 still there; nothing new confirmed",
    "listed": 32,
    "recurring": 0,
-   "lastChecked": "2026-12-03"
+   "lastChecked": "2026-12-03",
+   "site": "https://www.somasandiego.com/"
   },
   {
    "name": "Spin Nightclub",
@@ -2806,7 +2846,8 @@
    "how": "Vivid Sycuan Casino venue page is empty; the 'Live and Up Close Theater at Sycuan Casino' vividseats page (venue/38780, from search) lists 7 shows with times and URLs. Songkick Sycuan page lists only ",
    "listed": 4,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-05",
+   "site": "https://sycuan.com/"
   },
   {
    "name": "Tango Del Rey",
@@ -2832,7 +2873,8 @@
    "how": "not reached 2026-12-11: not reached: comedy.tickets venue page starts Dec 31 ('Load More' not expanded); Dec 11-25 shows unconfirmed",
    "listed": 30,
    "recurring": 0,
-   "lastChecked": "2026-12-11"
+   "lastChecked": "2026-12-11",
+   "site": "https://www.americancomedyco.com/"
   },
   {
    "name": "The Casbah",
@@ -2954,7 +2996,8 @@
    "how": "Ticketmaster venue page shows 0 upcoming events; city is Los Angeles (2511 Wilshire Blvd), kind comedy",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": "2026-12-16"
+   "lastChecked": "2026-12-16",
+   "site": "https://www.dynastytypewriter.com/"
   },
   {
    "name": "Enjoy Yoga",
@@ -2989,7 +3032,8 @@
    "how": "Live Nation venue page for The Masonic Lodge at Hollywood Forever (7 events, ticketweb URLs). King Gizzard Aug 2027 (outdoor, other venue page) not on it",
    "listed": 5,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-05",
+   "site": "https://hollywoodforever.com/"
   },
   {
    "name": "La Jolla Playhouse",
@@ -3046,7 +3090,8 @@
    "how": "vividseats venue page via search (17 events with URLs); axs fetch refused (client_error); songkick page gives 5 of 14",
    "listed": 13,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-05",
+   "site": "https://www.quartyardsd.com/"
   },
   {
    "name": "Resident",
@@ -3182,7 +3227,8 @@
    "how": "songkick shows 0 upcoming, last past show May 2025; no current listings found",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-05",
+   "site": "https://www.genghiscohen.com/"
   },
   {
    "name": "Permanent Records Roadhouse",
@@ -3210,7 +3256,8 @@
    "how": "vividseats shows no events; songkick lists 2 but venue sells at the door only",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-05",
+   "site": "https://www.thesmell.org/"
   },
   {
    "name": "Cal State Fullerton Clayes Performing Arts Center",
