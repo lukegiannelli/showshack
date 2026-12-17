@@ -52,7 +52,7 @@ function holidayOn(ds){if(!ds)return null;const [y,m,d]=ds.split("-").map(Number
   const nth=(n,w)=>wd===w&&Math.ceil(d/7)===n,last=w=>wd===w&&d+7>new Date(y,m,0).getDate();
   if(md===101)return "New Year's Day";if(m===5&&last(1))return "Memorial Day";if(md===704)return "July 4th";if(m===9&&nth(1,1))return "Labor Day";
   if(m===11&&nth(4,4))return "Thanksgiving";if(md===1224)return "Christmas Eve";if(md===1225)return "Christmas";if(md===1231)return "New Year's Eve";return null;}
-const GENRES = [["all","All"],["electronic","Electronic / house"],["hiphop","Hip-hop / R&B"],["indie","Indie / rock"],["reggae","Reggae / island"],["latin","Latin"],["pop","Pop / other"]];
+const GENRES = [["all","All"],["electronic","Electronic / house"],["hiphop","Hip-hop / R&B"],["indie","Indie / rock"],["reggae","Reggae / island"],["latin","Latin"],["jazz","Jazz / soul"],["country","Country"],["classical","Classical"],["pop","Pop / other"]];
 const state = {flipped:new Set(), kind:"all", genre:"all", venue:"all", maxDrive:180, sort:"date", events:[], picks:[], stars:new Set(), loaded:false};
 try{(JSON.parse(SH.store.raw("radar-stars")||"[]")).forEach(k=>state.stars.add(String(k)));}catch(e){}
 let starRef=null, starBusy=false, starAgain=false, starT, starCount=0;
@@ -205,6 +205,9 @@ fetch("groupon.json?v="+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null)
 function grouponOf(e){const g=GROUPON[e.venue];if(!g||e.kind!=="comedy"||!safeUrl(g.u||""))return null;
   const t=new Date(),iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),today=iso(t),old=iso(new Date(t-14*864e5));
   if((g.until&&(g.until<today||(e.start&&e.start>g.until)))||!g.chk||g.chk<old)return null;return g;}
+// a resale marketplace's price (often above face value); the refresh labels it priceKind "resale"
+const RESALE_SRC=/^(gametime|vividseats|stubhub|seatgeek|tickpick|viagogo)/i;
+function isResale(e){return e.priceKind?e.priceKind==="resale":RESALE_SRC.test(String(e.priceSrc||""));}
 function priceInfo(e){
   if(e.status==="cancelled") return {sold:true,cancel:true};
   if(e.status==="sold out") return {sold:true};
@@ -608,8 +611,8 @@ function cardHtml(e){
     else if(pi.none&&e.priceNote) priceHtml=`<span class="price small">${esc(e.priceNote)}</span><span class="pn">no cover listed</span>`;
     else if(pi.none) priceHtml=`<span class="na">Not listed</span><span class="pn">${mic?"ask the venue":"check the link"}</span>`;
     else if(pi.est) priceHtml=`<span class="price est">≈${$r(pi.lo)}–${$r(pi.hi)}<small class="estl"> est.</small></span><span class="pn">typical · not yet listed</span>`;
-    else if(pi.hi!=null&&Math.round(pi.hi)>Math.round(pi.lo)) priceHtml=`<span class="price">${$r(pi.lo)}–${$r(pi.hi)}</span><span class="pn">${e.priceSrc==="ticketmaster"?`≈ ${$r(allIn(e,pi.lo))}–${$r(allIn(e,pi.hi))} with fees`:"cheapest seats listed"}</span>`;
-    else priceHtml=`<span class="price">From ${$r(pi.lo)}</span><span class="pn">${e.priceSrc==="ticketmaster"?`≈ ${$r(allIn(e,pi.lo))} with fees`:"cheapest seat"}</span>`;
+    else if(pi.hi!=null&&Math.round(pi.hi)>Math.round(pi.lo)) priceHtml=`<span class="price">${$r(pi.lo)}–${$r(pi.hi)}</span><span class="pn">${e.priceSrc==="ticketmaster"?`≈ ${$r(allIn(e,pi.lo))}–${$r(allIn(e,pi.hi))} with fees`:(isResale(e)?"resale · cheapest seats listed":"cheapest seats listed")}</span>`;
+    else priceHtml=`<span class="price">From ${$r(pi.lo)}</span><span class="pn">${e.priceSrc==="ticketmaster"?`≈ ${$r(allIn(e,pi.lo))} with fees`:(isResale(e)?"resale · cheapest seat":"cheapest seat")}</span>`;
     if(!pi.est&&!pi.sold&&!pi.free&&!pi.none&&e.priceAsOf) priceHtml=priceHtml.replace(/<\/span>$/,` · checked ${fmtShort(e.priceAsOf)}${priceStale(e)?' · <em class="pstale">may have changed</em>':""}</span>`);
     const gd=pi.sold?null:grouponOf(e);
     if(gd)priceHtml+=`<a class="gdeal" href="${esc(safeUrl(gd.u))}" target="_blank" rel="noopener" title="${esc(gd.fine||"Check the fine print before you buy")}">💸 Groupon: ${esc(gd.t||"deal")}${gd.p!=null?" $"+Math.round(gd.p):""} ↗</a>`;
@@ -1200,6 +1203,8 @@ let COMMX=[];
    Also: AXS links for another country (axs.com/nz/...) open the same event on the US site. */
 function tidyShows(evs){const AXS=/^(https?:\/\/(www\.)?axs\.com)\/[a-z]{2}\/(events\/)/i;
   evs=evs.map(e=>e.url&&AXS.test(e.url)?{...e,url:e.url.replace(AXS,"$1/$3")}:e);
+  // the refresh merges one show listed at two venues into one copy and keeps the other id in "aka": move its star over
+  evs.forEach(e=>{if(Array.isArray(e.aka))e.aka.forEach(a=>{try{const k=(e.added?"p:":"e:")+a;if(state.stars.has(k)&&!state.stars.has(skey(e)))state.stars.add(skey(e));}catch(x){}});});
   const nt=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]+/g,""),t1=t=>(String(t||"").toUpperCase().replace(/\s+/g,"").match(/^\d{1,2}(:\d\d)?[AP]M/)||[""])[0];
   const near=(a,b)=>typeof a.lat==="number"&&typeof b.lat==="number"&&typeof a.lon==="number"&&typeof b.lon==="number"&&Math.hypot((a.lat-b.lat)*111,(a.lon-b.lon)*92)<0.4;
   const groups=new Map();evs.forEach(e=>{if(isRec(e)||!e.start||!e.title)return;const k=nt(e.title)+"|"+String(e.start).slice(0,10);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e);});

@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""Read a venue's own calendar as data instead of as a web page (used by scripts/ingest.py).
+
+Three formats most venue sites already publish, tried in this order:
+  1. The Events Calendar (WordPress) REST API: /wp-json/tribe/events/v1/events   (many clubs and theaters)
+  2. iCal: a .ics link on the calendar page, or the WordPress "?ical=1" export
+  3. schema.org Event JSON-LD in the calendar page (what Google reads for its event listings)
+
+Each gives the show's own page, start date and time, and often the price. Nothing here guesses: a field the feed
+doesn't have stays empty.
+
+Politeness: one request at a time per site, a pause between requests, robots.txt honored, a plain User-Agent that
+names the project, and only the calendar URLs already listed in venue-sources.json.
+
+The parsers (parse_tribe, parse_ics, parse_jsonld) take text and return show dicts, so tests run offline.
+"""
+import html, json, re, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+LA = ZoneInfo("America/Los_Angeles")
+UA = "show-shack-calendar-reader/1.0 (+https://github.com/lukegiannelli/showshack)"
+PAUSE = 1.0          # seconds between requests to one site
+TIMEOUT = 20
+MAX_BYTES = 3_000_000
+# calendar URLs on these sites are someone else's listing of the venue, not the venue's own data
+NOT_A_VENUE_SITE = ("gametime.co", "vividseats.com", "stubhub.com", "seatgeek.com", "tickpick.com", "ticketmaster.com",
+                    "livenation.com", "axs.com", "songkick.com", "bandsintown.com", "google.com", "instagram.com",
+                    "facebook.com", "eventbrite.com", "dice.fm", "comedy.tickets", "yelp.com", "allevents.in",
+                    "do206.com", "dola.com", "19hz.info", "visitcalifornia.com", "x.com", "twitter.com", "linktr.ee")
+EVENT_TYPES = {"event", "musicevent", "theaterevent", "comedyevent", "danceevent", "festival", "socialevent",
+               "screeningevent", "literaryevent", "exhibitionevent", "childrensevent", "educationevent"}
+TYPE_KIND = {"musicevent": "concert", "theaterevent": "theater", "comedyevent": "comedy", "danceevent": "dance",
+             "festival": "festival"}
+
+
+# ---------------------------------------------------------------- helpers
+def clean(s):
+    s = html.unescape(re.sub(r"<[^>]+>", " ", str(s or "")))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def clock_of(dt):
+    return f"{(dt.hour % 12) or 12}:{dt.minute:02d} {'AM' if dt.hour < 12 else 'PM'}"
+
+
+def local(dt):
+    """aware -> LA time; naive -> taken as LA time already (venue sites publish local times)"""
+    return dt.astimezone(LA) if dt.tzinfo else dt.replace(tzinfo=LA)
+
+
+def parse_when(s):
+    """ISO date or datetime -> (YYYY-MM-DD, 'H:MM PM' or None). A date with no time, or midnight, has no time."""
+    s = str(s or "").strip()
+    if not s:
+        return None, None
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})$", s)
+    if m:
+        return m.group(1), None
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00").replace(" ", "T", 1))
+    except ValueError:
+        m = re.match(r"^(\d{4}-\d{2}-\d{2})", s)
+        return (m.group(1), None) if m else (None, None)
+    dt = local(dt)
+    t = None if (dt.hour, dt.minute) == (0, 0) else clock_of(dt)
+    return dt.date().isoformat(), t
+
+
+def money(x):
+    if x is None:
+        return None
+    if isinstance(x, (int, float)):
+        return float(x) if x >= 0 else None
+    m = re.search(r"\d+(?:\.\d+)?", str(x).replace(",", ""))
+    return float(m.group(0)) if m else None
+
+
+def price_range(cost_text):
+    """'$25 - $40' -> (25, 40); 'Free' -> (0, 0); 'Sold out' / '' -> (None, None)"""
+    t = str(cost_text or "")
+    if re.search(r"\bfree\b", t, re.I) and not re.search(r"\d", t):
+        return 0.0, 0.0
+    nums = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", t.replace(",", ""))]
+    nums = [n for n in nums if 0 < n < 5000]
+    return (min(nums), max(nums)) if nums else (None, None)
+
+
+def show(title, start, time_, url, lo=None, hi=None, kind=None, genres=(), status=None, via=""):
+    return {"title": clean(title), "start": start, "time": time_, "url": url or None,
+            "priceFrom": lo, "priceTo": hi if hi is not None and lo is not None and hi > lo else None,
+            "kind": kind, "genres": list(genres), "status": status, "via": via}
+
+
+# ---------------------------------------------------------------- 1. The Events Calendar REST
+def parse_tribe(text):
+    j = json.loads(text)
+    out = []
+    for e in j.get("events") or []:
+        d, t = parse_when(e.get("start_date"))
+        if e.get("all_day"):
+            t = None
+        if not d or not e.get("title"):
+            continue
+        lo, hi = price_range(e.get("cost") or "")
+        cv = (e.get("cost_details") or {}).get("values") or []
+        nums = [money(v) for v in cv if money(v) is not None]
+        if nums and lo is None:
+            lo, hi = min(nums), max(nums)
+        cats = [c.get("name") for c in (e.get("categories") or []) if isinstance(c, dict)]
+        url = e.get("website") or e.get("url")
+        out.append(show(e["title"], d, t, url, lo, hi, genres=cats, via="tribe"))
+    return out, j.get("next_rest_url")
+
+
+# ---------------------------------------------------------------- 2. iCal
+def _unfold(text):
+    return re.sub(r"\r?\n[ \t]", "", text)
+
+
+def _ics_dt(val, params):
+    val = val.strip()
+    if re.fullmatch(r"\d{8}", val) or "VALUE=DATE" in params.upper() and len(val) == 8:
+        return f"{val[:4]}-{val[4:6]}-{val[6:8]}", None
+    m = re.fullmatch(r"(\d{8})T(\d{4})(\d{2})?(Z)?", val)
+    if not m:
+        return None, None
+    dt = datetime.strptime(m.group(1) + m.group(2), "%Y%m%d%H%M")
+    if m.group(4):
+        dt = dt.replace(tzinfo=timezone.utc)
+    else:
+        tz = re.search(r"TZID=([^;:]+)", params)
+        if tz:
+            try:
+                dt = dt.replace(tzinfo=ZoneInfo(tz.group(1).strip('"')))
+            except Exception:
+                pass
+    dt = local(dt)
+    return dt.date().isoformat(), (None if (dt.hour, dt.minute) == (0, 0) else clock_of(dt))
+
+
+def _ics_text(v):
+    return v.replace("\\n", " ").replace("\\,", ",").replace("\\;", ";").replace("\\\\", "\\")
+
+
+def parse_ics(text):
+    out = []
+    for block in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", _unfold(text), re.S):
+        f = {}
+        for line in block.strip().splitlines():
+            if ":" not in line:
+                continue
+            k, v = line.split(":", 1)
+            name, _, params = k.partition(";")
+            f.setdefault(name.upper(), (params, v))
+        if "DTSTART" not in f or "SUMMARY" not in f:
+            continue
+        if f.get("STATUS", ("", ""))[1].strip().upper() == "CANCELLED":
+            status = "cancelled"
+        else:
+            status = None
+        d, t = _ics_dt(f["DTSTART"][1], f["DTSTART"][0])
+        if not d:
+            continue
+        url = f.get("URL", ("", ""))[1].strip() or None
+        cats = [c.strip() for c in _ics_text(f.get("CATEGORIES", ("", ""))[1]).split(",") if c.strip()]
+        out.append(show(_ics_text(f["SUMMARY"][1]), d, t, url, genres=cats, status=status, via="ical"))
+    return out
+
+
+# ---------------------------------------------------------------- 3. JSON-LD
+def _walk(node):
+    if isinstance(node, list):
+        for x in node:
+            yield from _walk(x)
+    elif isinstance(node, dict):
+        yield node
+        for k in ("@graph", "itemListElement", "item", "subEvent", "event", "events"):
+            if k in node:
+                yield from _walk(node[k])
+
+
+def _types(n):
+    t = n.get("@type")
+    return {str(x).lower() for x in (t if isinstance(t, list) else [t]) if x}
+
+
+def parse_jsonld(page, base_url=""):
+    out, seen = [], set()
+    for raw in re.findall(r"<script[^>]*type=[\"']application/ld\+json[\"'][^>]*>(.*?)</script>", page, re.S | re.I):
+        try:
+            data = json.loads(raw.strip())
+        except ValueError:
+            try:
+                data = json.loads(html.unescape(raw.strip()))
+            except ValueError:
+                continue
+        for n in _walk(data):
+            ty = _types(n)
+            if not ty & EVENT_TYPES or not n.get("name") or not n.get("startDate"):
+                continue
+            d, t = parse_when(n["startDate"])
+            if not d:
+                continue
+            url = n.get("url") or ""
+            if isinstance(url, list):
+                url = url[0] if url else ""
+            offers = n.get("offers") or []
+            offers = offers if isinstance(offers, list) else [offers]
+            prices = []
+            for o in offers:
+                if not isinstance(o, dict):
+                    continue
+                if str(o.get("priceCurrency") or "USD").upper() != "USD":
+                    continue
+                for k in ("price", "lowPrice", "highPrice"):
+                    p = money(o.get(k))
+                    if p is not None:
+                        prices.append(p)
+                if not url and o.get("url"):
+                    url = o["url"]
+            prices = [p for p in prices if p < 5000]
+            lo, hi = (min(prices), max(prices)) if prices else (None, None)
+            st = str(n.get("eventStatus") or "").lower()
+            status = "cancelled" if "cancel" in st else "postponed" if "postpone" in st or "reschedul" in st else None
+            if any("soldout" in str((o or {}).get("availability") or "").lower() for o in offers if isinstance(o, dict)):
+                status = status or "sold out"
+            kind = next((TYPE_KIND[x] for x in ty if x in TYPE_KIND), None)
+            g = n.get("genre") or []
+            url = urllib.parse.urljoin(base_url, url) if url else None
+            key = (d, clean(n["name"]).lower(), t)
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(show(n["name"], d, t, url, lo, hi, kind=kind, genres=g if isinstance(g, list) else [g],
+                            status=status, via="jsonld"))
+    return out
+
+
+def ics_links(page, base_url):
+    """.ics / webcal / '?ical=1' links on a calendar page, same site only"""
+    out = []
+    for href in re.findall(r"href=[\"']([^\"']+)[\"']", page, re.I):
+        h = html.unescape(href)
+        if re.search(r"\.ics(?:$|\?)|[?&]ical=1|^webcal:", h, re.I):
+            u = urllib.parse.urljoin(base_url, h.replace("webcal://", "https://"))
+            if _site(u) == _site(base_url):
+                out.append(u)
+    return list(dict.fromkeys(out))[:2]
+
+
+def _site(u):
+    h = (urllib.parse.urlparse(u).hostname or "").lower()
+    return h[4:] if h.startswith("www.") else h
+
+
+# ---------------------------------------------------------------- fetching
+class Fetcher:
+    """One site at a time, robots.txt honored, PAUSE seconds between requests to the same site."""
+
+    def __init__(self, log=None):
+        self.robots, self.last, self.log = {}, {}, log if log is not None else []
+
+    def allowed(self, url):
+        p = urllib.parse.urlparse(url)
+        root = f"{p.scheme}://{p.netloc}"
+        if root not in self.robots:
+            rp = urllib.robotparser.RobotFileParser()
+            try:
+                txt = self._raw(root + "/robots.txt", quiet=True)
+                rp.parse((txt or "").splitlines())
+            except Exception:
+                rp.parse([])
+            self.robots[root] = rp
+        return self.robots[root].can_fetch(UA, url)
+
+    def _raw(self, url, quiet=False, accept="*/*"):
+        site = _site(url)
+        wait = PAUSE - (time.time() - self.last.get(site, 0))
+        if wait > 0:
+            time.sleep(wait)
+        self.last[site] = time.time()
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                if r.status != 200:
+                    return None
+                return r.read(MAX_BYTES).decode(r.headers.get_content_charset() or "utf-8", "replace")
+        except (urllib.error.URLError, TimeoutError, ValueError, OSError) as e:
+            if not quiet:
+                self.log.append(f"{url}: {getattr(e, 'code', '') or type(e).__name__}")
+            return None
+
+    def get(self, url, accept="*/*"):
+        if not self.allowed(url):
+            self.log.append(f"{url}: robots.txt says no")
+            return None
+        return self._raw(url, accept=accept)
+
+
+def read_venue(calendar, fetch, today, max_pages=6):
+    """Returns (shows, method) for one venue calendar URL, or ([], reason)."""
+    site = _site(calendar)
+    if not calendar or not calendar.startswith("http") or any(site == d or site.endswith("." + d) for d in NOT_A_VENUE_SITE):
+        return [], "not the venue's own site"
+    p = urllib.parse.urlparse(calendar)
+    root = f"{p.scheme}://{p.netloc}"
+    # 1. The Events Calendar REST
+    url = f"{root}/wp-json/tribe/events/v1/events?per_page=50&start_date={today}"
+    shows, pages = [], 0
+    while url and pages < max_pages:
+        txt = fetch.get(url, accept="application/json")
+        if not txt or not txt.lstrip().startswith("{"):
+            break
+        try:
+            got, nxt = parse_tribe(txt)
+        except ValueError:
+            break
+        shows += got
+        pages += 1
+        url = nxt if nxt and _site(nxt) == site else None
+    if shows:
+        return shows, "tribe"
+    # 2 + 3 read the calendar page itself
+    page = fetch.get(calendar, accept="text/html")
+    if not page:
+        return [], "calendar page unreachable"
+    for ics in ics_links(page, calendar):
+        txt = fetch.get(ics, accept="text/calendar")
+        if txt and "BEGIN:VCALENDAR" in txt:
+            got = parse_ics(txt)
+            if got:
+                return got, "ical"
+    got = parse_jsonld(page, calendar)
+    if got:
+        return got, "jsonld"
+    return [], "no feed found"

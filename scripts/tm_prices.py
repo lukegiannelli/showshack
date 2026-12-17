@@ -16,6 +16,9 @@ import json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta, timezone
 from difflib import SequenceMatcher
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from refresh_core import better_link, genres_for   # shared with scripts/ingest.py (one set of rules)
+
 KEY = os.environ.get("TM_API_KEY", "").strip()
 PATH = sys.argv[1] if len(sys.argv) > 1 else "events.json"
 API = "https://app.ticketmaster.com/discovery/v2/events.json"
@@ -171,10 +174,10 @@ def set_minutes(s):
 JUNK = re.compile(r"\b(parking|vip|packages?|upgrades?|add[- ]?ons?|gift ?cards?|vouchers?|tailgate|suites?|premium seat|"
                   r"club access|lounge access|camping|shuttle|lockers?|season pass|meet ?(and|&) ?greets?|soundcheck|merch|"
                   r"fast ?lane|early entry|cabanas?)\b", re.I)
-GENRE = [("hip-hop", "hiphop"), ("rap", "hiphop"), ("dance/electronic", "electronic"), ("electronic", "electronic"),
-         ("latin", "latin"), ("regional mexican", "latin"), ("reggae", "reggae"), ("pop", "pop"), ("jazz", "jazz"),
-         ("r&b", "jazz"), ("blues", "jazz"), ("soul", "jazz"), ("rock", "indie"), ("alternative", "indie"),
-         ("metal", "indie"), ("punk", "indie"), ("indie", "indie"), ("folk", "indie"), ("country", "indie")]
+# Genres come from refresh_core.genres_for (whole-word matches on Ticketmaster's genre + sub-genre labels).
+# Dec 2026: country no longer lands in "indie", R&B goes to "hiphop" (the app's chip says "Hip-hop / R&B").
+def tm_genres(t):
+    return genres_for(t.get("genre"), t.get("sub"))
 
 # Stricter than venue_ok (which is fine for pricing, where the date and title must match too): the city's words and
 # generic words don't count, so "Ventura Music Hall" is not "Ventura Promenade" and "Gaslamp Long Beach" is not
@@ -262,7 +265,7 @@ def add_missing(data, tm, today):
             continue
         title = t["name"].strip()
         artists = ", ".join(a for a in t["artists"] if norm(a) != norm(title)) or None
-        genres = sorted({g for key, g in GENRE if key in (t["genre"] + " " + t["sub"]).lower()}) if k == "concert" else []
+        genres = tm_genres(t) if k == "concert" else []
         eid, i = f"{slug(title)}-{slug(vname, 20)}-{d}", 2
         while eid in ids:
             eid, i = f"{slug(title)}-{slug(vname, 20)}-{d}-{i}", i + 1
@@ -281,13 +284,10 @@ def add_missing(data, tm, today):
         per_venue[vname] = per_venue.get(vname, 0) + 1; added += 1
     return added
 
-def main():
-    if not KEY:
-        print("No TM_API_KEY secret yet; skipping Ticketmaster prices.")
-        return 0
-    data = json.load(open(PATH, encoding="utf-8"))
-    n_start = len(data.get("events", []))
-    tm = fetch_all()
+def run(data, tm=None):
+    """The whole Ticketmaster pass on loaded data (scripts/ingest.py calls this too). Returns the summary line."""
+    if tm is None:
+        tm = fetch_all()
     by_date = {}
     for t in tm:
         if t["date"]:
@@ -318,9 +318,10 @@ def main():
                     ev["time"], ev["timeSrc"] = c, "ticketmaster"; timed += 1
         # missing genres on a music show: fill them from Ticketmaster's own genre label (same map as added shows).
         # Never replaces genres we already have. Powers the genre chips and "Because you're into...".
-        if ev.get("kind") in ("concert", "club", "festival") and not ev.get("genres"):
-            gs = sorted({g for t in cands for key, g in GENRE if key in (t.get("genre", "") + " " + t.get("sub", "")).lower()})
-            if gs:
+        # Shows we added from Ticketmaster (src tm-auto) were tagged with the old map, so they get Ticketmaster's labels again.
+        if ev.get("kind") in ("concert", "club", "festival") and (not ev.get("genres") or ev.get("src") == "tm-auto"):
+            gs = sorted({g for t in cands for g in tm_genres(t)})
+            if gs and gs != sorted(ev.get("genres") or []):
                 ev["genres"] = gs; genred += 1
         sale0 = min((t["sale0"] for t in cands if t.get("sale0")), default=None)
         if sale0 and (not ev.get("announcedAt") or sale0 < ev["announcedAt"]):
@@ -361,8 +362,8 @@ def main():
             ev["priceSrc"] = "ticketmaster"
             if not ev.get("priceTo") or ev.get("priceTo") < new:
                 ev["priceTo"] = None
-        if "google.com/search" in (ev.get("url") or "") and live[0].get("url"):
-            ev["url"] = live[0]["url"]  # a real ticket page beats a search link
+        if live[0].get("url") and better_link(ev.get("url"), live[0]["url"]):
+            ev["url"] = live[0]["url"]  # Ticketmaster's event page beats a search link, a venue page or a resale page
         priced += 1
     # an "announced" show whose on-sale day has passed is on sale now (or sold out, which the refresh marks when listed)
     for ev in data.get("events", []):
@@ -374,6 +375,16 @@ def main():
     note = (f"Ticketmaster: {len(tm)} listings checked, {matched} matched, {priced} priced, {changed} price moves, "
             f"{cancelled} cancelled, {dated} on-sale dates fixed, {timed} missing times filled, {genred} genres filled, {added} added.")
     data["tmNote"], data["tmRun"] = note, datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return note
+
+
+def main():
+    if not KEY:
+        print("No TM_API_KEY secret yet; skipping Ticketmaster prices.")
+        return 0
+    data = json.load(open(PATH, encoding="utf-8"))
+    n_start = len(data.get("events", []))
+    note = run(data)
     n_before = len(data.get("events", []))
     s = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     assert len(json.loads(s)["events"]) == n_before and n_before >= n_start

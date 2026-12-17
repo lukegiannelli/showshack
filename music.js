@@ -14,7 +14,7 @@ const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 const N=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/&/g," and ").replace(/\+/g," and ").replace(/[^a-z0-9]+/g," ").trim();
 const NAME={soundcloud:"SoundCloud",youtube:"YouTube Music",spotify:"Spotify",apple:"Apple Music",typed:"you typed"};
 const ICON={soundcloud:"☁️",youtube:"▶️",spotify:"🟢",apple:"🍎"};
-const GNAME={electronic:"electronic",hiphop:"hip-hop",indie:"indie & rock",reggae:"reggae",latin:"latin",pop:"pop",jazz:"jazz & soul"};
+const GNAME={electronic:"electronic",hiphop:"hip-hop",indie:"indie & rock",reggae:"reggae",latin:"latin",pop:"pop",jazz:"jazz & soul",country:"country",classical:"classical"};
 const srcOf=u=>/soundcloud/i.test(u)?"soundcloud":/youtu/i.test(u)?"youtube":/apple\.com/i.test(u)?"apple":"spotify";
 // one id per playlist/profile, whatever extra bits the share link carries (?si=…, &feature=…, music. vs www.)
 const keyOf=u=>{u=String(u||"");let m;

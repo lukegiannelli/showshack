@@ -3,6 +3,27 @@
 The daily refresh routine reads this file and follows it after its main show update. Edit this file to change the extra
 jobs; the routine itself doesn't need to change.
 
+## Dec 2026 rework: these rules override the routine's own prompt (every run)
+
+Most shows now come from code, not from reading pages: `scripts/ingest.py` (GitHub Actions) reads each venue's own
+calendar feed (The Events Calendar, iCal, schema.org JSON-LD) and Ticketmaster, merges one show listed at two venues,
+labels every price, and drops past shows. This routine fills what code can't reach. So:
+
+- **Links.** A show's `url` is the show's own page: the venue's page for that show, or the ticket seller's event
+  page (Ticketmaster, AXS, DICE, Eventbrite, See Tickets, Tixr, TicketWeb, Etix...). A resale event page (Gametime,
+  Vivid Seats, StubHub, SeatGeek, TickPick) only when no primary page exists. **Never** a venue's calendar page or a
+  `/venues/` page (Gametime, Vivid Seats, Live Nation, AXS, Ticketmaster): that overrides "(3) a gametime/vividseats
+  venue page listing the show" in the URL RULE. If the only page you found is a venue page, use the Google-search
+  fallback; the Ticketmaster pass and the venue feeds replace it with the real page when they find it.
+- **Prices.** Keep `priceSrc` exact ("gametime", "vividseats", "ticketmaster", "venue"...). The site labels a
+  Gametime / Vivid Seats price as resale from it. Never write a guessed number without `"priceEst": true`.
+- **Genres.** Allowed keys: electronic | hiphop | indie | reggae | latin | pop | jazz | country | classical.
+  R&B is hiphop. Country, bluegrass and Americana are country (not indie). Orchestras, chamber music and opera are
+  classical. Only from the seller's or venue's own genre label or the act's well-known style; leave empty if unsure.
+- **Past shows.** Never add or keep a show whose last date is before today (code removes them anyway).
+- **Which venues.** The run report (`refresh-report.md` artifact of the "Refresh (code)" workflow) lists venues whose
+  calendar has a feed. Those are covered by code: skip them unless their row says "no feed found" or "unreachable".
+
 ## Runs unattended: never wait on a person (every run)
 
 Nobody is watching this run, so anything that asks for approval is effectively a "no".
