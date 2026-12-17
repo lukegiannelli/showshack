@@ -1474,7 +1474,7 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://gametime.co/troubadour-tickets/venues/troubador_la",
+   "calendar": "https://www.songkick.com/venues/16268-troubadour",
    "how": "not reached 2026-12-16: fetch blocked: HTTP 403 on two AXS URLs",
    "listed": 33,
    "recurring": 0,
@@ -1673,6 +1673,7 @@
     "comedy"
    ],
    "calendar": "https://improv.com/brea/calendar/",
+   "site": "https://improv.com/brea/",
    "how": "not reached 2026-12-16: fetch blocked: AXS venue pages HTTP 403; improv.com not in search results",
    "listed": 108,
    "recurring": 0,
@@ -2762,6 +2763,7 @@
     "theater"
    ],
    "calendar": "https://sandiegotheatres.org/calendar-list",
+   "site": "https://sandiegotheatres.org/events/",
    "how": "sandiegotheatres.org Nutcracker (Dec 17-23) and Elf (Dec 29-Jan 3) event pages, on sale, no prices",
    "listed": 70,
    "recurring": 0,
@@ -3211,6 +3213,7 @@
     "theater"
    ],
    "calendar": "https://sandiegotheatres.org/calendar-list",
+   "site": "https://sandiegotheatres.org/events/",
    "how": "sandiegotheatres.org Love Actually event page only (no prices)",
    "listed": 45,
    "recurring": 0,

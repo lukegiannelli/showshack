@@ -5,6 +5,8 @@ Three formats most venue sites already publish, tried in this order:
   1. The Events Calendar (WordPress) REST API: /wp-json/tribe/events/v1/events   (many clubs and theaters)
   2. iCal: a .ics link on the calendar page, or the WordPress "?ical=1" export
   3. schema.org Event JSON-LD in the calendar page (what Google reads for its event listings)
+Then, for pages with none of those: Squarespace event JSON, ticket-seller links with a date beside them, and (last)
+dated links to the venue's own show pages (Improv, Whisky a Go Go, Blue Note, Comedy Store, Groundlings).
 
 Each gives the show's own page, start date and time, and often the price. Nothing here guesses: a field the feed
 doesn't have stays empty.
@@ -15,7 +17,7 @@ names the project, and only the calendar URLs already listed in venue-sources.js
 The parsers (parse_tribe, parse_ics, parse_jsonld) take text and return show dicts, so tests run offline.
 """
 import html, json, re, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 LA = ZoneInfo("America/Los_Angeles")
@@ -384,6 +386,129 @@ def parse_ticket_links(page, base_url, today):
     return [s for s in out if seen.get(s["url"])]
 
 
+# ---------------------------------------------------------------- 6. dated links to the venue's own show pages
+# Venue sites built on WordPress themes (Improv, Whisky a Go Go, Blue Note), and custom sites (Comedy Store, Groundlings)
+# list each show as a link to the venue's own show page, with the date either inside the link ("Dec 16 Wed Bo Johnson
+# 8:00pm Buy Now"), in a separate link to the same page ("Dec 22" then "Christmas with Niia"), or in the line right after
+# the title link ("Wed December 16, 2026 6:00 PM"). We group links by page, take the title from the link that isn't a
+# date or a button, and the date(s) from the link text or the text that follows. A page with no date gets nothing:
+# "Fridays & Saturdays" and "Opens Dec 4th" style runs aren't guessed into nights.
+SHOW_PATH = re.compile(r"/(?:tm-event|event|events|show|shows|comic|comics|performance|performances|production|productions)"
+                       r"/[^/?#\s]{2,}", re.I)
+_MON = r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?"
+_WKD = r"(?:(?:mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)(?:day|sday|nesday|rsday|urday)?\.?,?\s+)?"
+_DATE = (_WKD + r"\b" + _MON + r"\s+(\d{1,2})(?:st|nd|rd|th)?\b"
+         r"(?:\s*[-\u2013]\s*(?:" + _MON + r"\s+)?(\d{1,2})(?:st|nd|rd|th)?\b)?(?:,?\s+(20\d\d))?")
+DATE_LEAD = re.compile(r"^\s*" + _DATE, re.I)
+DATE_ANY = re.compile(r"\b" + _DATE, re.I)
+CLOCK = re.compile(r"\b(\d{1,2})(?::(\d\d))?\s*([ap])\.?\s?m\b", re.I)
+BUTTONS = re.compile(r"\b(buy now|buy tickets?|get tickets?|find tickets?|tickets?|more info|info|details|sold out|"
+                     r"low ticket warning|on sale now)\b", re.I)
+DAYS = re.compile(r"^\s*(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?(?:\s*[-\u2013]\s*(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?)?\s*)", re.I)
+
+
+def _nights(m, today, max_days=7):
+    """a DATE_LEAD/DATE_ANY match -> ISO dates (a range like 'Dec 18-20' gives each night, at most a week)"""
+    t0 = datetime.fromisoformat(today).date()
+    mo, d = MONTHS[m.group(1).lower()[:3]], int(m.group(2))
+    mo2 = MONTHS[m.group(3).lower()[:3]] if m.group(3) else mo
+    d2 = int(m.group(4)) if m.group(4) else None
+    y = int(m.group(5)) if m.group(5) else None
+    try:
+        if y:
+            first = datetime(y, mo, d).date()
+        else:
+            first = None
+            for yy in (t0.year, t0.year + 1):
+                c = datetime(yy, mo, d).date()
+                if (c - t0).days >= -1:
+                    first = c
+                    break
+            if first is None:
+                return []
+        if d2 is None:
+            return [first.isoformat()]
+        last = datetime(first.year + (1 if mo2 < mo else 0), mo2, d2).date()
+    except ValueError:
+        return []
+    n = (last - first).days
+    if n < 0 or n > max_days:
+        return [first.isoformat()]
+    return [(first + timedelta(days=i)).isoformat() for i in range(n + 1)]
+
+
+def _clock(txt):
+    m = CLOCK.search(txt or "")
+    if not m:
+        return None
+    h, mi = int(m.group(1)), int(m.group(2) or 0)
+    if not 1 <= h <= 12 or mi > 59:
+        return None
+    return f"{h}:{mi:02d} {m.group(3).upper()}M"
+
+
+def _title_from(txt):
+    """link text minus its date, weekdays, times, '3 shows' and buttons"""
+    t = DATE_LEAD.sub("", txt, count=1)
+    t = DAYS.sub("", t)
+    t = CLOCK.sub(" ", t)
+    t = re.sub(r"\b\d+\s+shows?\b|\b(?:pst|pdt|doors:?)\b|\(\s*\)", " ", t, flags=re.I)
+    t = BUTTONS.sub(" ", t)
+    t = re.sub(r"\s+", " ", t).strip(" -|\u2013\u00b7,")
+    return t if len(t) >= 3 and re.search(r"[a-z]", t, re.I) else ""
+
+
+def parse_event_links(page, base_url, today):
+    base = urllib.parse.urlparse(base_url)
+    seg = (base.path.strip("/").split("/") + [""])[0].lower()
+    scope = seg if seg and seg not in ("calendar", "events", "event", "shows", "show", "schedule", "lineup", "tm-event") else ""
+    pages = {}   # url -> {"titles": [], "nights": {date: time}}
+    for m in re.finditer(r"<a\b[^>]*href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", page, re.S | re.I):
+        url = urllib.parse.urljoin(base_url, html.unescape(m.group(1)).strip())
+        p = urllib.parse.urlparse(url)
+        if _site(url) != _site(base_url) or not SHOW_PATH.search(p.path):
+            continue
+        if scope and (p.path.strip("/").split("/") + [""])[0].lower() != scope:
+            continue
+        url = f"{p.scheme}://{p.netloc}{p.path}" + (f"?{p.query}" if p.query else "")
+        txt = clean(m.group(2))
+        rec = pages.setdefault(url, {"titles": [], "nights": {}})
+        lead = DATE_LEAD.match(txt)
+        if lead:
+            for d in _nights(lead, today):
+                rec["nights"].setdefault(d, _clock(txt[lead.end():lead.end() + 60]))
+            t = _title_from(txt)
+            if t:
+                rec["titles"].append(t)
+            continue
+        t = _title_from(txt)
+        if not t or len(t) > 160:
+            continue
+        rec["titles"].append(t)
+        # the date line right after a title link (Whisky, Comedy Store, Groundlings)
+        after = page[m.end():m.end() + 2500]
+        # stop at the next show's link (another show page), so one show's date never lands on the next
+        for k in re.finditer(r"<a\b[^>]*href=[\"']([^\"'#]+)[\"']", after, re.I):
+            u2 = urllib.parse.urljoin(base_url, html.unescape(k.group(1)))
+            p2 = urllib.parse.urlparse(u2)
+            if _site(u2) == _site(base_url) and SHOW_PATH.search(p2.path) and p2.path.rstrip("/") != p.path.rstrip("/"):
+                after = after[:k.start()]
+                break
+        tail = clean(after)[:300]
+        dm = DATE_ANY.search(tail)
+        if dm:
+            for d in _nights(dm, today):
+                rec["nights"].setdefault(d, _clock(tail[dm.end():dm.end() + 60]))
+    out = []
+    for url, rec in pages.items():
+        if not rec["titles"] or not rec["nights"]:
+            continue
+        title = max(set(rec["titles"]), key=lambda x: (rec["titles"].count(x), len(x)))
+        for d, t in sorted(rec["nights"].items()):
+            out.append(show(title, d, t, url, via="show links"))
+    return out
+
+
 SELLER_PAGES = ("livenation.com", "dice.fm", "eventbrite.com", "axs.com", "ticketmaster.com", "songkick.com",
                 "seetickets.us", "tixr.com", "etix.com", "ticketweb.com", "comedy.tickets")
 NEVER_READ = ("google.com", "instagram.com", "facebook.com", "yelp.com", "x.com", "twitter.com", "linktr.ee",
@@ -426,6 +551,9 @@ def read_page(url, fetch, today, own_site):
     got = parse_ticket_links(page, url, today)
     if got:
         return got, "ticket links"
+    got = parse_event_links(page, url, today)
+    if got:
+        return got, "show links"
     return [], "no feed found"
 
 
@@ -454,7 +582,7 @@ def read_venue(urls, fetch, today):
     for url in urls:
         site = _site(url)
         if not url.startswith("http") or _on(site, NEVER_READ):
-            why = "not the venue's own site"
+            why = "not the venue's own site" if why == "no calendar" else why
             continue
         own = not _on(site, SELLER_PAGES)
         if own:
