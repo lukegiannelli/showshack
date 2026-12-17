@@ -56,6 +56,7 @@ below adds a real "% correct" number.
 |---|---|---|
 | Daily 5:38 AM | Daily refresh (existing) | New shows, 50 venues, extras |
 | Daily ~8 AM | Ticketmaster Action (existing) + **SeatGeek pass (new, needs free key)** | TM prices/times; SeatGeek fills missing times, prices, Google links |
+| Twice daily ~9 AM / ~5 PM | **Venue feeds Action** (`scripts/venue_feeds.py`, list in `feeds.json`) | Venues' own calendars: re-seen, times, face prices, venue links, missing shows. Which feeds read OK: `feeds-status.json` |
 | Daily 2:47 PM | **14-day accuracy pass (new scheduled task)** | 30 worst venues for the next 14 days: re-seen, times, face prices, links |
 | Mon 7:13 PM | **Weekly audit (new scheduled task)** | 25 random shows checked against official pages = true % correct; 8 beach/stargazing hours on the first Monday |
 
@@ -74,6 +75,8 @@ read every other day: ~60 venue reads a day. Today: ~15 (morning run) + 30 (afte
 3. **Week 2: venue feeds, no WebFetch.** Many venue sites publish a calendar feed (iCal, or WordPress "The Events
    Calendar" JSON). A GitHub Action can read those every few hours with no permission prompts. Start with the
    worst-venue list. This is the step that makes 95% hold without more Claude runs.
+   **Built Dec 2026:** `.github/workflows/venue-feeds.yml`. To add a venue, add it to `feeds.json`; the pull
+   request's dry run shows whether its page can be read.
 4. **Week 2: resale → face price (195 shows).** Mostly small rooms on AXS / DICE / See Tickets / Eventbrite. The
    afternoon pass already swaps them when it sees the face price. If it stalls, give that pass its own 10 minutes.
 5. **Week 3:** if still under 95%, raise the afternoon pass to 45 venues, or add a third short run. All plan usage.

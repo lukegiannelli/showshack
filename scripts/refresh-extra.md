@@ -60,6 +60,8 @@ Set by Luke, Dec 5, 2026. People use the Shack for the next two weeks, so that's
 1. Run `python3 scripts/accuracy.py --venues 25` at the start. It prints the baseline and the venues with the most
    misses in the next 14 days, worst first. **Read venue calendars in that order** before the usual rotation.
    Venues you can't reach go to the end of the line as usual ("not reached").
+   Skip a venue whose row in `feeds-status.json` says `ok: true` with today's `checked` date: the Venue feeds
+   Action already read its calendar today.
 2. For each venue read, fix what the page shows for its shows in the next 14 days:
    - `updatedAt` = today for every show still listed.
    - Missing time.

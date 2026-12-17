@@ -1,0 +1,27 @@
+{
+ "about": "Venue calendars that scripts/venue_feeds.py reads on its own (GitHub Actions, twice a day). One entry per venue site: venue (or venues, for a site that sells several rooms) is the exact venue name used in events.json; urls are tried in order until one gives upcoming shows. Start with the venues that miss the 14-day target most (python3 scripts/accuracy.py). After a run, feeds-status.json says which ones could be read; fix or drop the rest. Only a venue's or promoter's own site goes here: no ticket resellers, no aggregators, no sites whose terms forbid automated reading.",
+ "feeds": [
+  {"venue": "The Comedy Store", "kind": "comedy", "urls": ["https://thecomedystore.com/calendar/"]},
+  {"venue": "The Groundlings Theatre", "kind": "comedy", "urls": ["https://groundlings.com/shows", "https://www.groundlings.com/shows"]},
+  {"venues": ["San Diego Civic Theatre", "Balboa Theatre"], "kind": "theater", "urls": ["https://sandiegotheatres.org/calendar-list", "https://sandiegotheatres.org/events/"]},
+  {"venue": "Whisky a Go Go", "kind": "concert", "urls": ["https://whiskyagogo.com/calendar/", "https://whiskyagogo.com/"]},
+  {"venue": "The Casbah", "kind": "concert", "urls": ["https://www.casbahmusic.com/", "https://casbahmusic.com/calendar/"]},
+  {"venues": ["Segerstrom Concert Hall", "Segerstrom Hall"], "kind": "theater", "urls": ["https://www.scfta.org/events", "https://www.scfta.org/"]},
+  {"venue": "Garden Amphitheatre", "kind": "concert", "urls": ["https://gardenamp.com/", "https://www.gardenamp.com/events"]},
+  {"venue": "Brea Improv", "kind": "comedy", "urls": ["https://improv.com/brea/calendar/", "https://improv.com/brea/"]},
+  {"venue": "Ontario Improv", "kind": "comedy", "urls": ["https://improv.com/ontario/calendar/", "https://improv.com/ontario/"]},
+  {"venue": "Irvine Improv", "kind": "comedy", "urls": ["https://improv.com/irvine/calendar/", "https://improv.com/irvine/"]},
+  {"venue": "Hollywood Improv", "kind": "comedy", "urls": ["https://improv.com/hollywood/calendar/", "https://improv.com/hollywood/"]},
+  {"venue": "The American Comedy Co.", "kind": "comedy", "urls": ["https://americancomedyco.com/", "https://americancomedyco.com/calendar/"]},
+  {"venue": "Pappy & Harriet's", "kind": "concert", "urls": ["https://pappyandharriets.com/events/", "https://www.pappyandharriets.com/"]},
+  {"venue": "Largo at the Coronet", "kind": "comedy", "urls": ["https://largo-la.com/", "https://www.largo-la.com/"]},
+  {"venue": "Moroccan Lounge", "kind": "concert", "urls": ["https://www.themoroccan.com/", "https://www.themoroccan.com/calendar"]},
+  {"venue": "Troubadour", "kind": "concert", "urls": ["https://troubadour.com/", "https://www.troubadour.com/calendar"]},
+  {"venue": "Exchange LA", "kind": "club", "urls": ["https://exchangela.com/", "https://exchangela.com/events/"]},
+  {"venue": "Music Box", "kind": "concert", "urls": ["https://www.musicboxsd.com/", "https://www.musicboxsd.com/calendar"]},
+  {"venue": "Belly Up Tavern", "kind": "concert", "urls": ["https://bellyup.com/", "https://bellyup.com/calendar/"]},
+  {"venue": "Blue Note Los Angeles", "kind": "concert", "urls": ["https://www.bluenotejazz.com/la/", "https://www.bluenotejazz.com/losangeles/shows/"]},
+  {"venue": "The Mayan", "kind": "club", "urls": ["https://clubmayan.com/", "https://www.clubmayan.com/"]},
+  {"venue": "Echoplex", "kind": "concert", "urls": ["https://www.theecho.com/", "https://www.theecho.com/calendar"]}
+ ]
+}

@@ -24,7 +24,7 @@ Every Claude session in this repo reads this file first. These are the standing 
 - Syntax-check JS you touched: `node -e "new Function(require('fs').readFileSync('app.js','utf8'))"`.
 - Screenshots: Playwright with `page.route('http://shack.test/**', ...)` serving files from the repo (no local
   server needed). Set `localStorage['shack-new']` to skip the What's new sheet when testing returning users.
-- `events.json`, `fresh.json`, `venue-sources.json` are written by the daily refresh and GitHub Actions; don't
+- `events.json`, `fresh.json`, `venue-sources.json`, `feeds-status.json` are written by the daily refresh and GitHub Actions; don't
   hand-edit them in UI work.
 - The daily refresh routine follows `scripts/refresh-extra.md`. Unattended runs can't answer permission prompts:
   WebFetch only URLs that came from WebSearch results in the same agent.
