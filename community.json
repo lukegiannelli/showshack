@@ -647,7 +647,7 @@
    "kind": "market",
    "venue": "Irvine Regional Park",
    "addr": "1 Irvine Park Rd",
-   "city": "Orange",
+   "city": "Orange County",
    "recurrence": {
     "freq": "weekly",
     "weekday": 2,
