@@ -1,0 +1,35 @@
+name: Refresh (code)
+# The daily refresh as code (scripts/ingest.py: venue feeds + Ticketmaster + clean-up).
+# For now this only does a DRY RUN: it changes nothing, commits nothing, and uploads refresh-report.md.
+# It runs on pull requests that touch the refresh and by hand (Actions tab -> Run workflow).
+# To make it the real daily refresh later: add a schedule, give it contents: write, and drop --dry-run
+# (same fetch/reset/redo/push loop as tm-prices.yml). That step waits for Luke's yes.
+on:
+  pull_request:
+    paths: [scripts/ingest.py, scripts/feeds.py, scripts/refresh_core.py, scripts/tm_prices.py, tests/test_refresh.py, .github/workflows/refresh.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TZ: America/Los_Angeles
+      TM_API_KEY: ${{ secrets.TM_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Unit tests (offline)
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Dry run (reads venue feeds and Ticketmaster, writes nothing)
+        run: |
+          cp events.json /tmp/events.json
+          python3 scripts/ingest.py /tmp/events.json --dry-run --report refresh-report.md
+          cat refresh-report.md
+          cat refresh-report.md >> "$GITHUB_STEP_SUMMARY"
+          git diff --exit-code events.json venue-sources.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: refresh-report, path: refresh-report.md, if-no-files-found: ignore }
