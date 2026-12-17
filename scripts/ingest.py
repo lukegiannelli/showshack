@@ -17,7 +17,7 @@ Stages, in order:
 Usage:
   python3 scripts/ingest.py events.json                       # full run, writes events.json
   python3 scripts/ingest.py events.json --dry-run --report r.md   # changes nothing, writes a report
-  flags: --no-feeds --no-tm --today YYYY-MM-DD --venues N (first N venues, for a quick test) --sources venue-sources.json
+  flags: --add (also add shows the feeds list that we don't; off by default) --no-feeds --no-tm --today YYYY-MM-DD --venues N (first N venues, for a quick test) --sources venue-sources.json
 
 What stays with the Claude routine (scripts/refresh-extra.md): venues with no feed, Instagram-only spots, and the
 community kinds (open mics, sound baths, volunteer days, drum circles). The report lists which venues have no feed.
@@ -77,7 +77,7 @@ def read_all_feeds(venues, today, log):
     return res
 
 
-def apply_feed(data, reg, v, shows, today, stats, counters):
+def apply_feed(data, reg, v, shows, today, stats, counters, add=False):
     evs = data["events"]
     last = (date.fromisoformat(today) + timedelta(days=HORIZON_DAYS)).isoformat()
     r = reg.get(v["name"]) or {}
@@ -118,6 +118,11 @@ def apply_feed(data, reg, v, shows, today, stats, counters):
             continue
         kind = s["kind"] or (r.get("kinds")[0] if len(r.get("kinds") or []) == 1 else None)
         if not kind or not s["url"] or rc.link_rank(s["url"], r.get("calendar")) < 3:
+            continue
+        if not add:   # first dry run (Dec 2026) found most "missing" shows on district and city calendars were art
+            # walks, classes and markets, so adding is off until a person turns it on per venue (--add)
+            counters.setdefault("would_add", []).append(f"{v['name']} · {s['start']} · {s['title'][:60]}")
+            st["added_off"] = st.get("added_off", 0) + 1
             continue
         eid = rc.new_id(s["title"], v["name"], s["start"], ids)
         ids.add(eid)
@@ -197,6 +202,9 @@ def write_report(path, rep):
           "| venue | how | shows | matched | links | added | secs |", "|---|---|---|---|---|---|---|"]
     for row in sorted(rep["feed_rows"], key=lambda x: (-x[2], x[0])):
         L.append("| " + " | ".join(str(x) for x in row) + " |")
+    if rep.get("would_add"):
+        L += ["", f"## Shows the feeds list that we don't ({len(rep['would_add'])}, not added: adding is off)", ""]
+        L += [f"- {x}" for x in rep["would_add"][:80]]
     L += ["", "## Clean-up", ""]
     for k, n in sorted(rep["fixes"].items()):
         L.append(f"- {k}: {n}")
@@ -223,6 +231,7 @@ def main(argv=None):
     ap.add_argument("--no-tm", action="store_true")
     ap.add_argument("--today")
     ap.add_argument("--venues", type=int, default=0)
+    ap.add_argument("--add", action="store_true", help="also add shows the feeds list that we don't (off by default)")
     a = ap.parse_args(argv)
 
     today = a.today or la_today().isoformat()
@@ -240,9 +249,11 @@ def main(argv=None):
         counters = {"ids": {e.get("id") for e in data["events"]}, "added": 0}
         for v, shows, how, secs in read_all_feeds(venues, today, rep["errors"]):
             rep["feed_tried"] += 1
-            st = apply_feed(data, reg, v, shows, today, rep["feed_stats"], counters) if shows else {}
+            st = apply_feed(data, reg, v, shows, today, rep["feed_stats"], counters, a.add) if shows else {}
             rep["feed_ok"] += bool(shows)
-            rep["feed_rows"].append((v["name"], how, st.get("read", 0), st.get("matched", 0), st.get("links", 0), st.get("added", 0), secs))
+            rep["feed_rows"].append((v["name"], how, st.get("read", 0), st.get("matched", 0), st.get("links", 0),
+                                     st.get("added", 0) or (f"({st['added_off']} off)" if st.get("added_off") else 0), secs))
+        rep["would_add"] = counters.get("would_add", [])
 
     if not a.no_tm and os.environ.get("TM_API_KEY", "").strip():
         tm = tm_mod()

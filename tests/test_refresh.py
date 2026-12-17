@@ -216,7 +216,7 @@ class Apply(unittest.TestCase):
                  feeds.show("VIP Parking Pass", "2027-02-12", None, "https://bellyup.com/events/parking"),
                  feeds.show("No Link", "2027-02-13", None, None)]
         stats, counters = {}, {"ids": {"e9"}, "added": 0}
-        st = ingest.apply_feed(data, reg, src["venues"][0], shows, "2026-12-16", stats, counters)
+        st = ingest.apply_feed(data, reg, src["venues"][0], shows, "2026-12-16", stats, counters, add=True)
         e = data["events"][0]
         self.assertEqual((e["url"], e["time"], e["timeSrc"], e["priceFrom"], e["priceTo"], e["priceSrc"], e["genres"]),
                          ("https://bellyup.com/events/eddie-9v", "8:00 PM", "venue", 25, 30, "venue", ["jazz"]))
@@ -224,6 +224,15 @@ class Apply(unittest.TestCase):
         new = data["events"][1]
         self.assertEqual((new["id"], new["venue"], new["city"], new["lat"], new["src"], new["priceFrom"]),
                          ("new-band-but-2027-02-11", "Belly Up Tavern", "Solana Beach", 33.0, "venue-feed", 18))
+
+    def test_adding_is_off_by_default(self):
+        data = {"events": []}
+        src = {"venues": [{"name": "Belly Up Tavern", "city": "Solana Beach", "calendar": "https://bellyup.com/", "kinds": ["concert"]}]}
+        counters = {"ids": set(), "added": 0}
+        ingest.apply_feed(data, rc.Registry(src, []), src["venues"][0],
+                          [feeds.show("New Band", "2027-02-11", "9:00 PM", "https://bellyup.com/events/new-band")], "2026-12-16", {}, counters)
+        self.assertEqual(data["events"], [])
+        self.assertEqual(counters["would_add"], ["Belly Up Tavern · 2027-02-11 · New Band"])
 
     def test_clean_up(self):
         data = {"events": [ev(id="p", start="2026-01-01", priceFrom=30, priceSrc="gametime"),
