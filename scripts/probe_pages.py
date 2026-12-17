@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import feeds
 LOG = []
 f = feeds.Fetcher(log=LOG)
-for u in ["https://www.laphil.com/api/event-instances.json?depth=3&limit=50", "https://www.hollywoodbowl.com/api/event-instances.json?depth=3&limit=50"]:
+for u in ["https://www.laphil.com/api/event-instances.json?depth=1&limit=100", "https://www.hollywoodbowl.com/api/event-instances.json?depth=1&limit=100"]:
     print("\n=====", u, f.allowed(u))
     d = json.loads(f.get(u, accept="application/json") or "{}")
     docs = d.get("docs", [])
