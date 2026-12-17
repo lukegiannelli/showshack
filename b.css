@@ -932,3 +932,8 @@ html.b-you .wrap{display:none}
 html.ui-b .bfc .bfb-acts{row-gap:6px}
 html.ui-b .bfc .bfb-foot>*{margin-block:-4px}
 }
+
+/* owner panel: venue health + contact book (owner-venues.js) */
+.bvc>summary{cursor:pointer;list-style:none}.bvc>summary::-webkit-details-marker{display:none}.bvc>summary .badm-h{display:inline}.bvc>summary::after{content:" ▾";color:var(--muted)}.bvc[open]>summary::after{content:" ▴"}
+.bvc-q{width:100%;box-sizing:border-box;margin:4px 0 8px;padding:8px 10px;border-radius:10px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;font:inherit}
+.bvc-s{max-width:9.5em;font:inherit;font-size:12px}.bvc-add{margin:8px 0}.bvc-add>summary{cursor:pointer;font-size:13px;color:var(--accent)}

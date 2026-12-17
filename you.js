@@ -308,6 +308,7 @@ function admHTML(owner){if(!admin)return owner?`<p class="bset-p">You opened own
     ${errsHTML()}
     ${qualHTML()}
     ${credHTML()}
+    ${window.SHACK_OWNERV?SHACK_OWNERV.html():""}
     ${dealsHTML()}`;}
 /* ===== owner: food & afters deals (a code a restaurant gave you, a happy hour you saw). Shows on that spot's card for everyone. ===== */
 let DEALS=null,dealMsg="";
