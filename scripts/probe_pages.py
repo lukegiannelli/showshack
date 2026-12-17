@@ -15,10 +15,15 @@ URLS = [
     "https://www.hondacenter.com/events/",
 ]
 os.makedirs("probe", exist_ok=True)
-f = feeds.Fetcher(log=print)
+LOG = []
+f = feeds.Fetcher(log=LOG)
 for i, u in enumerate(URLS):
     print("==", u, "allowed" if f.allowed(u) else "ROBOTS DISALLOW")
-    t = f.get(u, accept="text/html")
+    try:
+        t = f.get(u, accept="text/html")
+    except Exception as e:
+        t = None; print("   error", e)
     print("   ", len(t or ""), "chars")
     if t:
         open(f"probe/{i:02d}-{re.sub(r'[^a-z0-9]+','_',u.lower())[:60]}.html", "w").write(t)
+print("\n".join(LOG))
