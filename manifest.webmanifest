@@ -24,20 +24,32 @@
       "src": "apple-touch-icon.png?v=2",
       "sizes": "180x180",
       "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "id": "./",
   "screenshots": [
     {
       "src": "shots/home.jpg",
-      "sizes": "828x1792",
+      "sizes": "500x992",
       "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "The Show Shack"
     },
     {
       "src": "shots/list.jpg",
-      "sizes": "828x1792",
+      "sizes": "500x992",
       "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "Shows with prices, drive times and night cost"
