@@ -52,6 +52,24 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
       ok(`No script errors on Home at ${vp.width}px`, !p._errs.length, p._errs.join(" | "));
       await p.context().close();
     }
+    // 1b. Trust: every card says where it came from; no ticket button unless the link is the show's own page;
+    //     "Link broken?" sends a report with no sign-in (report_listing)
+    { let sent = null;
+      const p = await page(br, { init: returning, rpc: (fn, body) => { if (fn === "report_listing") { sent = body; return { status: 204 }; } } });
+      const r = await p.evaluate(() => {
+        const evs = state.events.filter(e => !e.recurrence);
+        const good = evs.find(e => tixUrl(e)), venueOnly = evs.find(e => linkKind(e.url) === "venue" && !tixUrl(e));
+        const box = document.createElement("div"); box.id = "trustTest"; box.innerHTML = cardHtml(good); document.body.append(box);
+        return { good: box.textContent, gate: !!box.querySelector("[data-badlink]"),
+          venue: venueOnly ? cardHtml(venueOnly) : "", seller: tixUrl({ url: "https://www.gametime.co/venues/the-observatory" }) };
+      });
+      ok("Cards say where a show came from", /From /.test(r.good), r.good.slice(0, 200));
+      ok("A venue page never becomes a ticket button", r.seller === null && (!r.venue || /No confirmed ticket link/.test(r.venue)));
+      ok("Cards with a ticket link have Link broken?", r.gate);
+      await p.click("#trustTest [data-badlink]"); await p.waitForTimeout(800);
+      ok("Link broken? sends a report without signing in", !!sent && sent.p_kind === "wrong" && /^[a-z0-9]{12,40}$/.test(sent.p_device || ""), JSON.stringify(sent));
+      ok("No script errors with the trust line", !p._errs.length, p._errs.join(" | "));
+      await p.context().close(); }
     // 2. Welcome walkthrough: first visit only, fills Plan a night, never over a shared link
     { const p = await page(br);
       ok("Walkthrough opens on a first visit", !!(await p.$("dialog.ob[open]")));
