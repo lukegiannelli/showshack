@@ -28,14 +28,14 @@ function need(e){const pi=priceInfo(e);
   if(pi.cancel)return "cancel";if(pi.sold)return "sold";
   if(typeof tixWord==="function"&&tixWord(e,pi)!=="Tickets")return "none";   // free, donation, open mic, sign-up: nothing to buy
   if(e.onSaleAt&&e.onSaleAt>today()&&e.status==="announced")return "soon";
-  return safeUrl(e.url)?"buy":"none";}
+  return tixUrl(e)?"buy":"none";}
 const stateOf=e=>has(skey(e))?"got":need(e);
 
 // everything you've starred or put in a night, still ahead of you
 function items(){const t=today(),seen=new Set(),out=[];
   const add=(it)=>{if(seen.has(it.key))return;seen.add(it.key);out.push(it);};
   const fromEv=(e,src)=>{if(!e.start||(e.end||e.start)<t||e.recurrence)return;const st=stateOf(e);if(st==="none")return;
-    add({key:skey(e),e,title:e.title,where:[e.venue,e.city].filter(Boolean).join(" · "),date:e.start<t?t:e.start,url:safeUrl(e.url),st,on:e.onSaleAt,src,price:priceInfo(e)});};
+    add({key:skey(e),e,title:e.title,where:[e.venue,e.city].filter(Boolean).join(" · "),date:e.start<t?t:e.start,url:tixUrl(e),st,on:e.onSaleAt,src,price:priceInfo(e)});};
   const evs=allEv();
   if(typeof state!=="undefined")evs.forEach(e=>{if(state.stars.has(skey(e)))fromEv(e,"star");});
   const nights=window.NIGHT&&NIGHT.allNights?NIGHT.allNights():[];
@@ -76,13 +76,13 @@ function sync(k){document.querySelectorAll("[data-tixgot]").forEach(b=>{if(b.dat
   clearTimeout(sync.t);sync.t=setTimeout(redraw,700);}   // let the tap land before the list re-sorts
 
 // for the night builder / Night Card: one strip under a show stop
-function stopHTML(s,d){const k=stopKey(s,d),e=evOfStop(s),on=has(k),st=e?need(e):"buy",u=safeUrl(s.u||(e&&e.url)||"");
+function stopHTML(s,d){const k=stopKey(s,d),e=evOfStop(s),on=has(k),st=e?need(e):"buy",u=safeUrl(s.u||(e&&tixUrl(e))||"");
   if(st==="none")return "";   // everything renders; CSS hides the buy bits once it's marked "got", so un-marking brings them back
   const lead=st==="soon"?`<span class="tx-pill soon">On sale ${esc(fmtDay(e.onSaleAt))}</span>`:st==="sold"?`<span class="tx-pill sold">Sold out</span>`:st==="cancel"?`<span class="tx-pill sold">Cancelled</span>`:`<span class="tx-pill buy">Need tickets</span>`;
   return `<div class="bn-tix${on?" got":""}">${lead}${u?buyBtn(k,u,st==="soon"?"Ticket page":st==="sold"?"Resale":"Buy"):""}${st==="soon"?`<button type="button" class="tx-cal" data-tixcal="${esc(k)}">⏰ Remind me</button>`:""}${gotBtn(k,on)}</div>`;}
 
 // "on sale" reminder: 9:50 AM on the on-sale day (most on-sales start at 10), with the ticket link. Shared calendar (SH.cal in core.js).
-function cal(k){const e=allEv().find(x=>skey(x)===k);if(!e||!e.onSaleAt)return;const u=safeUrl(e.url)||"";
+function cal(k){const e=allEv().find(x=>skey(x)===k);if(!e||!e.onSaleAt)return;const u=tixUrl(e)||"";
   SH.cal.add({uid:"onsale-"+e.id,title:"🎟 Tickets on sale: "+e.title,date:e.onSaleAt,min:9*60+50,dur:25,alarm:10,location:[e.venue,e.city].filter(Boolean).join(", "),url:u,
     desc:`${e.title} at ${e.venue} on ${fmtDay(e.start)}.\nOn-sale time isn't listed; 10 AM is most common, so check the page.`});}
 // the show itself → your calendar (Your tickets rows)

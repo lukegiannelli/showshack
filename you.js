@@ -222,14 +222,21 @@ function insHTML(){if(typeof state==="undefined"||!(state.events||[]).length)ret
 document.addEventListener("click",ev=>{if(!ev.target.closest("[data-yins]"))return;ev.preventDefault();ev.stopPropagation();const y=$("bYou");if(y)dlgClose(y);
   const b=document.querySelector("#bSet [data-sins]");if(b)b.click();},true);
 
-/* ===== "Something wrong with this listing?" on an opened show card: pick what, add a note, send. Lands in Owner → Review
-   (missing_reports, kind 'wrong'). Needs sign-in, like missing-show reports (10 a day each). ===== */
+/* ===== "Something wrong with this listing?" on an opened show card: pick what, add a note, send. And "Link broken?"
+   on every card: one tap, sent at once. Both land in Owner → Review (missing_reports, kind 'wrong') through the
+   database function report_listing, so no sign-in is needed. Signed out, a random code that changes every day goes
+   with the report (only to cap it at 5 a day per phone); signed in, the usual 10 a day. ===== */
+function repDevice(){const day=new Date().toLocaleDateString("en-CA");let o={};try{o=JSON.parse(localStorage.getItem("shack-rep")||"{}");}catch(e){}
+  if(o.d!==day||!/^[a-z0-9]{20}$/.test(o.id||"")){const a=new Uint8Array(20);crypto.getRandomValues(a);o={d:day,id:[...a].map(x=>"abcdefghijklmnopqrstuvwxyz0123456789"[x%36]).join("")};try{localStorage.setItem("shack-rep",JSON.stringify(o));}catch(e){}}
+  return o.id;}
+async function sendReport(kind,what,link,showId){const args={p_kind:kind,p_what:what,p_link:link||null,p_show_id:showId||null,p_device:repDevice()};
+  if(C.user){const sb=await C.client();const {error}=await sb.rpc("report_listing",args);if(error)throw error;return;}
+  await SH.rpc("report_listing",args);}
 const WRONG=[["time","Wrong time or date"],["cancel","Cancelled or postponed"],["price","Wrong price or link"],["place","Wrong venue"],["other","Something else"]];
 function wrongEv(b){const id=b.dataset.wrong,e=[...(state.events||[]),...(state.picks||[])].find(x=>hid(x)===id);return e?{...e,start:b.dataset.nd||e.start}:null;}
 document.addEventListener("click",async ev=>{
   const b=ev.target.closest("[data-wrong]");
   if(b){ev.preventDefault();ev.stopPropagation();
-    if(!C.user){say("Sign in on the You tab to send a fix (it's free, just your email)","Sign in",()=>openYou("signin"));return;}
     const box=document.createElement("form");box.className="wrongf";box.dataset.wrongForm=b.dataset.wrong;box.dataset.nd=b.dataset.nd||"";
     box.innerHTML=`<p>What's wrong?</p><div class="wrong-ch">${WRONG.map(([k,t],i)=>`<label><input type="radio" name="r" value="${k}"${i?"":" checked"}> ${t}</label>`).join("")}</div>
       <input name="n" maxlength="160" placeholder="What's right, if you know (optional)" aria-label="What's right" autocomplete="off">
@@ -242,9 +249,15 @@ document.addEventListener("submit",async ev=>{const f=ev.target.closest("[data-w
   const r=(f.querySelector("input[name=r]:checked")||{}).value||"other",why=(WRONG.find(w=>w[0]===r)||WRONG[4])[1],note=f.n.value.trim();
   const what=`[${why}] ${e.title} · ${[e.venue,e.city].filter(Boolean).join(", ")}${e.start?" · "+e.start:""}${note?" — "+note:""}`.slice(0,300);
   const btn=f.querySelector("button[type=submit]");btn.disabled=true;
-  try{const sb=await C.client();const {error}=await sb.from("missing_reports").insert({user_id:C.user.id,what,link:(typeof safeUrl==="function"&&safeUrl(e.url))||null,kind:"wrong",show_id:String(e.id).slice(0,120)});
-    if(error)throw error;f.outerHTML=`<p class="wrongf-ok">Thanks, sent ✓ We'll check it.</p>`;}
-  catch(err){btn.disabled=false;say(/cap/.test(String(err&&err.message))?"That's 10 reports today. Thanks! Try again tomorrow.":"Couldn't send that. Try again.");}},true);
+  try{await sendReport("wrong",what,(typeof safeUrl==="function"&&safeUrl(e.url))||null,String(e.id).slice(0,120));f.outerHTML=`<p class="wrongf-ok">Thanks, sent ✓ We'll check it.</p>`;}
+  catch(err){btn.disabled=false;say(/cap|busy/.test(String(err&&err.message))?"That's the limit for today. Thanks! Try again tomorrow.":"Couldn't send that. Try again.");}},true);
+// "Link broken?": one tap, no form
+document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-badlink]");if(!b)return;ev.preventDefault();ev.stopPropagation();if(b.disabled)return;
+  const e=wrongEv({dataset:{wrong:b.dataset.badlink,nd:""}});if(!e){say("Couldn't find that show");return;}
+  b.disabled=true;b.textContent="Sending…";
+  const what=`[Bad ticket link] ${e.title} · ${[e.venue,e.city].filter(Boolean).join(", ")}${e.start?" · "+e.start:""}`.slice(0,300);
+  try{await sendReport("wrong",what,(typeof safeUrl==="function"&&safeUrl(e.url))||null,String(e.id).slice(0,120));b.textContent="Thanks, we'll check it ✓";}
+  catch(err){b.disabled=false;b.textContent="Link broken?";say(/cap|busy/.test(String(err&&err.message))?"That's the limit for today. Thanks!":"Couldn't send that. Try again.");}},true);
 
 /* ===== owner: show hunters (supabase/show-hunters.sql). Only people on this list can add shows. ===== */
 let HUNTERS=null,huntMsg="";
