@@ -281,7 +281,20 @@ def read_feed(url, today):
         st2, t2, _ = fetch(ics)
         if st2 == "ok" and t2.lstrip().startswith("BEGIN:VCALENDAR"):
             return "ical (linked)", from_ics(t2), None
-    return None, [], "no calendar data on page"
+    return None, [], "no calendar data on page" + page_hint(text, final)
+
+
+# Ticketing / site platforms whose marks on a page say where the calendar really comes from. Only used to explain a
+# page that couldn't be read, so feeds.json can be pointed at the right URL; nothing is read from these.
+PLATFORMS = ("etix", "ticketweb", "seetickets", "axs.com", "dice.fm", "tixr", "eventbrite", "ticketmaster", "prekindle",
+             "showclix", "venuepilot", "rockhouse", "squarespace", "wix.com", "webflow", "shopify", "__next_data__",
+             "elfsight", "songkick", "bandsintown", "ld+json", "tribe-events", "wp-content")
+
+
+def page_hint(text, final):
+    low = text.lower()
+    seen = [k for k in PLATFORMS if k in low]
+    return f" ({len(text) // 1000} KB at {final}; marks: {', '.join(seen) or 'none'})"
 
 
 # ---------- matching and changes ----------
