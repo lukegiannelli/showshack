@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Fill lat/lon for pool.json places from OpenStreetMap Nominatim (runs in GitHub Actions).
+"""Fill lat/lon for pool.json places (and events.json / community.json entries seeded with an "addr") from OpenStreetMap
+Nominatim (runs in GitHub Actions).
 Only touches places without coordinates. Rejects any hit whose city doesn't match. 1 request/second per Nominatim policy."""
 import json, re, sys, time, urllib.parse, urllib.request
 PATHS = sys.argv[1:] or ["pool.json"]
@@ -81,7 +82,9 @@ def run(PATH):
     if "events" in data:          # "a" was only a temporary alias of addr on events; pool places keep theirs
         for e in items:
             e.pop("a", None)
-    if "events" in data:
+    if PATH.endswith("community.json"):   # weekly markets: hand-kept file, keep its readable layout
+        txt = json.dumps(data, ensure_ascii=False, indent=1)
+    elif "events" in data:
         txt = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     else:
         txt = json.dumps(data, ensure_ascii=False, indent=0)

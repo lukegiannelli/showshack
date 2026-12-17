@@ -1,11 +1,11 @@
 name: Geocode pool halls
-# Fills lat/lon in pool.json and in events.json entries seeded with an "addr", from OpenStreetMap (Nominatim).
+# Fills lat/lon in pool.json and in events.json / community.json entries seeded with an "addr", from OpenStreetMap (Nominatim).
 # Run by hand, by the daily refresh, or when pool.json changes.
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [pool.json, afters.json, events.json]   # events.json: pins for shows seeded with an "addr" (does nothing when there are none)
+    paths: [pool.json, afters.json, events.json, community.json]   # events.json: pins for shows seeded with an "addr" (does nothing when there are none)
 permissions:
   contents: write
 jobs:
@@ -26,9 +26,9 @@ jobs:
           # latest main, redo our small edit, push; if someone pushed meanwhile, start over.
           for i in 1 2 3 4; do
             git fetch -q origin main && git reset -q --hard origin/main
-            python3 scripts/geocode_pool.py pool.json events.json afters.json
-            git diff --quiet pool.json events.json afters.json && { echo "Nothing new."; exit 0; }
-            git add pool.json events.json afters.json
+            python3 scripts/geocode_pool.py pool.json events.json afters.json community.json
+            git diff --quiet pool.json events.json afters.json community.json && { echo "Nothing new."; exit 0; }
+            git add pool.json events.json afters.json community.json
             git commit -q -m "Coordinates from OpenStreetMap (pool halls / seeded events)"
             git push origin HEAD:main && exit 0
             sleep 10

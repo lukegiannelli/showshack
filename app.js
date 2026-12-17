@@ -1249,7 +1249,7 @@ function tidyShows(evs){const AXS=/^(https?:\/\/(www\.)?axs\.com)\/[a-z]{2}\/(ev
     if(!keep)return;drop.add(w);try{if(state.stars.has(skey(w))&&!state.stars.has(skey(keep)))state.stars.add(skey(keep));}catch(e){}});});
   return drop.size?evs.filter(e=>!drop.has(e)):evs;}
 function withComm(evs){return tidyShows(evs.filter(e=>!e._cx)).map(e=>e.kind==="art"&&MKT_RE.test(e.title||"")?{...e,kind:"market"}:e).concat(COMMX.filter(c=>!evs.some(e=>!e._cx&&e.title===c.title)));}
-fetch("community.json?v=5").then(r=>r.ok?r.json():{}).then(j=>{j=j||{};window.SHACK_SEASONAL=Array.isArray(j.seasonal)?j.seasonal:[];
+fetch("community.json?v=6").then(r=>r.ok?r.json():{}).then(j=>{j=j||{};window.SHACK_SEASONAL=Array.isArray(j.seasonal)?j.seasonal:[];
   COMMX=(j.events||[]).filter(e=>e.title&&e.recurrence&&typeof e.lat==="number").map(e=>({...e,_cx:1}));
   if(state.loaded&&state.events.length){state.events=withComm(state.events);render();}}).catch(()=>{});
 let fileLoaded=false;
