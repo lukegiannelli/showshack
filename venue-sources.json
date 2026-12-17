@@ -266,7 +266,7 @@
     "comedy"
    ],
    "calendar": "https://comedy.tickets/venue/ontario-improv/",
-   "how": "comedy.tickets venue page (first 20 of 75 shows, to Jan 22). Nothing listed Dec 24-Jan 5, so Cousin Tiera 12-27, Aries Spears 12-30..1-2 and Whitney Cummings 12-31..1-2 not confirmed there (TM-only?).",
+   "how": "livenation.com Marlon Wayans page (Dec 18 7:30 PM; no prices)",
    "listed": 111,
    "recurring": 0,
    "lastChecked": "2026-12-17",
@@ -404,7 +404,7 @@
     "concert"
    ],
    "calendar": "https://www.axs.com/venues/128382",
-   "how": "WebSearch then AXS venue page (page 1 of 5, 10 shows, no prices) worked",
+   "how": "not reached 2026-12-17: fetch blocked: HTTP 403 on AXS venue page (two variants)",
    "listed": 42,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -567,7 +567,7 @@
     "theater"
    ],
    "calendar": "https://www.axs.com/uk/venues/101242",
-   "how": "WebSearch then AXS venue page (uk mirror, page 1 of 15) worked; no prices; Disney On Ice all 8 shows match",
+   "how": "not reached 2026-12-17: fetch blocked: two AXS event pages HTTP 403",
    "listed": 24,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -582,7 +582,7 @@
     "theater"
    ],
    "calendar": "https://ticketmaster.com/dolby-theatre-tickets-hollywood/venue/74167?page=1",
-   "how": "WebSearch then TM venue page 2 of 3 (stored copy 2026-12-13, no prices); pages 1 and 3 not seen so Nutcracker/Jan shows unverified",
+   "how": "dolbytheatre.com Nutcracker event page with venue calendar (date ranges, no times/prices)",
    "listed": 36,
    "recurring": 0,
    "lastChecked": "2026-12-17",
@@ -610,7 +610,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/echoplex-billets-los-angeles/venue/74535",
-   "how": "WebSearch then TM venue pages 1 and 2 (stored copies 2026-12-16, no prices)",
+   "how": "livenation.com Echo 25 and Dub Club event pages (no prices)",
    "listed": 36,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -623,7 +623,7 @@
     "concert"
    ],
    "calendar": "https://www.axs.com/uk/venues/100908",
-   "how": "WebSearch then AXS venue page (uk mirror, page 1 of 4) worked; no prices",
+   "how": "not reached 2026-12-17: fetch blocked: HTTP 403 on two AXS URLs",
    "listed": 25,
    "recurring": 0,
    "lastChecked": "2026-12-17",
@@ -800,7 +800,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/hollywood-palladium-boletos-hollywood/venue/73794?page=1",
-   "how": "TM venue page (boletos URL from search) loads 25 events with URLs, no prices; AXS /sg/venues/100984 also loads (10 events)",
+   "how": "not reached 2026-12-17: fetch blocked: Ticketmaster venue page 403; etickets.com is resale",
    "listed": 41,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -869,7 +869,7 @@
     "concert"
    ],
    "calendar": "https://largo-la.com (official calendar page, found via search; no times/prices shown)",
-   "how": "axs.com/au venue page failed (client_error); a largo-la.com result URL from search loaded: 5 shows with dates and See Tickets links, no times/prices",
+   "how": "largo-la.com Just Announced page (official; Jan-Feb only, nothing Dec 17-31)",
    "listed": 22,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -962,7 +962,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-moroccan-lounge-tickets-los-angeles/venue/74796?page=1",
-   "how": "WebSearch then TM venue page (stored copy dated 2026-12-16, no prices; page 1 skips Jan 2027 so other pages not seen)",
+   "how": "not reached 2026-12-17: fetch blocked: Ticketmaster venue page 403; livenation page 2 starts Apr 2027",
    "listed": 50,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -1056,7 +1056,7 @@
     "concert"
    ],
    "calendar": "https://www.axs.com/venues/101406",
-   "how": "WebSearch then AXS venue page worked (4 events); no prices",
+   "how": "not reached 2026-12-17: fetch blocked: AXS event page 403; others resale/aggregator",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -1095,7 +1095,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-regent-theater-boletos-los-angeles/venue/74649",
-   "how": "Ticketmaster venue page 1 of 5 via search (dates/times/URLs, no prices). Pages 2-5 not read.",
+   "how": "livenation.com Regent venue events page (Dec 17-31, no prices)",
    "listed": 40,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -1202,7 +1202,7 @@
     "club"
    ],
    "calendar": "https://www.vividseats.com/sound-nightclub-tickets/venue/12885",
-   "how": "vividseats page fetched is a stale copy (Oct 30; shows only Nov 12-Dec 18, no prices); ticketfairy stale (2022); official soundnightclub.com not in search results",
+   "how": "not reached 2026-12-17: not reached: only resale/aggregator/ticketfairy pages",
    "listed": 6,
    "recurring": 0,
    "lastChecked": "2026-12-17",
@@ -1217,7 +1217,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/teragram-ballroom-tickets-los-angeles/venue/74663?page=1",
-   "how": "WebSearch then WebFetch Ticketmaster venue page 1 (22 of 46 events, times+URLs, no prices); page 2 not read",
+   "how": "teragramballroom.com/calendar (venue site; 3 shows Dec 17-31, no prices)",
    "listed": 44,
    "recurring": 0,
    "lastChecked": "2026-12-17",
@@ -1257,7 +1257,7 @@
     "comedy"
    ],
    "calendar": "https://comedy.tickets/venue/the-original-room-at-the-comedy-store/",
-   "how": "official thecomedystore.com not surfaced by search; used comedy.tickets pages for Original/Main/Belly rooms (found via WebSearch, all fetched OK). Main Room page was a stored copy (retrieved 2026-11-17), so I only used i",
+   "how": "comedy.tickets Original Room venue page (Dec 17-27); Main/Belly rooms not reached",
    "listed": 72,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -1337,7 +1337,7 @@
     "comedy"
    ],
    "calendar": "https://groundlings.com/shows",
-   "how": "WebSearch then WebFetch groundlings.com/shows (stored copy 2026-12-16); no prices on page, purchase.groundlings.com links given",
+   "how": "groundlings.com/shows (official; no prices); only explicitly dated shows counted",
    "listed": 19,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -1364,7 +1364,7 @@
     "concert"
    ],
    "calendar": "https://app.discotech.me/los-angeles/the-mayan",
-   "how": "WebSearch then Discotech venue page (5 events match our list; no prices); AXS not tried",
+   "how": "not reached 2026-12-17: not reached: only Discotech pages; one source says the venue closed in 2025 (unverified)",
    "listed": 5,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -1393,7 +1393,7 @@
     "theater"
    ],
    "calendar": "https://www.axs.com/au/venues/101912",
-   "how": "WebSearch then AXS venue page (au mirror, 10 of 14 shows) worked; no prices",
+   "how": "not reached 2026-12-17: fetch blocked: two AXS artist pages HTTP 403",
    "listed": 14,
    "recurring": 0,
    "lastChecked": "2026-12-17",
@@ -1462,7 +1462,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-wiltern-billets-los-angeles/venue/73790",
-   "how": "WebSearch then WebFetch of TM venue page (page 1 of 5) worked today; AXS venue page failed; TM shows no prices",
+   "how": "livenation.com Wiltern venue events page (full Dec 18-31, no prices); TM venue pages 403",
    "listed": 73,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -1676,7 +1676,7 @@
    ],
    "calendar": "https://www.axs.com/nz/venues/130669/brea-improv-brea-tickets",
    "site": "https://improv.com/brea/",
-   "how": "WebSearch then AXS venue page (nz mirror) worked but only page 1 of 8 (10 shows), no prices",
+   "how": "improv.com/brea/calendar (venue site) + ticketweb Rob Schneider 12/26 page; no prices",
    "listed": 106,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -1729,7 +1729,7 @@
     "comedy"
    ],
    "calendar": "https://www.axs.com/venues/132119",
-   "how": "WebSearch then WebFetch AXS venue page 1 (10 of 40 events, through Jan 3; no prices); page 2 not fetchable without a search result",
+   "how": "not reached 2026-12-17: fetch blocked: AXS venue/event pages HTTP 403",
    "listed": 30,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -1888,7 +1888,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/house-of-blues-anaheim-billets-anaheim/venue/74096?page=1",
-   "how": "WebSearch then TM venue page=1 loads (23 of 39, no prices, stored copy); page=2 returned old 2026 shows only; TM prices never shown",
+   "how": "not reached 2026-12-17: fetch blocked: HTTP 403 on two Ticketmaster venue URLs; others aggregators",
    "listed": 56,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -1956,7 +1956,7 @@
     "theater"
    ],
    "calendar": "https://www.thebarclay.org/online/article/barclayjazzwinter2026",
-   "how": "not reached 2026-12-17: not reached: thebarclay.org page has no event info (online sales down, phone only); search results only tickpick resale/songkick.",
+   "how": "not reached 2026-12-17: not reached: only tickpick, UCI news and 2024 Barclay pages; no 2026 calendar",
    "listed": 19,
    "recurring": 0,
    "lastChecked": "2026-12-07"
@@ -2180,7 +2180,7 @@
     "theater"
    ],
    "calendar": "https://www.pacificsymphony.org/show-details/cody-fry-christmas",
-   "how": "WebSearch found pacificsymphony.org Cody Fry page (dates/times confirmed, no prices); no seller price page fetched this run; try AXS/TM event pages via search next time",
+   "how": "pacificsymphony.org Cody Fry page (Dec 18-19 8 PM, no prices); scfta.org was a queue page",
    "listed": 103,
    "recurring": 0,
    "lastChecked": "2026-12-17",
@@ -2301,7 +2301,7 @@
     "theater"
    ],
    "calendar": "https://www.ticketmaster.com/terrace-theater-long-beach-convention-and-boletos-long-beach/venue/90206",
-   "how": "WebSearch then WebFetch Ticketmaster venue/90206 (20 events, times+URLs, no prices)",
+   "how": "not reached 2026-12-17: fetch blocked: HTTP 403 on Ticketmaster venue page; otherwise TickPick/aggregator/2025 pages",
    "listed": 23,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -2566,7 +2566,7 @@
     "concert"
    ],
    "calendar": "https://www.axs.com/venues/102335",
-   "how": "AXS venue page loads (first 10 events only, stored copy Dec 11, no prices); TM venue pages return only old 2026 shows",
+   "how": "not reached 2026-12-17: fetch blocked: HTTP 403 on AXS and Ticketmaster venue pages",
    "listed": 82,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -2767,7 +2767,7 @@
    ],
    "calendar": "https://sandiegotheatres.org/calendar-list",
    "site": "https://sandiegotheatres.org/events/",
-   "how": "WebSearch then WebFetch calendar-list (stored copy, only 9 events through Dec 29, no prices/times for multi-day runs, 'Load More' not reachable); shows after Jan 3 not verified",
+   "how": "sandiegotheatres.org Nutcracker page (Dec 17-23, on sale, no prices); Elf not on it",
    "listed": 70,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -2875,7 +2875,7 @@
     "comedy"
    ],
    "calendar": "https://comedy.tickets/venue/the-american-comedy-co/",
-   "how": "comedy.tickets venue page, first 20 shows (Dec 31-Feb 12). Dec 18-20 Desi Banks only on resale/aggregator results, not confirmed.",
+   "how": "comedy.tickets venue page: earliest shows Pablo Francisco Dec 31 (from $91); Desi Banks Dec 18-20 not on it",
    "listed": 30,
    "recurring": 0,
    "lastChecked": "2026-12-17",
@@ -3092,7 +3092,7 @@
    "region": "San Diego",
    "kinds": [],
    "calendar": "https://www.vividseats.com/quartyard-tickets/venue/14437",
-   "how": "vividseats venue page via search (17 events with URLs); axs fetch refused (client_error); songkick page gives 5 of 14",
+   "how": "not reached 2026-12-17: fetch blocked: HTTP 403 on DICE and AXS venue pages",
    "listed": 13,
    "recurring": 0,
    "lastChecked": "2026-12-05",
@@ -3217,7 +3217,7 @@
    ],
    "calendar": "https://sandiegotheatres.org/calendar-list",
    "site": "https://sandiegotheatres.org/events/",
-   "how": "Same calendar-list page as Civic; only through Dec 29; no prices; later shows not verified",
+   "how": "sandiegotheatres.org Love Actually event page only (no price)",
    "listed": 45,
    "recurring": 0,
    "lastChecked": "2026-12-17"
