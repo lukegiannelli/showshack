@@ -105,7 +105,7 @@ function putNights(){try{SH.store.put(NKEY,JSON.stringify(NIGHTS));SH.store.put(
 /* ---------- night log ("shack-nlog", synced): {nightId: {d:"YYYY-MM-DD", g:1 we went | 0 didn't happen}}.
    A night counts as PLANNED once it has a date and at least one stop. It counts as PLAYED (a night out that happened) only
    when you say so after the date. The log outlives the 24-night list, so counts don't drop when old nights roll off.
-   Deleting a night takes it out of the count unless you'd already said you went. Feeds the You page and the leaderboard. ---------- */
+   Deleting a night takes it out of the count unless you'd already said you went. Feeds the You page. ---------- */
 const LKEY="shack-nlog";
 const nlog=()=>{const L=SH.store.get(LKEY,{});return L&&typeof L==="object"&&!Array.isArray(L)?L:{};};
 function logNights(){const L=nlog();let ch=false;

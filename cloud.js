@@ -1,7 +1,7 @@
 /* ---- The Show Shack · cloud (Supabase, free plan). Optional: nothing loads or uploads until you sign in with your email.
    Syncs your passport, saved nights and settings between your devices. Every saved key carries the time it last changed
    (core.js stamps it), so the newest copy of each key wins. The first sign-in on a device combines both sides instead.
-   Also hands other files a signed-in client (window.SHACK_CLOUD) for live night links, friends, ratings and photos. ---- */
+   Also hands other files a signed-in client (window.SHACK_CLOUD) for live night links, your name and photos. ---- */
 (()=>{
 const {url:SB_URL,key:SB_KEY}=SH.sb;
 const LIB="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
@@ -69,7 +69,7 @@ window.shackCloudHTML=()=>{let body;
   else if(ui==="email")body=`<span class="bcloud-t">We'll email you an 8-digit code to type in here.</span><form class="bcloud-f" data-cl-form="email" novalidate><input type="text" inputmode="email" name="e" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="you@email.com" value="${esc2(email||get(K_EMAIL)||"")}" aria-label="Your email" data-cl-strip="email"><button class="bpass-share">Email me a code</button><button type="button" class="bpass-share" data-cl="x">Cancel</button></form><span class="bcloud-s" aria-live="polite">${esc2(status)}</span>`;
   else if(ui==="code"){const wait=resendWait();
     body=`<span class="bcloud-t">Type the code from the email we sent to <b>${esc2(email)}</b>. <b>Don't tap the link in the email</b>: it opens your browser, not this app. Check spam if it's not there in a minute.</span><form class="bcloud-f" data-cl-form="code" novalidate><input name="c" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="8-digit code" aria-label="Code from the email" maxlength="12" data-cl-strip="code"><button class="bpass-share">Sign in</button><button type="button" class="bpass-share" data-cl="resend"${wait?" disabled":""}>${wait?`New code in ${wait}`:"Send a new code"}</button><button type="button" class="bpass-share" data-cl="x">Cancel</button></form><span class="bcloud-s" aria-live="polite">${esc2(status)}</span>`;}
-  else body=`<span class="bcloud-t">Sign in with your email to keep your passport, nights and settings on all your devices, share live night links, and see friends. Free.</span><button type="button" class="bpass-share" data-cl="in">Sign in with email</button><span class="bcloud-s" aria-live="polite">${esc2(status)}</span>`;
+  else body=`<span class="bcloud-t">Sign in with your email to keep your passport, nights and settings on all your devices, and share live night links. Free.</span><button type="button" class="bpass-share" data-cl="in">Sign in with email</button><span class="bcloud-s" aria-live="polite">${esc2(status)}</span>`;
   return `<div class="bcloud" id="bCloud">${body}</div>`;};
 function redraw(){const el=document.getElementById("bCloud");if(!el)return;el.outerHTML=window.shackCloudHTML();
   const f=document.querySelector("#bCloud input");if(f&&ui!=="idle"&&!user)f.focus();}
@@ -83,7 +83,7 @@ document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-cl
   if(a==="resend"){ui="email";status="";redraw();return;}
   // delete the account: two taps, then photos (storage doesn't cascade), then the account and every row tied to it
   // (database function delete_my_account). What's on this phone stays until they clear it in Settings.
-  if(a==="del"&&user){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Tap again: deletes your account, synced copy, friends and photos";status="This can't be undone. Your phone keeps its own copy until you clear it in Settings.";
+  if(a==="del"&&user){if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Tap again: deletes your account, synced copy and photos";status="This can't be undone. Your phone keeps its own copy until you clear it in Settings.";
       const el=document.getElementById("bCloud");if(el){const st=el.querySelector(".bcloud-s");if(st){st.textContent=status;st.classList.add("warn");}}return;}
     b.disabled=true;b.textContent="Deleting…";
     try{const c=await client(),uid=user.id;

@@ -182,7 +182,7 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
       await p.click("#bYouTab"); await p.waitForTimeout(800);
       const day = new Date().getDate();
       if (day > 7) ok("Monthly recap shows nights out", /1\s*night out/.test(await p.textContent(".byou-recap").catch(() => "")));
-      ok("Walkthrough name waits to be claimed", /Test Person/.test(await p.textContent(".bso-claim").catch(() => "")) && /lucky armadillo/.test(await p.textContent(".bso-claim").catch(() => "")));
+      ok("Walkthrough name waits to be claimed", /Test Person/.test(await p.textContent(".bso-claim").catch(() => "")));
       await p.context().close(); }
     // 9. Signed in (mocked account): sync line and the Delete my account button
     if (SBLIB) { const b64 = o => Buffer.from(JSON.stringify(o)).toString("base64url");
@@ -192,7 +192,8 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
         init: (s) => { localStorage.setItem("shack-new", "2026-11"); localStorage.setItem("shack-onboarded", "1"); localStorage.setItem("sb-tdahsfxcfsgalfqhsnal-auth-token", JSON.stringify(s)); }, arg: sess });
       await p.waitForTimeout(1200); await p.click("#bYouTab"); await p.waitForTimeout(1500);
       ok("Signed in: You shows the synced account", /Synced to/.test(await p.textContent("#bCloud").catch(() => "")));
-      ok("Signed in: friend code shows", /lucky armadillo/.test(await p.textContent("#bSocial").catch(() => "")));
+      ok("Signed in: your name shows", /Tester/.test(await p.evaluate(() => (document.querySelector('#bSocial input[name="n"]') || {}).value || "")));
+      ok("Signed in: no friends or leaderboard", !/friend code|leaderboard/i.test(await p.textContent("#bYou").catch(() => "")));
       ok("Delete my account needs two taps", await (async () => { await p.click('[data-cl="del"]'); return /Tap again/.test(await p.textContent('[data-cl="del"]')); })());
       ok("No script errors signed in", !p._errs.length, p._errs.join(" | "));
       await p.context().close(); }

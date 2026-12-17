@@ -320,8 +320,8 @@ window.shackCalEv=function(e){if(!e||!e.start)return null;const lb=leaveBy(e),u=
     location:[e.venue,e.city].filter(Boolean).join(", "),url:u,
     desc:[e.artists,e.time?"Time: "+e.time:"Time TBA",lb?"Leave by "+lb+" (no-traffic estimate)":"",u?tixWord(e)+": "+u:"","Check the seller's page before you go. From The Show Shack"].filter(Boolean).join("\n")};};
 function recent(s,days){if(!s)return false;const d=parseDay(String(s).slice(0,10));return d&&(Date.now()-d.getTime())<days*86400000;}
+// price up/down badges were cut in Dec 2026 (to stay on finding shows); priceWas stays in the data
 function alertOf(e){const out=[];
-  if(e.priceWas!=null&&e.priceFrom!=null&&recent(e.priceChangedAt,7)&&Math.round(e.priceWas)!==Math.round(e.priceFrom))out.push(e.priceFrom<e.priceWas?{c:"down",t:"↓ was $"+Math.round(e.priceWas)}:{c:"up",t:"↑ was $"+Math.round(e.priceWas)});
   if(recent(e.onSaleAt,7))out.push({c:"sale",t:"Just went on sale"});
   return out;}
 const pMid=pi=>pi.lo==null?null:(pi.hi!=null?(pi.lo+pi.hi)/2:pi.lo*1.3);
@@ -475,7 +475,7 @@ function render(){
     state.surprise=null;}
   const pinned=evs.filter(e=>e.added), rest=evs.filter(e=>!e.added);
   let html=vHead+surpriseHtml+weekendDigest(evs), lastMonth="", restStarted=false;
-  if(pinned.length) html+='<h2 class="month pickh">＋ Added by you &amp; friends</h2>';
+  if(pinned.length) html+='<h2 class="month pickh">＋ Added by you</h2>';
   // Cards are built in batches as you scroll (building all ~900 at once is what made the app feel heavy).
   const all=[...pinned,...rest]; let idx=0;
   const more=n=>{let html="";const stop=Math.min(all.length,idx+n);for(;idx<stop;idx++){const e=all[idx];
@@ -768,11 +768,11 @@ budgetIn.addEventListener("keydown",e=>{if(e.key==="Enter")budgetIn.blur();});
 document.getElementById("budgetBar").onclick=()=>{state.kind="starred";state.when="any";document.querySelectorAll("#kindRow .chip").forEach(c=>c.setAttribute("aria-pressed",String(c.id==="kindRow-starred")));document.querySelectorAll("#whenRow .chip").forEach(c=>c.setAttribute("aria-pressed",String(c.id==="whenRow-any")));savePrefs();setView("list");window.scrollTo({top:0,behavior:"smooth"});};
 const drinkSel=document.getElementById("drinkSel");drinkSel.value=String(state.drinks??0);drinkSel.onchange=()=>{state.drinks=+drinkSel.value;savePrefs();render();};
 [mpgIn,gasIn].forEach(i=>i.addEventListener("blur",()=>{costCommit();mpgIn.value=state.mpg;gasIn.value=state.gas.toFixed(2);}));
-/* alerts on starred shows: price drops / just on sale. They live on the You tab's bulletin board (you.js), not as a bar
+/* alerts on starred shows: just went on sale. They live on the You tab's bulletin board (you.js), not as a bar
    on Saved, so each one can be read and dismissed. This only works out the list and tells You it changed. */
 function updateAlertBar(){
   const hits=[...state.events,...state.picks.map(p=>({...p,added:true}))].filter(e=>state.stars.has(skey(e))&&alertOf(e).length&&(e.end||e.start)>=todayStr());
-  const say=(e,a)=>a.c==="sale"?"Just went on sale":"Price "+(a.c==="down"?"dropped":"went up")+": $"+Math.round(e.priceWas)+" → $"+Math.round(e.priceFrom);
+  const say=(e,a)=>a.t;
   window.SHACK_BULLETIN=hits.flatMap(e=>alertOf(e).map(a=>({id:skey(e)+"|"+a.t,hid:hid(e),title:e.title,t:say(e,a),c:a.c,start:e.start})));
   document.dispatchEvent(new Event("shack-bulletin"));}
 /* the map lives in b.js (Leaflet); the old SVG map that used to render here is gone */
@@ -1166,13 +1166,13 @@ async function copyOut(text,btn){
   // a friend's link (?get=1&by=Name): the sheet says who sent it and what the Shack does before the install steps
   const by=(/[?&]by=([^&#]+)/.exec(location.search)||[])[1];let byName="";try{byName=decodeURIComponent(by||"").replace(/[^\p{L}\p{N} .'-]/gu,"").trim().slice(0,20);}catch(e){}
   if(byName){const t=document.getElementById("sheetTitle");if(t)t.textContent=byName+" sent you The Show Shack";
-    const o=open;open=function(){o();if(!sh.hidden&&!body.querySelector(".welcome"))body.insertAdjacentHTML("afterbegin",`<div class="welcome"><p><b>What it is:</b> every show, rave, comedy night and open mic around SoCal, with real prices and drive times.</p><p><b>Plan a night</b> (dinner, show, afters) and send it to the group as one link.</p>${/#F=/i.test(window.NIGHT_HASH||location.hash)?`<p><b>Be friends on it</b> to see who's going to what. ${esc(byName)}'s invite connects you once you pick a name on the You tab.</p>`:""}</div><p class="note"><b>To keep it on your phone:</b></p>`);};window.shackGetApp=open;document.getElementById("getBtn").onclick=open;}
+    const o=open;open=function(){o();if(!sh.hidden&&!body.querySelector(".welcome"))body.insertAdjacentHTML("afterbegin",`<div class="welcome"><p><b>What it is:</b> every show, rave, comedy night and open mic around SoCal, with real prices and drive times.</p><p><b>Plan a night</b> (dinner, show, afters) and send it to the group as one link.</p></div><p class="note"><b>To keep it on your phone:</b></p>`);};window.shackGetApp=open;document.getElementById("getBtn").onclick=open;}
   if(/[?&]get=1/.test(location.search)){showBar();setTimeout(open,700);}   // links from "Share the Shack" / the QR code
 })();
 document.getElementById("shareApp").addEventListener("click",ev=>{
-  // signed in: the link carries your first name (their welcome says who sent it) and your friend code (you're friends once they sign in)
+  // signed in: the link carries your first name (their welcome says who sent it)
   const me=window.SHACK_ME&&SHACK_ME();
-  const url=APP_URL+"?get=1"+(me&&me.name?"&by="+encodeURIComponent(me.name):"")+(me&&me.code?"#F="+me.code:"");
+  const url=APP_URL+"?get=1"+(me&&me.name?"&by="+encodeURIComponent(me.name):"");
   const text=me?"🛖 Come find shows with me on The Show Shack: SoCal shows, raves, comedy, open mics & more, with prices, drive times and what the night will cost. Free, no login. Tap to get it:"
     :"🛖 The Show Shack: SoCal shows, raves, comedy, open mics & more, with prices, drive times and what your night will cost. Free, no login. Tap to get it:";
   if(navigator.share){navigator.share({title:"The Show Shack",text,url}).catch(()=>{});return;}
