@@ -1,17 +1,63 @@
 name: Refresh (code)
-# The daily refresh as code (scripts/ingest.py: venue feeds + Ticketmaster + clean-up).
-# For now this only does a DRY RUN: it changes nothing, commits nothing, and uploads refresh-report.md.
-# It runs on pull requests that touch the refresh and by hand (Actions tab -> Run workflow).
-# To make it the real daily refresh later: add a schedule, give it contents: write, and drop --dry-run
-# (same fetch/reset/redo/push loop as tm-prices.yml). That step waits for Luke's yes.
+# The daily refresh as code (scripts/ingest.py: venue feeds + Ticketmaster + clean-up). Free, no new keys.
+# - save:    runs after the Claude refresh lands on main (events.json push), plus every morning as a backup, and by hand.
+#            Saves events.json: better ticket links, venue cities, one copy per show, genres, price labels, no past shows.
+#            Adding shows from venue feeds stays off (--add): the first dry run found mostly art walks and classes.
+# - dry-run: on pull requests that touch the refresh. Changes nothing, uploads refresh-report.md.
 on:
+  push:
+    branches: [main]
+    paths: [events.json]
+  schedule:
+    - cron: "45 14 * * *"   # 6:45 AM PST / 7:45 AM PDT, after the 5:38 AM Claude refresh
+  workflow_dispatch:
   pull_request:
     paths: [scripts/ingest.py, scripts/feeds.py, scripts/refresh_core.py, scripts/tm_prices.py, tests/test_refresh.py, .github/workflows/refresh.yml]
-  workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  save:
+    # Bot commits (show-shack-bot) don't start push-triggered jobs, so jobs can't trigger each other in a loop.
+    if: github.event_name != 'pull_request' && (github.event_name != 'push' || github.event.head_commit.author.name != 'show-shack-bot')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    concurrency: { group: events-json, cancel-in-progress: false }
+    env:
+      TZ: America/Los_Angeles
+      TM_API_KEY: ${{ secrets.TM_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, ssh-key: "${{ secrets.BOT_DEPLOY_KEY }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - run: |
+          git config user.name "show-shack-bot"
+          git config user.email "show-shack-bot@users.noreply.github.com"
+          # events.json is one long line, so git can't merge two edits to it. Instead: start from the
+          # latest main, redo the refresh, push; if someone pushed meanwhile, start over.
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            NOTE=$(python3 scripts/ingest.py events.json --report refresh-report.md | tail -1)
+            echo "$NOTE"
+            TIDY=$(python3 scripts/tidy.py events.json)
+            echo "$TIDY"
+            git diff --quiet events.json && { echo "No changes."; exit 0; }
+            git add events.json
+            git commit -q -m "$NOTE · $TIDY"
+            git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
+      - if: always()
+        run: test -f refresh-report.md && cat refresh-report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: refresh-report, path: refresh-report.md, if-no-files-found: ignore }
   dry-run:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
