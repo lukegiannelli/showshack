@@ -308,6 +308,9 @@ def main():
         if not cands:
             continue
         matched += 1
+        # Ticketmaster still lists it on this date at this venue today: that's a ticket-seller page seeing the show, which
+        # is what "checked" means (scripts/refresh-extra.md, scripts/accuracy.py). Same rule the refresh follows.
+        ev["updatedAt"] = today_s
         # missing show time: fill it from Ticketmaster's official start time, only when every match agrees on one time
         # (early + late sets with different times are skipped) and it isn't a midnight placeholder. Never overwrites a time.
         if not str(ev.get("time") or "").strip():
