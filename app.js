@@ -1258,7 +1258,7 @@ let fileLoaded=false;
 let paintedFrom=null;
 (async()=>{try{if(!("caches" in window))return;const c=await caches.match("events.json",{ignoreSearch:true});if(!c||fileLoaded)return;
   const d=await c.json();if(fileLoaded||!d.lastRun||Date.now()-new Date(d.lastRun)>3*864e5)return;
-  const evs=(d.events||[]).filter(e=>e.title&&(e.start||isRec(e)));if(!evs.length||fileLoaded)return;
+  const evs=(d.events||[]).filter(e=>e.title&&!e.hidden&&(e.start||isRec(e)));if(!evs.length||fileLoaded)return;
   paintedFrom=d.lastRun;state.events=withComm(evs);state.loaded=true;window.SHACK_META={lastRun:d.lastRun,tmRun:d.tmRun,tmNote:d.tmNote};render();}catch(e){}})();
 (async()=>{
   try{
@@ -1266,7 +1266,7 @@ let paintedFrom=null;
     const r=(early&&await early)||await fetch("events.json",{cache:"no-store"});
     if(!r.ok) throw 0;
     const d=await r.json();
-    const evs=(d.events||[]).filter(e=>e.title&&(e.start||isRec(e)));
+    const evs=(d.events||[]).filter(e=>e.title&&!e.hidden&&(e.start||isRec(e)));
     if(!evs.length) throw 0;
     fileLoaded=true; state.events=withComm(evs); state.loaded=true;
     window.SHACK_META={lastRun:d.lastRun,tmRun:d.tmRun,tmNote:d.tmNote};

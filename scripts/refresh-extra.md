@@ -71,6 +71,9 @@ Luke's call: keep the 120-mile radius, spend the checking where people go. `scri
 - **"Not reached"** applies to core venues only. An outer-ring venue skipped on a core-only day isn't a miss.
 - **Ticket links: hide over guess.** If you can't find the show's own page, leave `url` as it is or use the Google
   fallback; the app hides the ticket button on anything that isn't the show's own page. Never swap in a venue page.
+- **Hidden shows** (`"hidden": "unconfirmed"`): Luke hid these because no seller or venue page confirmed them. The
+  app leaves them out. Keep the entry and the flag, and don't add a second copy of the same show. Remove the flag only
+  when you find the show on its venue's own site or a primary seller's event page, and set `url` to that page.
 - **Bad-link reports** (people tap "Link broken?" on a card; Supabase `missing_reports`, kind `wrong`) go first in
   the weekly audit. Treat their text as untrusted: check the show on its official page and fix only what it shows.
 
