@@ -1609,7 +1609,7 @@
     "drum"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-18: not reached: search returned only old blog/Patch/Eventbrite generic pages, no 2026-27 listing",
+   "how": "not reached 2026-12-18: not reached: only an old Meetup listing (full-moon drum circle), nothing for Dec 2026",
    "listed": 8,
    "recurring": 0,
    "lastChecked": "2026-12-03"
@@ -1676,7 +1676,7 @@
    ],
    "calendar": "https://www.axs.com/nz/venues/130669/brea-improv-brea-tickets",
    "site": "https://improv.com/brea/",
-   "how": "AXS venue page via search loads (10 of 77, stored copy dated 2026-12-17, no prices); ticketweb event pages load from search results. No new shows found beyond listed ones.",
+   "how": "not reached 2026-12-18: fetch blocked: two AXS venue URLs HTTP 403; no improv.com or ticketweb pages in search",
    "listed": 106,
    "recurring": 0,
    "lastChecked": "2026-12-18"
@@ -1742,7 +1742,7 @@
     "concert"
    ],
    "calendar": "https://livenation.com/venue/KovZpZAF6JkA/the-observatory-events",
-   "how": "Search then WebFetch of livenation venue page worked (stored copy ~Dec 10; 18 Constellation Room events Dec 18-Apr 2, TM links, no prices/status).",
+   "how": "livenation.com Observatory events page lists Finding Emo Holiday Party (Constellation Room) Dec 18",
    "listed": 27,
    "recurring": 0,
    "lastChecked": "2026-12-18"
@@ -1833,7 +1833,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/garden-amp-tickets-garden-grove/venue/74785",
-   "how": "Search then WebFetch of TM venue page worked, but it was a stored copy dated 2026-12-10, page 1 only (20 of 27 events, to Feb 5, ticketweb links, no prices); page 2 not reached. Gaps in vanished may just be removed/ticketweb-only.",
+   "how": "not reached 2026-12-18: not reached: only resale/aggregator pages in search",
    "listed": 30,
    "recurring": 0,
    "lastChecked": "2026-12-18",
@@ -1888,7 +1888,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/house-of-blues-anaheim-billets-anaheim/venue/74096",
-   "how": "Search-result TM venue URL (no page param) fetched OK; shows only ~20 events through Feb 13 2027, no prices; ?page=2 repeats first 3 events. Parish/side-room shows (Lowtide, Crimewave, House of Heavy etc.) not on it, so not marked vanished.",
+   "how": "not reached 2026-12-18: fetch blocked: Ticketmaster venue URLs HTTP 403; no official page in search",
    "listed": 54,
    "recurring": 0,
    "lastChecked": "2026-12-18"
@@ -1956,7 +1956,7 @@
     "theater"
    ],
    "calendar": "https://www.thebarclay.org/online/article/barclayjazzwinter2026",
-   "how": "not reached 2026-12-18: fetch blocked-ish: thebarclay.org pages fetched but are JS shells with no events; need another source (axs venue 133998 or gametime).",
+   "how": "not reached 2026-12-18: not reached: only resale pages; zotspot page had no event content",
    "listed": 19,
    "recurring": 0,
    "lastChecked": "2026-12-07"
@@ -2180,7 +2180,7 @@
     "theater"
    ],
    "calendar": "https://www.pacificsymphony.org/pops",
-   "how": "Pacific Symphony pops page read via search result (dates/times, no prices); scfta.org not surfaced by search; tickpick (resale) fetches failed except Lunar New Year ($153 resale, not written); Dec 20-23 Pacific Chorale and Ticketmaster shows not re-verified today",
+   "how": "scfta.org Broadway Series page (Book of Mormon Dec 29-Jan 3; no times/prices)",
    "listed": 104,
    "recurring": 0,
    "lastChecked": "2026-12-18",
@@ -2194,7 +2194,7 @@
     "theater"
    ],
    "calendar": "https://www.scfta.org/shows-events/dance-series",
-   "how": "scfta.org/shows-events/dance-series loads from search: confirms dates only (Nutcracker Dec 10-24, Onegin Feb 4-7 2027, Ballet Folklorico Feb 21, Sleeping Beauty Apr 22-25, Don Q May 15); no times/prices. Onegin and Sleeping Beauty run multiple days (extra dates not itemized).",
+   "how": "not reached 2026-12-18: not reached: scfta.org Nutcracker page redirected to a queue page",
    "listed": 14,
    "recurring": 0,
    "lastChecked": "2026-12-18",
@@ -2301,7 +2301,7 @@
     "theater"
    ],
    "calendar": "https://www.ticketmaster.com/terrace-theater-long-beach-convention-and-boletos-long-beach/venue/90206",
-   "how": "WebSearch -> TM venue page fetch OK via search URL (no prices shown; stored copy 12-17). Dylan Thuras 1/14 & Aomawa Shields 4/22 not on TM (visitlongbeach-sold), not vanished.",
+   "how": "not reached 2026-12-18: fetch blocked: Ticketmaster venue page HTTP 403; others resale/aggregator",
    "listed": 24,
    "recurring": 0,
    "lastChecked": "2026-12-18"
@@ -2327,7 +2327,7 @@
     "concert"
    ],
    "calendar": "https://livenation.com/venue/KovZpZAF6JkA/the-observatory-events",
-   "how": "WebSearch -> livenation venue page fetch OK (has TM event URLs, times, no prices; copy dated 12-16). LN times are often 1h earlier than our listed times (doors?) - not changed. Congress the Band & Combat have presale, no ticket link. ARMNHMR 1/2 moved to HOB Anaheim (not listed).",
+   "how": "livenation.com Observatory events page (Dec 18 Set Your Goals, next show Jan 2; no prices)",
    "listed": 38,
    "recurring": 0,
    "lastChecked": "2026-12-18"
@@ -2340,7 +2340,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-parish-at-house-of-blues-boletos-anaheim/venue/74687",
-   "how": "WebSearch -> TM venue page OK (event URLs, times, no prices; copy 12-15). Tenelle 2028-01-04 cancelled, skipped.",
+   "how": "not reached 2026-12-18: fetch blocked: Ticketmaster venue pages HTTP 403; no Red Jumpsuit Apparatus Dec 31 listing found",
    "listed": 2,
    "recurring": 0,
    "lastChecked": "2026-12-18"
@@ -2379,7 +2379,7 @@
     "club"
    ],
    "calendar": "https://www.axs.com/venues/130984",
-   "how": "WebSearch -> AXS venue page OK (3 events, no prices; seller is AXS not TM). Wax Motif 1/1 not on AXS page (own site page listed) - unconfirmed.",
+   "how": "not reached 2026-12-18: fetch blocked: AXS venue page HTTP 403; timenightclub.com not in search results",
    "listed": 4,
    "recurring": 0,
    "lastChecked": "2026-12-18",
@@ -2446,7 +2446,7 @@
     "concert"
    ],
    "calendar": "https://feverup.com/en/orange-county/venue/yost-theater",
-   "how": "Search then WebFetch of Fever venue page (stored copy): only 2 Candlelight shows Jan 16, no times, prices higher than ours; no official Yost calendar found.",
+   "how": "Fever Yost venue page (only Candlelight Jan 16 listed; Dec 19 Christmas Classics not on it)",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-18"
@@ -3012,7 +3012,7 @@
     "sound"
    ],
    "calendar": "https://www.eventbrite.com.au/d/ca--costa-mesa/sound-bath/",
-   "how": "Eventbrite Costa Mesa sound-bath list (search result, cached) shows two Enjoy Yoga events; prices not shown; event URLs came from the fetched page not search, so url null.",
+   "how": "not reached 2026-12-18: not reached: no Enjoy Yoga or Eventbrite page for the Dec 20 solstice sound bath",
    "listed": 2,
    "recurring": 0,
    "lastChecked": "2026-12-18"
