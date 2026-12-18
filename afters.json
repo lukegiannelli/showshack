@@ -76,7 +76,7 @@
 "h": "Till 2 AM",
 "til": 26.0,
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
@@ -365,7 +365,7 @@
 "til": 26.0,
 "gid": "ChIJE6ao0m0n3YAR23RTKWcDOEE",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
@@ -1861,7 +1861,7 @@
 "til": 26.0,
 "gid": "ChIJ36O7Uy7FwoAR7Evqwm__aBw",
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
@@ -2098,7 +2098,7 @@
 "til": 23,
 "hq": "~",
 "gid": "ChIJ2y1Dpbm6woARP3MtcSoZ8OI",
-"hu": "2026-12-08"
+"hu": "2026-12-18"
 },
 {
 "n": "Broken Shaker",
@@ -3058,7 +3058,7 @@
 "src": "osm",
 "gid": "ChIJF54QRfPe3IARev955iG3SXk",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
@@ -3302,7 +3302,7 @@
 "src": "osm",
 "gid": "ChIJVfNmkUrGwoARPoiVkasCkqc",
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
@@ -3362,7 +3362,7 @@
 "src": "osm",
 "gid": "ChIJTe35kaW-woARPGxvfSXWZDE",
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
@@ -4576,7 +4576,7 @@
 "src": "osm",
 "gid": "ChIJx5nRNIK4woARACjYThjJXB0",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
@@ -4692,7 +4692,7 @@
 "src": "osm",
 "gid": "ChIJqQ4Ix-C4woARVgFkT95yhko",
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
@@ -4729,10 +4729,6 @@
 750,
 1320
 ]
-],
-"gp": [
-100,
-null
 ]
 },
 {
@@ -4999,7 +4995,7 @@ null
 "src": "osm",
 "gid": "ChIJ3xzY5LzbwoAR2cCqBGwfUzM",
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
@@ -5059,7 +5055,7 @@ null
 "h": "Till midnight, 2 AM Fri–Sat",
 "til": 26.0,
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
@@ -5120,7 +5116,7 @@ null
 "h": "Till 11 PM, midnight Fri–Sat",
 "til": 24.0,
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
@@ -5157,10 +5153,6 @@ null
 660,
 1440
 ]
-],
-"gp": [
-30,
-90
 ]
 },
 {
@@ -5181,7 +5173,7 @@ null
 "h": "Till midnight",
 "til": 24.0,
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
@@ -5778,7 +5770,7 @@ null
 "h": "Till 10:30 PM, closed Mon–Tue",
 "til": 22.5,
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
@@ -7571,7 +7563,7 @@ null
 "src": "osm",
 "gid": "ChIJ53JDjkvGwoAR2NMG6_1OnUg",
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
@@ -7838,7 +7830,7 @@ null
 "src": "osm",
 "gid": "ChIJoQ7H2JFV2YARezL5-t97vtI",
 "hs": "g",
-"hu": "2026-12-06",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
@@ -11507,7 +11499,7 @@ null
 10,
 20
 ],
-"hu": "2026-12-08",
+"hu": "2026-12-18",
 "wk": [
 [
 0,
