@@ -309,7 +309,7 @@
 "til": 26.0,
 "gid": "ChIJQw15YnYo3YARTYS7bTW8kyI",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -944,7 +944,7 @@
 },
 "gid": "ChIJl0znByfY3IARdnRcUOEw-C0",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -1005,7 +1005,7 @@
 },
 "gid": "ChIJF9aBdR_c3IAR2cCsyu2ARlE",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -1064,7 +1064,7 @@
 },
 "gid": "ChIJY1k7H8PX3IARylGS5Xbamlw",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -1233,7 +1233,7 @@
 },
 "gid": "ChIJr2FBKbjHwoARXplMuhu6egc",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -1292,7 +1292,7 @@
 },
 "gid": "ChIJxxS7wyO_woARu_slRPGtjmM",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -1351,7 +1351,7 @@
 },
 "gid": "ChIJ0dypfVy6woARGht0UkcqMTU",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -1360,27 +1360,27 @@
 ],
 [
 1,
-840,
+660,
 1440
 ],
 [
 2,
-840,
+660,
 1440
 ],
 [
 3,
-840,
+660,
 1440
 ],
 [
 4,
-840,
+660,
 1440
 ],
 [
 5,
-840,
+660,
 1500
 ],
 [
@@ -1466,7 +1466,7 @@
 },
 "gid": "ChIJwaZ9G6NK3YARGX61XqoITyE",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -1519,7 +1519,7 @@
 "til": 25.0,
 "gid": "ChIJiQBotoLcwoARQ6hFh2XeFbo",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "deal": {
 "t": "Night Strike: unlimited bowling + shoes $22.99",
 "d": "Sun from 6 PM, Mon–Thu from 7 PM (walk-in)",
@@ -2974,7 +2974,7 @@
 "h": "Till 10 PM, 9 PM Sun",
 "til": 22.0,
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -3868,7 +3868,7 @@
 "src": "osm",
 "gid": "ChIJnSOQGa_AwoARVCBgUgjhlZA",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -4328,7 +4328,7 @@
 "h": "Till 10 PM, 11 PM Fri–Sat",
 "til": 23.0,
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -4632,7 +4632,7 @@
 "h": "Till 10 PM, closed Mon",
 "til": 22.0,
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -5718,7 +5718,7 @@ null
 "h": "Till 10 PM, closed Mon–Tue",
 "til": 22.0,
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -6419,7 +6419,7 @@ null
 "gid": "ChIJ54-aIqXHwoAR2LbBhhiuj7M",
 "til": 24.0,
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 4,
@@ -6712,7 +6712,7 @@ null
 "src": "osm",
 "gid": "ChIJsR6mEFS_woAR-bYcpwWGTSg",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -7092,7 +7092,7 @@ null
 "src": "osm",
 "gid": "ChIJ1eGRCbS9woARq08h4tNkijk",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -7129,6 +7129,10 @@ null
 570,
 1470
 ]
+],
+"gp": [
+1,
+30
 ]
 },
 {
@@ -7624,7 +7628,7 @@ null
 "src": "osm",
 "gid": "ChIJqTNLdAOr3oARx08fgT_mxGg",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -8013,7 +8017,7 @@ null
 "src": "osm",
 "gid": "ChIJw_9yT25T2YARL25MQwI5JhE",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -8339,7 +8343,7 @@ null
 "src": "osm",
 "gid": "ChIJw5XbtL9T2YARqEzr91y6DaE",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -9373,7 +9377,7 @@ null
 "src": "osm",
 "gid": "ChIJq1ES0Ocn24ARSznr8zfQWzc",
 "hs": "g",
-"hu": "2026-12-08",
+"hu": "2026-12-19",
 "wk": [
 [
 0,
@@ -13541,9 +13545,9 @@ null
 ],
 "gp": [
 30,
-50
+60
 ],
-"hu": "2026-12-08"
+"hu": "2026-12-19"
 },
 {
 "n": "Miguel's California Mexican Cocina",
@@ -13918,7 +13922,7 @@ null
 10,
 20
 ],
-"hu": "2026-12-08"
+"hu": "2026-12-19"
 },
 {
 "n": "Pechanga Fried Chicken",
