@@ -1609,7 +1609,7 @@
     "drum"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-19: only an old Meetup listing and unrelated circles",
+   "how": "not reached 2026-12-19: not reached: only an undated Meetup page (full-moon drum circle)",
    "listed": 8,
    "recurring": 0,
    "lastChecked": "2026-12-03"
@@ -1676,7 +1676,7 @@
    ],
    "calendar": "https://www.axs.com/au/venues/130669/brea-improv-brea-tickets",
    "site": "https://improv.com/brea/",
-   "how": "axs.com/au venue page (from search) works; first 10 of 78 events only, no prices. /nz was blocked.",
+   "how": "not reached 2026-12-19: not reached: no improv.com or primary page in search; ticketweb results were old terminated events",
    "listed": 106,
    "recurring": 0,
    "lastChecked": "2026-12-19"
@@ -1833,7 +1833,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/garden-amp-tickets-garden-grove/venue/74785",
-   "how": "Ticketmaster venue page via search works (page 1 of 2, through Jan 31, no prices; links to ticketweb).",
+   "how": "not reached 2026-12-19: fetch blocked: Ticketmaster venue page HTTP 403; no gardenamp.com page in search",
    "listed": 28,
    "recurring": 0,
    "lastChecked": "2026-12-19",
@@ -1888,7 +1888,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/house-of-blues-anaheim-billets-anaheim/venue/74096",
-   "how": "TM venue page ?page=1 via search works (page 1 of 2, no prices); TM event pages fail (client_error)",
+   "how": "livenation.com HOB Anaheim events page (Dec 19-Jan 2; no prices)",
    "listed": 53,
    "recurring": 0,
    "lastChecked": "2026-12-19"
@@ -1956,7 +1956,7 @@
     "theater"
    ],
    "calendar": "https://www.thebarclay.org/online/article/barclayjazzwinter2026",
-   "how": "not reached 2026-12-19: thebarclay.org calendar page had no event content; Nutcracker only on resale. Try searching thebarclay.org allevents",
+   "how": "not reached 2026-12-19: not reached: thebarclay.org not in search results; only resale pages",
    "listed": 19,
    "recurring": 0,
    "lastChecked": "2026-12-07"
@@ -2180,7 +2180,7 @@
     "theater"
    ],
    "calendar": "https://www.pacificsymphony.org/",
-   "how": "pacificsymphony.org show-details + pacificchorale.org/tis pages via search; no prices on either (seat map only)",
+   "how": "pacificchorale.org/tis (Tis the Season Dec 20/21/23, no prices); scfta.org was a queue page",
    "listed": 104,
    "recurring": 0,
    "lastChecked": "2026-12-19",
@@ -2194,7 +2194,7 @@
     "theater"
    ],
    "calendar": "https://www.scfta.org/",
-   "how": "TodayTix ABT Nutcracker page via search gives showtimes; scfta.org dance page has no times/prices",
+   "how": "not reached 2026-12-19: not reached: scfta.org Nutcracker landing page had no 2026 dates",
    "listed": 13,
    "recurring": 0,
    "lastChecked": "2026-12-19",
@@ -2301,7 +2301,7 @@
     "theater"
    ],
    "calendar": "https://www.ticketmaster.com/terrace-theater-long-beach-convention-and-boletos-long-beach/venue/90206",
-   "how": "not reached 2026-12-19: only TM venue page in search (not fetched) and a 2025 visitlongbeach copy",
+   "how": "not reached 2026-12-19: not reached: only resale and 2025/aggregator pages in search",
    "listed": 24,
    "recurring": 0,
    "lastChecked": "2026-12-18"
@@ -2314,7 +2314,7 @@
     "concert"
    ],
    "calendar": "https://thecoachhouse.com",
-   "how": "thecoachhouse.com home via search: next ~9 shows with cash face prices + show pages; /concert-schedule not in search results",
+   "how": "thecoachhouse.com home page (next shows Dec 19-Jan 8, weekdays match 2026/27, cash prices)",
    "listed": 69,
    "recurring": 0,
    "lastChecked": "2026-12-19"
@@ -2340,7 +2340,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-parish-at-house-of-blues-boletos-anaheim/venue/74687",
-   "how": "Ticketmaster venue page via search works (stored copy 12-15): 19 events, no prices or event URLs",
+   "how": "livenation.com HOB Anaheim events page lists The Red Jumpsuit Apparatus Dec 31 (Ticketmaster link)",
    "listed": 15,
    "recurring": 0,
    "lastChecked": "2026-12-19"
@@ -2379,7 +2379,7 @@
     "club"
    ],
    "calendar": "https://www.axs.com/venues/130984",
-   "how": "AXS venue page via search worked: 3 events, no prices",
+   "how": "not reached 2026-12-19: fetch blocked: ra.co event page HTTP 403; no venue or AXS page in search",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-19",
@@ -3012,7 +3012,7 @@
     "sound"
    ],
    "calendar": "https://www.eventbrite.com.au/d/ca--costa-mesa/sound-bath/",
-   "how": "not reached 2026-12-19: no Enjoy Yoga page in search",
+   "how": "not reached 2026-12-19: not reached: no Enjoy Yoga page for the Dec 20 event in search",
    "listed": 2,
    "recurring": 0,
    "lastChecked": "2026-12-18"
