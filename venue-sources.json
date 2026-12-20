@@ -1609,7 +1609,7 @@
     "drum"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-20: only Meetup/Humanitix pages, no dated Aliso full-moon listing",
+   "how": "not reached 2026-12-20: not reached: no official page for this free community event",
    "listed": 8,
    "recurring": 0,
    "lastChecked": "2026-12-03"
@@ -1888,7 +1888,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/house-of-blues-anaheim-billets-anaheim/venue/74096",
-   "how": "Ticketmaster venue page 1 + livenation page 2 via search; no prices",
+   "how": "not reached 2026-12-20: fetch blocked: Ticketmaster venue page HTTP 403; no livenation pages in search",
    "listed": 51,
    "recurring": 0,
    "lastChecked": "2026-12-20"
@@ -1956,7 +1956,7 @@
     "theater"
    ],
    "calendar": "https://www.thebarclay.org/online/article/barclayjazzwinter2026",
-   "how": "not reached 2026-12-20: thebarclay.org pages fetched but showed no listings (search form only)",
+   "how": "not reached 2026-12-20: not reached: only resale pages for the Nutcracker",
    "listed": 19,
    "recurring": 0,
    "lastChecked": "2026-12-07"
@@ -2180,10 +2180,10 @@
     "theater"
    ],
    "calendar": "https://www.pacificsymphony.org/",
-   "how": "not reached 2026-12-20: search gave only AXS venue/tickpick/pacificsymphony pages; no event calendar",
+   "how": "pacificchorale.org/tis (Tis the Season only); scfta.org was a queue page; Book of Mormon and Salute to Vienna not on a primary page",
    "listed": 104,
    "recurring": 0,
-   "lastChecked": "2026-12-19",
+   "lastChecked": "2026-12-20",
    "site": "https://www.scfta.org/"
   },
   {
@@ -2194,7 +2194,7 @@
     "theater"
    ],
    "calendar": "https://www.scfta.org/",
-   "how": "not reached 2026-12-20: scfta.org Nutcracker landing page has no dates",
+   "how": "not reached 2026-12-20: not reached: no scfta.org pages in search, only TodayTix/resale",
    "listed": 13,
    "recurring": 0,
    "lastChecked": "2026-12-19",
@@ -2301,7 +2301,7 @@
     "theater"
    ],
    "calendar": "https://www.ticketmaster.com/terrace-theater-long-beach-convention-and-boletos-long-beach/venue/90206",
-   "how": "Ticketmaster venue page via search: full list with event URLs, no prices",
+   "how": "not reached 2026-12-20: fetch blocked: Ticketmaster page HTTP 403; otherwise TickPick resale",
    "listed": 21,
    "recurring": 0,
    "lastChecked": "2026-12-20"
@@ -2314,7 +2314,7 @@
     "concert"
    ],
    "calendar": "https://thecoachhouse.com",
-   "how": "thecoachhouse.com home page (next 9 shows only; cash prices); search concert-schedule for later",
+   "how": "thecoachhouse.com homepage (6 shows Dec 20-Jan 3; weekdays match 2026/27)",
    "listed": 70,
    "recurring": 0,
    "lastChecked": "2026-12-20"
@@ -2340,7 +2340,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-parish-at-house-of-blues-boletos-anaheim/venue/74687",
-   "how": "Ticketmaster Parish venue page via search; no prices",
+   "how": "not reached 2026-12-20: fetch blocked: Ticketmaster page HTTP 403; no livenation page in search",
    "listed": 2,
    "recurring": 0,
    "lastChecked": "2026-12-20"
@@ -2379,7 +2379,7 @@
     "club"
    ],
    "calendar": "https://www.axs.com/venues/130984",
-   "how": "AXS venue page via search (2 events; Wax Motif 1/1 from venue site)",
+   "how": "not reached 2026-12-20: not reached: no venue/AXS/Tixr page in search",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-20",
@@ -3012,7 +3012,7 @@
     "sound"
    ],
    "calendar": "https://www.eventbrite.com.au/d/ca--costa-mesa/sound-bath/",
-   "how": "not reached 2026-12-20: no Enjoy Yoga page in search",
+   "how": "not reached 2026-12-20: not reached: no Enjoy Yoga page in search",
    "listed": 2,
    "recurring": 0,
    "lastChecked": "2026-12-18"
@@ -3385,7 +3385,7 @@
     "theater"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-20: only gayout.com aggregator (conflicting dates); no official page",
+   "how": "not reached 2026-12-20: not reached: no Universe/official page in search",
    "listed": 0,
    "recurring": 0,
    "lastChecked": null
@@ -3398,7 +3398,7 @@
     "concert"
    ],
    "calendar": "https://www.axs.com/venues/127312/la-santa-santa-ana-tickets",
-   "how": "AXS venue page: no events; our 12/31 show is on TicketWeb (search ticketweb La Santa)",
+   "how": "not reached 2026-12-20: fetch blocked: AXS venue page HTTP 403; no TicketWeb page for 12/31",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-20"
