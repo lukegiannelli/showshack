@@ -131,7 +131,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/pappy-harriets-pioneertown-palace-billets-pioneertown/venue/74666",
-   "how": "search → TM venue page OK (page 1 of 4, copy Dec 19); events sell on TicketWeb; no prices",
+   "how": "not reached 2026-12-21: fetch blocked: Ticketmaster venue page HTTP 403 (two URLs)",
    "listed": 64,
    "recurring": 0,
    "lastChecked": "2026-12-21",
@@ -266,7 +266,7 @@
     "comedy"
    ],
    "calendar": "https://comedy.tickets/venue/ontario-improv/",
-   "how": "not reached 2026-12-21: search gave only aggregators (americanarenas, songkick, tickpick); try 'improv.com ontario' search || livenation.com Marlon Wayans page (Dec 18 7:30 PM; no prices)",
+   "how": "not reached 2026-12-21: not reached: only resale/aggregator pages; tickets.com venue page 404",
    "listed": 108,
    "recurring": 0,
    "lastChecked": "2026-12-17",
@@ -404,7 +404,7 @@
     "concert"
    ],
    "calendar": "https://www.axs.com/",
-   "how": "search → AXS event page OK, shows venue's next 10 of 44 events (dates/times, no prices)",
+   "how": "not reached 2026-12-21: fetch blocked: AXS artist page HTTP 403; others resale/aggregator",
    "listed": 42,
    "recurring": 0,
    "lastChecked": "2026-12-21"
@@ -417,7 +417,7 @@
     "club"
    ],
    "calendar": "https://www.axs.com/venues/130846/academy-la-los-angeles-tickets",
-   "how": "search → AXS venue page OK (first 10 of 22, copy Dec 17, no prices)",
+   "how": "not reached 2026-12-21: fetch blocked: ra.co event page HTTP 403; no academy.la or AXS page in search",
    "listed": 21,
    "recurring": 0,
    "lastChecked": "2026-12-21",
@@ -582,7 +582,7 @@
     "theater"
    ],
    "calendar": "https://www.ticketmaster.com/dolby-theatre-tickets-hollywood/venue/74167",
-   "how": "search 'Dolby Theatre Los Angeles <show> tickets' → TM venue page OK (page 1 of 3, event URLs, no prices)",
+   "how": "dolbytheatre.com event list (dates + Ticketmaster links, no times/prices)",
    "listed": 33,
    "recurring": 0,
    "lastChecked": "2026-12-21",
@@ -610,7 +610,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/echoplex-billets-los-angeles/venue/74535",
-   "how": "search 'Echoplex Los Angeles events tickets' → TM venue page OK (page 1 of 2, times+event URLs, no prices)",
+   "how": "not reached 2026-12-21: fetch blocked: Ticketmaster venue page 403; livenation page 2 starts Mar 2027",
    "listed": 33,
    "recurring": 0,
    "lastChecked": "2026-12-21"
@@ -800,7 +800,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/hollywood-palladium-boletos-hollywood/venue/73794",
-   "how": "search → TM venue page OK (page 1 of 3, copy Dec 19, no prices)",
+   "how": "livenation.com Palladium events page (Azyr 1/2 8 PM; HIERO DAY L.A. 2027 1/3 6 PM; no prices)",
    "listed": 38,
    "recurring": 0,
    "lastChecked": "2026-12-21"
@@ -962,7 +962,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-moroccan-lounge-tickets-los-angeles/venue/74796?page=1",
-   "how": "not reached 2026-12-21: TM venue page only a stale Dec 18 copy || fetch blocked: Ticketmaster venue page 403; livenation page 2 starts Apr 2027",
+   "how": "not reached 2026-12-21: fetch blocked: Ticketmaster venue page 403",
    "listed": 47,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -1095,7 +1095,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-regent-theater-boletos-los-angeles/venue/74649",
-   "how": "search → TM venue page OK (page 1 of 5, copy Dec 19, no prices)",
+   "how": "livenation.com Regent venue page (8 events Dec 21-Jan 3; no prices)",
    "listed": 42,
    "recurring": 0,
    "lastChecked": "2026-12-21"
@@ -1202,7 +1202,7 @@
     "club"
    ],
    "calendar": "https://www.vividseats.com/sound-nightclub-tickets/venue/12885",
-   "how": "not reached 2026-12-21: DICE venue page fetch failed; only one URL tried || not reached: only resale/aggregator/ticketfairy pages",
+   "how": "not reached 2026-12-21: fetch blocked: DICE venue page HTTP 403 (two URLs)",
    "listed": 4,
    "recurring": 0,
    "lastChecked": "2026-12-17",
@@ -1257,7 +1257,7 @@
     "comedy"
    ],
    "calendar": "https://comedy.tickets/venue/the-original-room-at-the-comedy-store/",
-   "how": "search → comedy.tickets Original Room venue page OK (2 wks, from-prices); Main/Belly rooms not reached — search those next; official seller is showclix.com (search 'showclix headliners <month><day>')",
+   "how": "comedy.tickets December page 1 (through Dec 22)",
    "listed": 58,
    "recurring": 0,
    "lastChecked": "2026-12-21"
@@ -1337,7 +1337,7 @@
     "comedy"
    ],
    "calendar": "https://groundlings.com/shows",
-   "how": "search → groundlings.com/shows fetch OK (copy ~Dec 20); no prices; Crazy Uncle Joe only 'Wednesdays 8pm'",
+   "how": "groundlings.com/shows (official; weekdays match 2026/27; no prices); weekly-pattern shows not counted",
    "listed": 18,
    "recurring": 0,
    "lastChecked": "2026-12-21"
@@ -1364,7 +1364,7 @@
     "concert"
    ],
    "calendar": "https://app.discotech.me/los-angeles/the-mayan",
-   "how": "not reached 2026-12-21: no official site/seller page; old club closed Sept 2025, new operators announce on Instagram only || not reached: only Discotech pages; one source says the venue closed in 2025 (unverified)",
+   "how": "not reached 2026-12-21: fetch blocked: AXS venue page HTTP 403; only Discotech loaded; sources disagree on whether it is operating",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -1462,7 +1462,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-wiltern-billets-los-angeles/venue/73790",
-   "how": "search → TM venue page OK (page 1, copy Dec 20, no prices)",
+   "how": "livenation.com Wiltern events page (Dec 24-Jan 2; no prices)",
    "listed": 69,
    "recurring": 0,
    "lastChecked": "2026-12-21"
@@ -1542,7 +1542,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketweb.com/",
-   "how": "search surfaced ticketweb event pages (work); official site + gametime venue page stale — search 'ticketweb whisky a go go <artist>'",
+   "how": "ticketweb Lynch Mob 12/27 event page only",
    "listed": 90,
    "recurring": 0,
    "lastChecked": "2026-12-21",
@@ -1609,7 +1609,7 @@
     "drum"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-21: no official page for the drum circle || not reached: no official page for this free community event",
+   "how": "not reached 2026-12-21: not reached: no official page for this free community event",
    "listed": 8,
    "recurring": 0,
    "lastChecked": "2026-12-03"
@@ -1729,7 +1729,7 @@
     "comedy"
    ],
    "calendar": "https://www.axs.com/venues/132119",
-   "how": "search → AXS venue page OK (page 1 of 4, copy Dec 17, no prices)",
+   "how": "comedy.tickets venue page (5 shows; Jay Leno Dec 31 not on it)",
    "listed": 26,
    "recurring": 0,
    "lastChecked": "2026-12-21"
@@ -1888,7 +1888,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/house-of-blues-anaheim-billets-anaheim/venue/74096",
-   "how": "search → TM venue page OK (page 1 of 2, copy Dec 19, no prices)",
+   "how": "livenation.com HOB Anaheim events page (full window, no prices)",
    "listed": 50,
    "recurring": 0,
    "lastChecked": "2026-12-21"
@@ -1956,7 +1956,7 @@
     "theater"
    ],
    "calendar": "https://www.axs.com/venues/133998",
-   "how": "search → AXS venue page OK (page 1 of 4, truncated titles, no prices); thebarclay.org also in results",
+   "how": "not reached 2026-12-21: fetch blocked: thebarclay.org article HTTP 403; zotspot page empty",
    "listed": 26,
    "recurring": 0,
    "lastChecked": "2026-12-21"
@@ -2180,10 +2180,10 @@
     "theater"
    ],
    "calendar": "https://www.pacificsymphony.org/",
-   "how": "not reached 2026-12-21: only resale/aggregator results (vividseats, tickpick); no scfta.org page surfaced || pacificchorale.org/tis (Tis the Season only); scfta.org was a queue page; Book of Mormon and Salute to Vienna not on a primary page",
+   "how": "pacificchorale.org/tis (official); scfta.org redirected to queue page",
    "listed": 101,
    "recurring": 0,
-   "lastChecked": "2026-12-20",
+   "lastChecked": "2026-12-21",
    "site": "https://www.scfta.org/"
   },
   {
@@ -2194,7 +2194,7 @@
     "theater"
    ],
    "calendar": "https://www.scfta.org/",
-   "how": "not reached 2026-12-20: not reached: no scfta.org pages in search, only TodayTix/resale",
+   "how": "not reached 2026-12-21: fetch blocked: scfta.org redirected to queue page; no primary 2026 page",
    "listed": 13,
    "recurring": 0,
    "lastChecked": "2026-12-19",
@@ -2314,10 +2314,10 @@
     "concert"
    ],
    "calendar": "https://thecoachhouse.com",
-   "how": "thecoachhouse.com homepage (6 shows Dec 20-Jan 3; weekdays match 2026/27)",
+   "how": "thecoachhouse.com homepage (weekdays match; shows Dec 28-Jan 10 with prices)",
    "listed": 70,
    "recurring": 0,
-   "lastChecked": "2026-12-20"
+   "lastChecked": "2026-12-21"
   },
   {
    "name": "The Observatory",
@@ -2340,10 +2340,10 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-parish-at-house-of-blues-boletos-anaheim/venue/74687",
-   "how": "not reached 2026-12-20: fetch blocked: Ticketmaster page HTTP 403; no livenation page in search",
+   "how": "livenation.com HOB Anaheim events page lists The Red Jumpsuit Apparatus (The Parish) Dec 31",
    "listed": 2,
    "recurring": 0,
-   "lastChecked": "2026-12-20"
+   "lastChecked": "2026-12-21"
   },
   {
    "name": "The Richland",
@@ -2379,7 +2379,7 @@
     "club"
    ],
    "calendar": "https://www.axs.com/venues/130984",
-   "how": "not reached 2026-12-20: not reached: no venue/AXS/Tixr page in search",
+   "how": "not reached 2026-12-21: fetch blocked: AXS venue page HTTP 403; others resale/aggregator",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-20",
@@ -2485,7 +2485,7 @@
     "concert"
    ],
    "calendar": "https://www.axs.com/venues/129068",
-   "how": "not reached 2026-12-21: AXS venue page only a stale Dec 10 copy; bellyup.com not in results || AXS venue pages 1-2 (no prices shown); confirmed through Jan 7",
+   "how": "not reached 2026-12-21: fetch blocked: AXS venue pages HTTP 403; bellyup.com not in search results",
    "listed": 107,
    "recurring": 0,
    "lastChecked": "2026-12-16",
@@ -2566,7 +2566,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/house-of-blues-san-diego-boletos-san-diego/venue/82551",
-   "how": "search → TM venue page OK but partial list (Dec 26 + Mar–May), no prices",
+   "how": "livenation.com HOB San Diego page (Faux Fighters only in window; no prices)",
    "listed": 86,
    "recurring": 0,
    "lastChecked": "2026-12-21"
@@ -2767,7 +2767,7 @@
    ],
    "calendar": "https://www.sandiegotheatres.org/calendar-list",
    "site": "https://sandiegotheatres.org/events/",
-   "how": "search → sandiegotheatres.org calendar-list + detail pages OK; no prices (TM only); list reaches ~Jan 15",
+   "how": "not reached 2026-12-21: fetch blocked: sandiegotheatres.org Elf page HTTP 502 twice",
    "listed": 64,
    "recurring": 0,
    "lastChecked": "2026-12-21"
@@ -2890,7 +2890,7 @@
     "concert"
    ],
    "calendar": "https://www.vividseats.com/the-casbah-san-diego-tickets/venue/291",
-   "how": "no official/seetickets page in search; vividseats venue page only (resale list) — try 'casbahmusic.com' search next",
+   "how": "not reached 2026-12-21: not reached: casbahmusic.com not in search results",
    "listed": 24,
    "recurring": 0,
    "lastChecked": "2026-12-21"
@@ -3081,7 +3081,7 @@
    "region": "",
    "kinds": [],
    "calendar": "https://www.mlb.com/padres/tickets/concerts",
-   "how": "search 'Petco Park San Diego concerts 2027' → mlb.com/padres/tickets/concerts OK (dates+buy links, no prices/times)",
+   "how": "mlb.com/padres concerts page (Temper 12/30, Proper 12/31 and 1/1; no times/prices)",
    "listed": 14,
    "recurring": 0,
    "lastChecked": "2026-12-21"
@@ -3217,7 +3217,7 @@
    ],
    "calendar": "https://www.sandiegotheatres.org/calendar-list",
    "site": "https://sandiegotheatres.org/events/",
-   "how": "same sandiegotheatres.org calendar-list as Civic; no prices; reaches ~Jan 15",
+   "how": "sandiegotheatres.org Nutcracker page (Dec 26 3 PM and 7 PM, on sale, no prices)",
    "listed": 41,
    "recurring": 0,
    "lastChecked": "2026-12-21"
@@ -3385,7 +3385,7 @@
     "theater"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-21: no official page; gayout.com fetch errored || not reached: no Universe/official page in search",
+   "how": "not reached 2026-12-21: not reached: no official or Universe page in search",
    "listed": 6,
    "recurring": 0,
    "lastChecked": null
