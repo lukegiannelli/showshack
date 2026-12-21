@@ -1,19 +1,19 @@
 {
  "note": "Weekly credibility audit (scripts/credibility.py explains the scoring). Scores are /10. 'worst' = spots to fix first.",
- "checked": "2026-12-15",
+ "checked": "2026-12-21",
  "areas": {
   "Food": {
    "score": 9.6,
-   "n": 166,
+   "n": 167,
    "sub": {
     "hours": 9.6,
     "location": 9.7,
     "price": 9.1,
     "fresh": 9.7
    },
-   "googleHours": 96,
-   "googlePrice": 86,
-   "noHours": 5
+   "googleHours": 95,
+   "googlePrice": 85,
+   "noHours": 6
   },
   "Food trucks": {
    "score": 8.6,
@@ -29,29 +29,29 @@
    "noHours": 0
   },
   "Afters": {
-   "score": 9.2,
+   "score": 9.3,
    "n": 44,
    "sub": {
     "hours": 9.7,
     "location": 9.8,
-    "price": 6.7,
+    "price": 7.1,
     "fresh": 10.0
    },
    "googleHours": 93,
-   "googlePrice": 45,
+   "googlePrice": 52,
    "noHours": 0
   },
   "Speakeasies": {
-   "score": 9.8,
+   "score": 9.9,
    "n": 11,
    "sub": {
     "hours": 10.0,
     "location": 9.9,
-    "price": 8.9,
+    "price": 9.5,
     "fresh": 10.0
    },
    "googleHours": 100,
-   "googlePrice": 82,
+   "googlePrice": 91,
    "noHours": 0
   },
   "Chill spots": {
@@ -68,7 +68,7 @@
   },
   "Markets": {
    "score": 10.0,
-   "n": 19,
+   "n": 46,
    "stale": 0
   },
   "Deals": {
@@ -92,6 +92,17 @@
   {
    "n": "Cafeteria / Lunch Tables",
    "city": "Temecula",
+   "area": "Food",
+   "score": 3.6,
+   "why": [
+    "no hours",
+    "Google couldn't match it",
+    "typical price only"
+   ]
+  },
+  {
+   "n": "Dough Pizzeria & Bar",
+   "city": "West Hollywood",
    "area": "Food",
    "score": 3.6,
    "why": [
@@ -177,17 +188,6 @@
     "street-level pin",
     "never checked"
    ]
-  },
-  {
-   "n": "Crescent Bay",
-   "city": "Laguna Beach",
-   "area": "Chill spots",
-   "score": 4.4,
-   "why": [
-    "hours: sources disagree",
-    "street-level pin",
-    "never checked"
-   ]
   }
  ],
  "history": [
@@ -227,6 +227,16 @@
    "Food trucks": 8.6,
    "Afters": 9.2,
    "Speakeasies": 9.8,
+   "Chill spots": 5.3,
+   "Markets": 10.0,
+   "Deals": 10.0
+  },
+  {
+   "date": "2026-12-21",
+   "Food": 9.6,
+   "Food trucks": 8.6,
+   "Afters": 9.3,
+   "Speakeasies": 9.9,
    "Chill spots": 5.3,
    "Markets": 10.0,
    "Deals": 10.0
