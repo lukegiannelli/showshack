@@ -14005,6 +14005,54 @@ null
 "added": "2026-12-15",
 "hu": "2026-12-15",
 "gmiss": 1
+},
+{
+"n": "Daikokuya Sunset",
+"c": "sushi",
+"city": "West Hollywood",
+"a": "8873 West Sunset Boulevard",
+"t": [
+"~6 min walk from The Comedy Store"
+],
+"lat": 34.09083,
+"lon": -118.38541,
+"geo": "osm",
+"src": "osm",
+"added": "2026-12-21",
+"zip": "90069",
+"u": "https://www.daikoku-ten.com/locations/sunset/"
+},
+{
+"n": "Dough Pizzeria & Bar",
+"c": "pizza",
+"city": "West Hollywood",
+"a": "8941 West Sunset Boulevard",
+"t": [
+"~7 min walk from The Comedy Store"
+],
+"lat": 34.09082,
+"lon": -118.3867,
+"geo": "osm",
+"src": "osm",
+"added": "2026-12-21",
+"zip": "90069",
+"u": "http://doughpizzeriala.com/"
+},
+{
+"n": "Sushi MARU",
+"c": "sushi",
+"city": "San Diego",
+"a": "1345 3rd Avenue",
+"t": [
+"~9 min walk from Music Box"
+],
+"lat": 32.71932,
+"lon": -117.16183,
+"geo": "osm",
+"src": "osm",
+"added": "2026-12-21",
+"zip": "92101",
+"u": "https://www.marusushisd.com"
 }
 ]
 }
