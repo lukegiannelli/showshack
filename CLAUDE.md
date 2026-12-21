@@ -18,6 +18,9 @@ Every Claude session in this repo reads this file first. These are the standing 
 - Check desktop (1440px) and phone (390px) before calling a UI change done.
 
 ## Codebase rules
+- Simplest code that does the job. No extra features, settings or abstractions nobody asked for.
+- Only change what the request needs. Mention unrelated problems; don't fix them in the same PR.
+- Before starting, say what "done" looks like and how you'll check it. For a bug, reproduce it first, then fix it.
 - Plain static site on GitHub Pages: `index.html` + `app.js` (data, filters, cards) + `b.js` (home/tabs layout) +
   feature files (`you.js`, `music.js`, `night.js`, ...). No build step, no framework.
 - When you change a CSS/JS file, bump its `?v=` in `index.html` **and** bump `CACHE` in `sw.js`, or phones keep the old file.
