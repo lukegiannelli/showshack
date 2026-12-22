@@ -1,0 +1,2 @@
+# Weekly accuracy audit log (truth spot checks)
+2026-12-21 · truth: 13/24 correct (54%) of 24 verifiable, 1 unverifiable · wrong fields: time 2, price 7, date 0, link 2, cancelled 0, title 1 · reports: skipped (Supabase query needs a manual approval that stalled last week's audit) · freshness: 14-day target: 216/378 on target (57%) · 69 no price, 47 unchecked, 39 resale price, 31 google link, 5 no time · further out: 2395/2605 checked on time (92%)
