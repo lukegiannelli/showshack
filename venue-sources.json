@@ -1,6 +1,6 @@
 {
  "about": "Every venue the Show Shack covers, in one place. The daily refresh routine sweeps the venues checked longest ago (null = never) and writes back lastChecked, calendar and how. Add a venue here and the refresh picks it up.",
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "venues": [
   {
    "name": "Acrisure Arena",
@@ -1888,7 +1888,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEA67A/house-of-blues-anaheim-events",
-   "how": "livenation events page + /pg/2 = full window (times + TM links, no prices)",
+   "how": "livenation.com HOB Anaheim events page (Dec 30-Mar 2027, TM links, no prices)",
    "listed": 50,
    "recurring": 0,
    "lastChecked": "2026-12-22"
@@ -1956,7 +1956,7 @@
     "theater"
    ],
    "calendar": "https://www.axs.com/venues/133998/irvine-barclay-theatre-irvine-tickets",
-   "how": "AXS venue page (page 1 only) + thebarclay.org 'permalink=' show pages via search; calendar pages are empty shells; no prices",
+   "how": "not reached 2026-12-22: fetch blocked: AXS venue/event pages and thebarclay.org Nutcracker page HTTP 403",
    "listed": 31,
    "recurring": 0,
    "lastChecked": "2026-12-22"
@@ -2180,7 +2180,7 @@
     "theater"
    ],
    "calendar": "https://pacificsymphony.org/shows",
-   "how": "pacificsymphony.org/shows, philharmonicsociety.org season page, pacificchorale.org and TodayTix fetch; scfta event pages hit the queue",
+   "how": "pacificchorale.org/tis + TodayTix Book of Mormon page (authorized seller); scfta.org queue page",
    "listed": 110,
    "recurring": 0,
    "lastChecked": "2026-12-22",
@@ -2194,7 +2194,7 @@
     "theater"
    ],
    "calendar": "https://www.scfta.org/shows-events/dance-series",
-   "how": "TodayTix show pages + scfta series pages fetch; scfta event/calendar pages hit queue.scfta.org",
+   "how": "TodayTix ABT Nutcracker and Book of Mormon pages (authorized seller)",
    "listed": 11,
    "recurring": 0,
    "lastChecked": "2026-12-22",
@@ -2314,7 +2314,7 @@
     "concert"
    ],
    "calendar": "https://thecoachhouse.com/concert-schedule/",
-   "how": "/concert-schedule/ lists ~90 shows with cash+online price, doors/show and ?event_id= links (search finds it)",
+   "how": "thecoachhouse.com homepage + concert schedule; Morgan Wallen tribute moved to Sat Feb 27",
    "listed": 75,
    "recurring": 0,
    "lastChecked": "2026-12-22"
@@ -2340,7 +2340,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-parish-at-house-of-blues-boletos-anaheim/venue/74687",
-   "how": "Ticketmaster Parish venue page fetches with all events + URLs (no prices); livenation HOB Anaheim page agrees",
+   "how": "Ticketmaster Parish venue page + Live Nation HOB Anaheim page (Red Jumpsuit Apparatus 12/31 only)",
    "listed": 4,
    "recurring": 0,
    "lastChecked": "2026-12-22"
@@ -2379,7 +2379,7 @@
     "club"
    ],
    "calendar": "https://www.axs.com/venues/130984",
-   "how": "AXS venue page loads (lists only Niiko); tixr event pages via search work; tixr group + TM venue pages empty",
+   "how": "not reached 2026-12-22: fetch blocked: tixr and AXS pages HTTP 403; venue pages stale/404",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-22",
@@ -3385,7 +3385,7 @@
     "theater"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-22: Universe event pages (Wild Wednesdays, Thirsty Thursdays, Sassy Sundays) show in search but fetch returns only metadata",
+   "how": "not reached 2026-12-22: fetch blocked: universe.com page empty; hamburgermarys.com HTTP 403",
    "listed": 6,
    "recurring": 0,
    "lastChecked": null
@@ -3398,7 +3398,7 @@
     "concert"
    ],
    "calendar": "https://www.lasantaoc.com/",
-   "how": "lasantaoc.com (found via search) lists shows with times + tm-event links; no prices; AXS page empty",
+   "how": "lasantaoc.com homepage (Dec 31 only in window; no price)",
    "listed": 2,
    "recurring": 0,
    "lastChecked": "2026-12-22"
