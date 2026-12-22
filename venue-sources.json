@@ -1582,7 +1582,7 @@
     "openmic"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-21: no Coollab open mic page found || not searched (budget)",
+   "how": "not reached 2026-12-22: no Coollab open mic page in search",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-03"
@@ -1595,7 +1595,7 @@
     "concert"
    ],
    "calendar": "https://songkick.com/venues/31241-alexs-bar",
-   "how": "not reached 2026-12-21: only JamBase aggregator; no official/seller page || only JamBase (lists Bad Cop/Bad Cop 12/20, Guana Batz 1/9, Teenage Bottlerocket 1/18 etc., unconfirmed)",
+   "how": "not reached 2026-12-22: only aggregators; DICE venue page served stale copy; no official/seller event pages found",
    "listed": 5,
    "recurring": 0,
    "lastChecked": "2026-12-04",
@@ -1608,11 +1608,11 @@
    "kinds": [
     "drum"
    ],
-   "calendar": null,
-   "how": "not reached 2026-12-21: not reached: no official page for this free community event",
+   "calendar": "https://www.visitlagunabeach.com/?p=22311",
+   "how": "visitlagunabeach listing shows the full-moon drum circle date; no time/price",
    "listed": 8,
    "recurring": 0,
-   "lastChecked": "2026-12-03"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "Art studio near Fairview & Baker (address on RSVP)",
@@ -1622,7 +1622,7 @@
     "sound"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-20: not searched (budget)",
+   "how": "not reached 2026-12-22: only an old 2023 christian-reid.squarespace.com page",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -1648,7 +1648,7 @@
     "openmic"
    ],
    "calendar": "https://openmikes.org/near/90802",
-   "how": "not reached 2026-12-21: only openmikes.org || not searched (budget)",
+   "how": "not reached 2026-12-22: only openmikes.org aggregator (Mondays)",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-04"
@@ -1690,7 +1690,7 @@
     "dance"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-21: no Eventbrite page for PULSE LIVE found || not searched (budget)",
+   "how": "not reached 2026-12-22: two searches, no PULSE LIVE page",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-02"
@@ -1703,7 +1703,7 @@
     "contact"
    ],
    "calendar": "https://happeningnext.com/event/2027-long-beach-contact-improvisation-festival-eid3a0dvaxnct",
-   "how": "not reached 2026-12-20: only happeningnext aggregator (CI fest Jan 15-18, CSULB Rugby Field)",
+   "how": "not reached 2026-12-22: only happeningnext aggregator for the CI Festival",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-12"
@@ -1716,7 +1716,7 @@
     "openmic"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-21: not searched (budget) || only aggregators",
+   "how": "not reached 2026-12-22: no venue/organizer page for the open mic",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-04"
@@ -1755,7 +1755,7 @@
     "social"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-21: not searched (budget) || not searched (budget)",
+   "how": "not reached 2026-12-22: only visitlongbeach blog (lessons 7 & 8 PM Wed/Fri/Sat)",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-04"
@@ -1767,11 +1767,11 @@
    "kinds": [
     "art"
    ],
-   "calendar": null,
-   "how": "not reached 2026-12-21: not searched (budget) || not searched (budget)",
+   "calendar": "https://www.artwalkdtf.com/promotion",
+   "how": "organizer page artwalkdtf.com/promotion (via search): first Friday 6-8 PM; undated page",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-03"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "Downtown Santa Ana Artists Village",
@@ -1781,7 +1781,7 @@
     "art"
    ],
    "calendar": "https://www.active.com/glendora-ca/classes/downtown-santa-ana-arts-walk-2026",
-   "how": "not reached 2026-12-20: active.com shows only Dec 5 2026; no official page",
+   "how": "not reached 2026-12-22: no official page; LAist listing (Oct 2026) says first Saturdays 5–10 PM",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-17"
@@ -1794,7 +1794,7 @@
     "openmic"
    ],
    "calendar": "https://new.openmikes.org/open-mics-in-Costa+Mesa-CA",
-   "how": "not reached 2026-12-21: not searched (budget) || only openmikes.org aggregator",
+   "how": "not reached 2026-12-22: only openmikes.org aggregator (Wed, sign-up 7, show 7:30)",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-02"
@@ -1807,7 +1807,7 @@
     "art"
    ],
    "calendar": "https://downtownlongbeach.org/event/east-village-arts-district-second-saturday/",
-   "how": "not reached 2026-12-21: not searched (budget) || not searched (budget)",
+   "how": "not reached 2026-12-22: DTLB page only shows a past Feb 2026 date",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-04"
@@ -1847,7 +1847,7 @@
     "openmic"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-21: only artslb.org listings, no Art Through Song page || not searched (budget)",
+   "how": "not reached 2026-12-22: artslb.org events list has no Art Through Song",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-04"
@@ -1887,11 +1887,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://www.ticketmaster.com/house-of-blues-anaheim-billets-anaheim/venue/74096",
-   "how": "livenation.com HOB Anaheim events page (full window, no prices)",
+   "calendar": "https://www.livenation.com/venue/KovZpZAEA67A/house-of-blues-anaheim-events",
+   "how": "livenation events page + /pg/2 = full window (times + TM links, no prices)",
    "listed": 50,
    "recurring": 0,
-   "lastChecked": "2026-12-21"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "Huntington Beach beach (spot on RSVP)",
@@ -1955,11 +1955,11 @@
     "concert",
     "theater"
    ],
-   "calendar": "https://www.axs.com/venues/133998",
-   "how": "not reached 2026-12-21: fetch blocked: thebarclay.org article HTTP 403; zotspot page empty",
-   "listed": 26,
+   "calendar": "https://www.axs.com/venues/133998/irvine-barclay-theatre-irvine-tickets",
+   "how": "AXS venue page (page 1 only) + thebarclay.org 'permalink=' show pages via search; calendar pages are empty shells; no prices",
+   "listed": 31,
    "recurring": 0,
-   "lastChecked": "2026-12-21"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "Irvine Improv",
@@ -1996,10 +1996,10 @@
     "art"
    ],
    "calendar": "https://lagunaartmuseum.org/events/",
-   "how": "not reached 2026-12-21: not searched (budget) || not searched (budget)",
+   "how": "events page fetches, no dates; confirms First Thursdays free 6-9 PM",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-03"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "Laguna Playhouse",
@@ -2008,11 +2008,11 @@
    "kinds": [
     "theater"
    ],
-   "calendar": "https://www.todaytix.com/los-angeles/shows/47586-rent",
-   "how": "not reached 2026-12-20: not searched (budget)",
-   "listed": 2,
+   "calendar": "https://www.lagunaplayhouse.com/",
+   "how": "todaytix per-show pages (search '<show> Laguna Playhouse todaytix'); no full calendar page found",
+   "listed": 4,
    "recurring": 0,
-   "lastChecked": "2026-12-17"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "Marina Green Park",
@@ -2022,7 +2022,7 @@
     "concert"
    ],
    "calendar": "https://www.songkick.com/venues/73421-marina-green",
-   "how": "not reached 2026-12-21: no 2027 Long Beach date found || no Long Beach Keyshia Cole date found",
+   "how": "not reached 2026-12-22: no official/seller page for Keyshia Cole & Pretty Ricky",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-03"
@@ -2049,7 +2049,7 @@
     "openmic"
    ],
    "calendar": "https://openmikes.org/near/90802",
-   "how": "not reached 2026-12-21: not searched (budget) || not searched (budget)",
+   "how": "not reached 2026-12-22: only openmikes.org aggregator (Tuesdays)",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-02"
@@ -2075,7 +2075,7 @@
     "volunteer"
    ],
    "calendar": "https://visitnewportbeach.com/events/surfrider-foundation-beach-cleanup",
-   "how": "not reached 2026-12-21: Surfrider/h2oc cleanup pages seen, not fetched || not searched (budget)",
+   "how": "not reached 2026-12-22: only past one-off cleanup pages (3rd Sundays 8-10 AM)",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-04"
@@ -2087,11 +2087,11 @@
    "kinds": [
     "art"
    ],
-   "calendar": "https://www.missionviejo.gov/department/recreation",
-   "how": "not reached 2026-12-20: missionviejo.gov night market page is a 2024 copy",
+   "calendar": "https://envisionmv.com/mvevents/2026-09-19",
+   "how": "envisionmv.com page: farmers market every Sat 9-1 (page from Sep 2026); no 2027 night market dates",
    "listed": 2,
    "recurring": 2,
-   "lastChecked": "2026-12-17"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "OC Dancing Ballroom Dance Studio",
@@ -2101,7 +2101,7 @@
     "dance"
    ],
    "calendar": "https://www.5rhythms.com/classes/ShimmerWaves-290296",
-   "how": "not reached 2026-12-21: not searched (budget) || not searched (budget)",
+   "how": "not reached 2026-12-22: no studio calendar; only an ended Aug 5Rhythms event",
    "listed": 0,
    "recurring": 1,
    "lastChecked": "2026-12-04"
@@ -2114,10 +2114,10 @@
     "social"
    ],
    "calendar": "https://www.meetup.com/oc-salsa-meetup",
-   "how": "not reached 2026-12-20: not searched (budget)",
+   "how": "meetup group page shows only next ~4 events (Mon/Tue); Wednesday not visible",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-16"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "Queen Mary Waterfront",
@@ -2139,11 +2139,11 @@
    "kinds": [
     "volunteer"
    ],
-   "calendar": null,
-   "how": "not reached 2026-12-21: not searched (budget) || not searched (budget)",
+   "calendar": "https://www.justinrudd.com/beachcleanup.html",
+   "how": "organizer page lists 3rd Saturday schedule (arrive 9:30, cleanup 10:00)",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-04"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "Seaside Lagoon",
@@ -2165,11 +2165,11 @@
    "kinds": [
     "volunteer"
    ],
-   "calendar": null,
-   "how": "not reached 2026-12-21: not searched (budget) || not searched (budget)",
+   "calendar": "https://shfboc.vomo.org/initiative/shfboc-distribution-center",
+   "how": "VOMO signup page fetches: Mon–Sat, 13+ with adult; no shift times shown",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-04"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "Segerstrom Concert Hall",
@@ -2179,11 +2179,11 @@
     "concert",
     "theater"
    ],
-   "calendar": "https://www.pacificsymphony.org/",
-   "how": "pacificchorale.org/tis (official); scfta.org redirected to queue page",
-   "listed": 101,
+   "calendar": "https://pacificsymphony.org/shows",
+   "how": "pacificsymphony.org/shows, philharmonicsociety.org season page, pacificchorale.org and TodayTix fetch; scfta event pages hit the queue",
+   "listed": 110,
    "recurring": 0,
-   "lastChecked": "2026-12-21",
+   "lastChecked": "2026-12-22",
    "site": "https://www.scfta.org/"
   },
   {
@@ -2193,11 +2193,11 @@
    "kinds": [
     "theater"
    ],
-   "calendar": "https://www.scfta.org/",
-   "how": "not reached 2026-12-21: fetch blocked: scfta.org redirected to queue page; no primary 2026 page",
-   "listed": 13,
+   "calendar": "https://www.scfta.org/shows-events/dance-series",
+   "how": "TodayTix show pages + scfta series pages fetch; scfta event/calendar pages hit queue.scfta.org",
+   "listed": 11,
    "recurring": 0,
-   "lastChecked": "2026-12-19",
+   "lastChecked": "2026-12-22",
    "site": "https://scfta.org/"
   },
   {
@@ -2208,10 +2208,10 @@
     "social"
    ],
    "calendar": "https://www.eventbrite.com/e/1722740767009",
-   "how": "not reached 2026-12-20: not searched (budget)",
+   "how": "Eventbrite series page fetches: Wed, classes 8 PM, $15, 21+",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-17"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "Soka Performing Arts Center",
@@ -2233,11 +2233,11 @@
    "kinds": [
     "theater"
    ],
-   "calendar": "https://www.scr.org/plays/productions/26-27-season/",
-   "how": "scr.org production pages via search give full showtimes, no prices.",
-   "listed": 26,
+   "calendar": "https://www.scr.org/plays/plays/2026-27-season/",
+   "how": "season page + each production page give all showtimes, no prices",
+   "listed": 40,
    "recurring": 0,
-   "lastChecked": "2026-12-17"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "Spot posted on IG @ecstaticdance_oc",
@@ -2259,11 +2259,11 @@
    "kinds": [
     "sound"
    ],
-   "calendar": null,
-   "how": "not reached 2026-12-20: not searched (budget)",
-   "listed": 0,
+   "calendar": "https://www.eventbrite.com/d/ca--tustin/sound-bath/",
+   "how": "Eventbrite Tustin sound-bath listing page shows Steez events",
+   "listed": 1,
    "recurring": 0,
-   "lastChecked": "2026-12-04"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "Stillmind Wellness Center",
@@ -2273,10 +2273,10 @@
     "sound"
    ],
    "calendar": "https://www.eventbrite.com/d/ca--tustin/sound-bath/",
-   "how": "Eventbrite sound-bath list shows one Stillmind event: Donation-Based Sound Bath Journey, Wed Dec 30, 7:00 PM; event page not found via search, so not added",
-   "listed": 0,
+   "how": "Eventbrite Tustin sound-bath list (via search) shows Stillmind events",
+   "listed": 1,
    "recurring": 0,
-   "lastChecked": "2026-12-17"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "Teopahtcalli",
@@ -2286,7 +2286,7 @@
     "dance"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-21: search returned nothing relevant || not searched (budget)",
+   "how": "not reached 2026-12-22: only venunite aggregator (Primitiva Movmnt Dec 27 5 PM, unconfirmed)",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -2313,11 +2313,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://thecoachhouse.com",
-   "how": "thecoachhouse.com homepage (weekdays match; shows Dec 28-Jan 10 with prices)",
-   "listed": 70,
+   "calendar": "https://thecoachhouse.com/concert-schedule/",
+   "how": "/concert-schedule/ lists ~90 shows with cash+online price, doors/show and ?event_id= links (search finds it)",
+   "listed": 75,
    "recurring": 0,
-   "lastChecked": "2026-12-21"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "The Observatory",
@@ -2340,10 +2340,10 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-parish-at-house-of-blues-boletos-anaheim/venue/74687",
-   "how": "livenation.com HOB Anaheim events page lists The Red Jumpsuit Apparatus (The Parish) Dec 31",
-   "listed": 2,
+   "how": "Ticketmaster Parish venue page fetches with all events + URLs (no prices); livenation HOB Anaheim page agrees",
+   "listed": 4,
    "recurring": 0,
-   "lastChecked": "2026-12-21"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "The Richland",
@@ -2366,10 +2366,10 @@
     "openmic"
    ],
    "calendar": "https://www.eventbrite.com/o/20250596796",
-   "how": "Eventbrite organizer page via search: no open mic listed Dec 18-30 (Dec 23 Wed is a band, free).",
+   "how": "Eventbrite organizer page (via search) lists the monthly open mic: date, time, free",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-17"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "TIME Nightclub",
@@ -2379,10 +2379,10 @@
     "club"
    ],
    "calendar": "https://www.axs.com/venues/130984",
-   "how": "not reached 2026-12-21: fetch blocked: AXS venue page HTTP 403; others resale/aggregator",
+   "how": "AXS venue page loads (lists only Niiko); tixr event pages via search work; tixr group + TM venue pages empty",
    "listed": 3,
    "recurring": 0,
-   "lastChecked": "2026-12-20",
+   "lastChecked": "2026-12-22",
    "site": "https://timenightclub.com/"
   },
   {
@@ -2393,7 +2393,7 @@
     "art"
    ],
    "calendar": "https://www.fleamapket.com/event/long-beach-outdoor-antique-and-collectible-market/2027-05-16/",
-   "how": "not reached 2026-12-20: not searched (budget)",
+   "how": "not reached 2026-12-22: only visitlongbeach page (3rd Sun, 6:30 AM–2 PM, $10), no organizer page",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-04"
@@ -2406,7 +2406,7 @@
     "social"
    ],
    "calendar": "https://www.travelcostamesa.com/events/westwood-coast-21-line-dancing-lessons/",
-   "how": "not reached 2026-12-21: travelcostamesa pages have no line dancing details || travelcostamesa page has no line dancing details",
+   "how": "not reached 2026-12-22: travelcostamesa page has no details; no venue site in search",
    "listed": 2,
    "recurring": 2,
    "lastChecked": "2026-12-02"
@@ -2419,7 +2419,7 @@
     "sound"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-20: not searched (budget)",
+   "how": "not reached 2026-12-22: no listing tied to this name",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -2432,7 +2432,7 @@
     "dance"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-21: only directory listings || not searched (budget)",
+   "how": "not reached 2026-12-22: only directory listings in search",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -2752,10 +2752,10 @@
     "volunteer"
    ],
    "calendar": "https://www.coastkeeper.org/cleanup-oc/",
-   "how": "Search then WebFetch of coastkeeper cleanup-oc page OK (last modified Dec 7): 9-11 AM, first Saturdays, dates match; RSVP forms give the spot.",
-   "listed": 5,
+   "how": "search, then coastkeeper.org/cleanup-oc: 9-11 AM, dated list through Dec 2027 (no Sept date)",
+   "listed": 8,
    "recurring": 0,
-   "lastChecked": "2026-12-18"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "San Diego Civic Theatre",
@@ -3059,7 +3059,7 @@
     "sound"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-21: search found no Looma Birth page || not searched (budget)",
+   "how": "not reached 2026-12-22: two searches, no event page",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-12-01"
@@ -3275,7 +3275,7 @@
     "dance"
    ],
    "calendar": "https://seatgeek.ca/venues/cal-state-university-fullerton-clayes-performing-arts-center/tickets",
-   "how": "not reached 2026-12-21: not searched (budget) || not searched (budget)",
+   "how": "not reached 2026-12-22: artstickets.fullerton.edu served a stale 2024 copy; fullerton.edu/arts/events 404",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-12-05"
@@ -3303,10 +3303,10 @@
     "festival"
    ],
    "calendar": "https://www.pacificsymphony.org/great-park-live",
-   "how": "WebSearch then pacificsymphony.org page: no dated 2027 shows",
+   "how": "page fetched: no dated 2027 shows yet",
    "listed": 0,
    "recurring": 0,
-   "lastChecked": "2026-12-17"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "Sawdust Art Festival",
@@ -3317,7 +3317,7 @@
     "festival"
    ],
    "calendar": "https://www.visitlagunabeach.com/events/annual-events/sawdust-art-winter-fantasy/",
-   "how": "visitlagunabeach lists Winter Fantasy Fri-Sun Nov 22-Dec 22, 10am-7pm, $12 adult/$10 senior/$5 kids 6-12 (year not stated, conflicts with earlier Dec 4 start); not added",
+   "how": "not reached 2026-12-22: only tourism page (Winter Fantasy, no year)",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-12-17"
@@ -3346,10 +3346,10 @@
     "dance"
    ],
    "calendar": "https://www.5rhythms.com/classes/ShimmerWaves-290296",
-   "how": "WebSearch then 5rhythms.com page: 3rd Sunday monthly, 11am-12:30pm per search title, no class in Aug/Dec; $25 drop-in",
+   "how": "5rhythms page: 3rd Sunday, $25 drop-in, no class in Dec; no start time on page",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-17"
+   "lastChecked": "2026-12-22"
   },
   {
    "name": "A Noise Within",
@@ -3372,7 +3372,7 @@
     "art"
    ],
    "calendar": "https://enjoyorangecounty.com/heritage-hill-holidays/",
-   "how": "not reached 2026-12-20: not searched (budget)",
+   "how": "fetch blocked 2026-12-22: ocparks.com redirects to parks.oc.gov (PROVENANCE_REQUIRED); search parks.oc.gov directly",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-12-07"
@@ -3385,7 +3385,7 @@
     "theater"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-21: not reached: no official or Universe page in search",
+   "how": "not reached 2026-12-22: Universe event pages (Wild Wednesdays, Thirsty Thursdays, Sassy Sundays) show in search but fetch returns only metadata",
    "listed": 6,
    "recurring": 0,
    "lastChecked": null
@@ -3397,11 +3397,24 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://www.axs.com/venues/127312/la-santa-santa-ana-tickets",
-   "how": "not reached 2026-12-20: fetch blocked: AXS venue page HTTP 403; no TicketWeb page for 12/31",
-   "listed": 1,
+   "calendar": "https://www.lasantaoc.com/",
+   "how": "lasantaoc.com (found via search) lists shows with times + tm-event links; no prices; AXS page empty",
+   "listed": 2,
    "recurring": 0,
-   "lastChecked": "2026-12-20"
+   "lastChecked": "2026-12-22"
+  },
+  {
+   "name": "Samueli Theater (Segerstrom Center)",
+   "city": "Costa Mesa",
+   "region": "Orange County",
+   "kinds": [
+    "concert"
+   ],
+   "calendar": "https://www.scfta.org/shows-events/jazz-landing",
+   "how": "added 2026-12-22 (Samueli jazz series, seen by Segerstrom check)",
+   "listed": 0,
+   "recurring": 0,
+   "lastChecked": null
   }
  ],
  "sources": [
