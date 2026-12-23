@@ -1888,7 +1888,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/house-of-blues-anaheim-billets-anaheim/venue/74096",
-   "how": "TM venue 74096 (page 1 = 20 main-room shows) + TM Parish venue 74687 (19 shows) + AXS 118534; no face prices. gametime.co/venues/house_of_blues_anaheim gives resale 'from' prices. TM page 2 lists no e",
+   "how": "livenation.com HOB Anaheim and Parish pages (no prices)",
    "listed": 50,
    "recurring": 0,
    "lastChecked": "2026-12-23"
@@ -1956,7 +1956,7 @@
     "theater"
    ],
    "calendar": "https://www.axs.com/nz/venues/133998",
-   "how": "AXS NZ venue page works (first 10 of 32 shows, no prices). thebarclay.org list pages render empty; its individual show pages (found by search) do load.",
+   "how": "not reached 2026-12-23: fetch blocked: thebarclay.org and AXS pages HTTP 403",
    "listed": 31,
    "recurring": 0,
    "lastChecked": "2026-12-23"
@@ -2127,7 +2127,7 @@
     "festival"
    ],
    "calendar": "https://www.queenmary.com/new-years-eve-celebrations.htm",
-   "how": "queenmary.com NYE page via search has 2026-27 prices; no start time.",
+   "how": "queenmary.com NYE page (GA $175 advance / $195 day-of; VIP sold out)",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-23"
@@ -2180,7 +2180,7 @@
     "theater"
    ],
    "calendar": "https://www.pacificsymphony.org/shows",
-   "how": "scfta.org refused (robots, queue page). Worked: pacificchorale.org/tis, TodayTix Mormon page, pacificsymphony.org/shows, philharmonicsociety.org/concerts-tickets/calendar-of-events, TickPick.",
+   "how": "TodayTix Book of Mormon page, pacificchorale.org/tis, salutetovienna.com Costa Mesa page; scfta.org queue",
    "listed": 110,
    "recurring": 0,
    "lastChecked": "2026-12-23",
@@ -2340,7 +2340,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-parish-at-house-of-blues-boletos-anaheim/venue/74687",
-   "how": "Ticketmaster venue page lists all with event links, no prices; HOB site is JS-only",
+   "how": "livenation.com HOB Anaheim page (Red Jumpsuit Apparatus labeled Parish; no prices)",
    "listed": 4,
    "recurring": 0,
    "lastChecked": "2026-12-23"
@@ -2379,7 +2379,7 @@
     "club"
    ],
    "calendar": "https://www.axs.com/venues/130984",
-   "how": "AXS venue page loads (only Niiko x SWAE listed). No tixr/timenightclub pages for R3HAB or Wax Motif in search.",
+   "how": "not reached 2026-12-23: fetch blocked: AXS venue page and two tixr event pages HTTP 403",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-23",
@@ -3385,7 +3385,7 @@
     "theater"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-23: Universe event page loads but is an empty JS shell (no dates/price); only aggregators (gayout, curationsla) otherwise.",
+   "how": "not reached 2026-12-23: not reached: Universe page empty JS shell; Ticketmaster venue page 403",
    "listed": 6,
    "recurring": 0,
    "lastChecked": null
@@ -3398,7 +3398,7 @@
     "concert"
    ],
    "calendar": "https://www.lasantaoc.com/tm-venue/la-santa/",
-   "how": "lasantaoc.com tm-venue page + /tm-event/ pages work (times, ages; no real price). Only 12/31 and 1/23 listed.",
+   "how": "lasantaoc.com homepage + TicketWeb event page (Dec 31 9 PM, no price)",
    "listed": 2,
    "recurring": 0,
    "lastChecked": "2026-12-23"
