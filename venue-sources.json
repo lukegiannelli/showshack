@@ -1,6 +1,6 @@
 {
  "about": "Every venue the Show Shack covers, in one place. The daily refresh routine sweeps the venues checked longest ago (null = never) and writes back lastChecked, calendar and how. Add a venue here and the refresh picks it up.",
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "venues": [
   {
    "name": "Acrisure Arena",
@@ -25,10 +25,10 @@
     "theater"
    ],
    "calendar": "https://gametime.co/agua-caliente-casino-rancho-mirage-tickets/venues/show_at_agua",
-   "how": "Search then fetch gametime venue page (25 events, no event URLs); Ticketmaster/official not reached",
+   "how": "Read the livenation.com venue page and the three official aguacalientecasinos.com event pages (face price ranges).",
    "listed": 34,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-24"
   },
   {
    "name": "Backstreet Art District",
@@ -253,10 +253,10 @@
     "festival"
    ],
    "calendar": "https://www.livenation.com/artist/K8vZ917C260/beyond-wonderland-southern-california-events",
-   "how": "axs venue and event pages failed (client_error); livenation Beyond Wonderland page read: dates only",
+   "how": "countdownnye.com/tickets + Frontgate (4 PM; Thu GA $129.99 all-in); official site marks passes sold out",
    "listed": 4,
    "recurring": 0,
-   "lastChecked": "2026-12-05"
+   "lastChecked": "2026-12-24"
   },
   {
    "name": "Ontario Improv",
@@ -266,7 +266,7 @@
     "comedy"
    ],
    "calendar": "https://improv.com/ontario/calendar/",
-   "how": "improv.com/ontario/calendar plus the livenation.com Ontario Improv venue page (times and ticketweb URLs) both load",
+   "how": "improv.com/ontario/calendar + livenation venue page (Whitney Cummings Dec 31-Jan 2; no Aries Spears)",
    "listed": 107,
    "recurring": 0,
    "lastChecked": "2026-12-24",
@@ -390,10 +390,10 @@
     "concert"
    ],
    "calendar": "https://temeculawines.org/events/winery-event-calendar.php",
-   "how": "not reached 2026-12-10: budget || temeculawines.org calendar via search OK; only the 2 listed",
+   "how": "temeculawines.org events list (8:00 PM-12:30 AM, no price) and winery product page. A search snippet says sold out at $250, but fetched pages didn't confirm it, so not set",
    "listed": 2,
    "recurring": 0,
-   "lastChecked": "2026-12-03"
+   "lastChecked": "2026-12-24"
   },
   {
    "name": "Yaamava' Theater",
@@ -404,7 +404,7 @@
     "concert"
    ],
    "calendar": "https://www.axs.com/venues/128382/yaamava-theater-highland-tickets",
-   "how": "AXS venue page loads (search 'yaamava.com entertainment Yaamava Theater upcoming shows'); page 1 only (through Jan 24), no prices",
+   "how": "not reached 2026-12-24: fetch blocked: AXS and yaamava.com pages HTTP 403",
    "listed": 42,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -417,7 +417,7 @@
     "club"
    ],
    "calendar": "https://www.axs.com/venues/130846/academy-la-los-angeles-tickets",
-   "how": "AXS venue page via search works; first 10 of 22 only, no prices",
+   "how": "academy.la home + ticketweb venue page (no face prices except free RSVP Dec 24)",
    "listed": 21,
    "recurring": 0,
    "lastChecked": "2026-12-24",
@@ -582,7 +582,7 @@
     "theater"
    ],
    "calendar": "https://dolbytheatre.com/events/",
-   "how": "dolbytheatre.com/events + Ticketmaster venue page p1 (times, no prices)",
+   "how": "dolbytheatre.com events + Jinkx and Nutcracker detail pages (face prices)",
    "listed": 32,
    "recurring": 0,
    "lastChecked": "2026-12-24",
@@ -704,10 +704,10 @@
     "concert"
    ],
    "calendar": "https://grandparkla.org/nyela",
-   "how": "grandparkla.org/nyela: NYELA Dec 31 8 PM-1 AM free",
+   "how": "grandparkla.org/nyela (Dec 31, 8 PM-1 AM, free)",
    "listed": 2,
    "recurring": 0,
-   "lastChecked": "2026-12-10"
+   "lastChecked": "2026-12-24"
   },
   {
    "name": "Gold-Diggers",
@@ -800,7 +800,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEAlaA/hollywood-palladium-events",
-   "how": "Live Nation venue page lists everything with times and Ticketmaster links; no prices or status.",
+   "how": "livenation.com Palladium venue page and Hiero Day event page: times match, no face prices. Our 72/65 prices are from gametime (resale), not a valid source",
    "listed": 38,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -869,10 +869,10 @@
     "concert"
    ],
    "calendar": "https://largo-la.com (official calendar page, found via search; no times/prices shown)",
-   "how": "largo-la.com Just Announced page (official; Jan-Feb only, nothing Dec 17-31)",
+   "how": "largo-la.com home page (Jan 5 Judd Apatow $50, Jan 6 Pete Holmes $40; none of our listed shows on it)",
    "listed": 22,
    "recurring": 0,
-   "lastChecked": "2026-12-17"
+   "lastChecked": "2026-12-24"
   },
   {
    "name": "Laugh Factory",
@@ -1095,7 +1095,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAJ6daA/the-regent-theater-events",
-   "how": "livenation page covers through early Apr; ticketmaster boletos ?page=2 and ?page=3 cover Apr-Sep; no prices on any",
+   "how": "livenation.com Regent venue page: all 6 shows with matching dates and times; no prices or status shown",
    "listed": 40,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -1202,7 +1202,7 @@
     "club"
    ],
    "calendar": "https://www.vividseats.com/sound-nightclub-tickets/venue/12885",
-   "how": "vividseats venue page loads (resale, partial list); DICE pages failed; Murda Beatz 12/31 only seen on discoverlosangeles.com",
+   "how": "soundnightclub.com listings (DICE links; no times/prices)",
    "listed": 4,
    "recurring": 0,
    "lastChecked": "2026-12-24",
@@ -1217,10 +1217,10 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/teragram-ballroom-tickets-los-angeles/venue/74663?page=1",
-   "how": "teragramballroom.com/calendar (venue site; 3 shows Dec 17-31, no prices)",
+   "how": "teragramballroom.com home listing (no prices)",
    "listed": 44,
    "recurring": 0,
-   "lastChecked": "2026-12-17",
+   "lastChecked": "2026-12-24",
    "site": "https://www.teragramballroom.com/"
   },
   {
@@ -1257,7 +1257,7 @@
     "comedy"
    ],
    "calendar": "https://thecomedystore.com/calendar/by-month/",
-   "how": "Official by-month and /calendar pages load (no prices, Dec only). Learnmore Jonasi listed 12/28 7:30 but URL slug says 12/31 8 PM; check.",
+   "how": "Read thecomedystore.com calendar by-month (Dec and Jan) and comedy.tickets pages. WARNING: comedy.tickets 'from' prices look dynamic or marked up, not face value. It charges for shows the official site marks free (both Potlucks, Live from the Belly Room) and shows $956 for Learnmore, so check before applying those prices. Learnmore is on the official calendar 12/28 7:30 PM (Belly), not 12/31; the URL slug still says 12/31 8 PM and comedy.tickets lists 12/31. 12/29 8:30 PM OR is now titled 'The Regulars'.",
    "listed": 41,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -1337,7 +1337,7 @@
     "comedy"
    ],
    "calendar": "https://groundlings.com/shows",
-   "how": "groundlings.com/shows WebFetch works (dates+times, no prices)",
+   "how": "Read groundlings.com/shows, some show pages and the NYE purchase page. Not explicitly dated, so omitted: Sunday Company 12/27 (show page: $22 advance), Crazy Uncle Joe 12/30 ($22 advance) and Lights Up 1/2. Sold-out labels for 12/26 and 1/2 4PM appeared only in a search snippet, not in the fetched pages, so no status set.",
    "listed": 15,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -1364,7 +1364,7 @@
     "concert"
    ],
    "calendar": "https://app.discotech.me/events/38307662-mayan-fridays-at-the-mayan",
-   "how": "Discotech event page lists the upcoming 3; AXS page shows no events; Time Out says it closed late 2025 with planned 2026 reopening - verify status",
+   "how": "mayanmusicvenue.com/events (operating; CLOSED Fri Dec 25)",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -1462,7 +1462,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-wiltern-billets-los-angeles/venue/73790",
-   "how": "Ticketmaster venue pages via search: page 1 (Dec 24-Feb 13) and page=3 (May on) work; page=2 is a stale past-date copy; no prices",
+   "how": "livenation.com Wiltern events page (all 6 shows, times match; no prices)",
    "listed": 69,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -1729,7 +1729,7 @@
     "comedy"
    ],
    "calendar": "https://www.axs.com/venues/132119",
-   "how": "AXS venue page loads, page 1 only (through Jan 10), no prices",
+   "how": "Read thecomedyandmagicclub.com/events/ (official, with face prices; tickets via etix). AXS event page returned 403.",
    "listed": 26,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -1888,7 +1888,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEA67A/house-of-blues-anaheim-events",
-   "how": "livenation.com venue page + /pg/2 (no prices); Saint Levant 4/27 not on LN (4/29 is) - likely duplicate",
+   "how": "Read the livenation.com venue page (no prices). Ticketmaster returned 403 and anaheim.houseofblues.com 429. Our Armnhmr prices come from gametime (resale); a search snippet showed $59-60 for 1/1 on Ticketmaster, but I did not read that page, so it is not set.",
    "listed": 50,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -1956,7 +1956,7 @@
     "theater"
    ],
    "calendar": "https://www.axs.com/venues/133998/irvine-barclay-theatre-irvine-tickets",
-   "how": "AXS venue page (page 1 only, no prices) + thebarclay.org permalinks and AXS event pages via search; thebarclay.org list pages render empty",
+   "how": "not reached 2026-12-24: fetch blocked: AXS and thebarclay.org pages HTTP 403",
    "listed": 31,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -2127,10 +2127,10 @@
     "festival"
    ],
    "calendar": "https://www.queenmary.com/new-years-eve-celebrations.htm",
-   "how": "queenmary.com NYE page (GA $175 advance / $195 day-of; VIP sold out)",
+   "how": "queenmary.com NYE page (2026/27): GA $175 advance / $195 day-of, VIP sold out, no start time",
    "listed": 1,
    "recurring": 0,
-   "lastChecked": "2026-12-23"
+   "lastChecked": "2026-12-24"
   },
   {
    "name": "Rosie's Dog Beach",
@@ -2340,7 +2340,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-parish-at-house-of-blues-boletos-anaheim/venue/74687",
-   "how": "ticketmaster boletos venue page lists Parish only; livenation HOB Anaheim page marks Parish rooms; no prices",
+   "how": "livenation.com HOB Anaheim events page (Red Jumpsuit only Parish show; no prices)",
    "listed": 4,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -2379,7 +2379,7 @@
     "club"
    ],
    "calendar": "https://www.axs.com/venues/130984/time-nightclub-costa-mesa-tickets",
-   "how": "AXS venue page loads but lists only Niiko x SWAE; tixr pages render no details",
+   "how": "not reached 2026-12-24: fetch blocked: tixr and AXS pages 403; venue page 404",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-24",
@@ -2485,7 +2485,7 @@
     "concert"
    ],
    "calendar": "https://bellyup.com/dates/tw-city/Solana+Beach",
-   "how": "bellyup.com/dates/tw-city/Solana+Beach loads: face prices and sold-out, mostly no dates or times; page 2 prices look misaligned, so not used.",
+   "how": "bellyup.com listings and show pages plus ticketweb pages; all 13 found. Temper-style note: Floozies date and Patrick Warburton time not independently restated",
    "listed": 105,
    "recurring": 0,
    "lastChecked": "2026-12-24",
@@ -2566,7 +2566,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/house-of-blues-san-diego-billets-san-diego/venue/82551",
-   "how": "Main room: Ticketmaster venue page. Voodoo Room: livenation.com/venue/KovZ917AI8j (search 'Voodoo Room House of Blues San Diego'). No prices",
+   "how": "not reached 2026-12-24: fetch blocked: Ticketmaster venue page 403; houseofblues.com 429",
    "listed": 86,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -2767,7 +2767,7 @@
    ],
    "calendar": "https://www.sandiegotheatres.org/calendar-list",
    "site": "https://sandiegotheatres.org/events/",
-   "how": "sandiegotheatres.org calendar-list and /events/detail pages load; first 9 events only, no prices.",
+   "how": "sandiegotheatres.org Elf page (all 7 dates/times match; on sale; no prices)",
    "listed": 59,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -3081,7 +3081,7 @@
    "region": "",
    "kinds": [],
    "calendar": "https://www.mlb.com/padres/tickets/concerts",
-   "how": "mlb.com/padres concerts + /tickets/events via search; dates and ticket links, no times or prices",
+   "how": "Primary seller (leapevents) event pages for Temper and Proper; face prices exclude fees; mlb.com concerts returned HTTP 406",
    "listed": 14,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -3217,7 +3217,7 @@
    ],
    "calendar": "https://www.sandiegotheatres.org/calendar-list",
    "site": "https://sandiegotheatres.org/events/",
-   "how": "sandiegotheatres.org calendar-list and detail pages load; no prices.",
+   "how": "sandiegotheatres.org Nutcracker and Jinkx & DeLa pages (on sale, no prices)",
    "listed": 41,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -3385,7 +3385,7 @@
     "theater"
    ],
    "calendar": "https://www.hamburgermarys.com/longbeach/events",
-   "how": "Official events page works (search with allowed_domains hamburgermarys.com); weekly lineup, no prices or years; Universe event pages are empty JS shells",
+   "how": "not reached 2026-12-24: fetch blocked: hamburgermarys.com pages HTTP 403; Universe pages title-only; Eventbrite organizer page empty",
    "listed": 25,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -3398,7 +3398,7 @@
     "concert"
    ],
    "calendar": "https://www.lasantaoc.com/",
-   "how": "Search with allowed_domains lasantaoc.com/ticketweb.com gives homepage + TicketWeb pages; doors times on TicketWeb",
+   "how": "Read lasantaoc.com and the TicketWeb event page. No price on either page (a search snippet said a free early-bird tier, not confirmed). Next show after 12/31 is 1/23, outside the window.",
    "listed": 2,
    "recurring": 0,
    "lastChecked": "2026-12-24"
