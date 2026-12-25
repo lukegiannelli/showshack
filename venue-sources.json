@@ -1,6 +1,6 @@
 {
  "about": "Every venue the Show Shack covers, in one place. The daily refresh routine sweeps the venues checked longest ago (null = never) and writes back lastChecked, calendar and how. Add a venue here and the refresh picks it up.",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "venues": [
   {
    "name": "Acrisure Arena",
@@ -1676,7 +1676,7 @@
    ],
    "calendar": "https://improv.com/brea/calendar/",
    "site": "https://improv.com/brea/",
-   "how": "search limited to improv.com, then fetch https://improv.com/calendar/brea/dec-2026/ result: full list to Apr 29, no prices; AXS gives first 10 times",
+   "how": "improv.com/calendar/brea/dec-2026/ and ticketweb venue page for dates/times; improv.com comic pages for 'starts at' prices (ticketweb pages show none)",
    "listed": 119,
    "recurring": 0,
    "lastChecked": "2026-12-25"
@@ -1742,7 +1742,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAF6JkA/the-observatory-events",
-   "how": "Livenation Observatory page (through Apr 5) + fr-ca pg/2 (Apr 8-Jun 11); TM links and times, no prices. TM venue page is stale",
+   "how": "livenation.com/venue/KovZpZAF6JkA/the-observatory-events; only Constellation show in window is Tornadic; page text was truncated, listings start Jan 2",
    "listed": 27,
    "recurring": 0,
    "lastChecked": "2026-12-25"
@@ -1888,7 +1888,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEA67A/house-of-blues-anaheim-events",
-   "how": "livenation venue page + /pg/2 gave all 53 listings with times and Ticketmaster links (no prices); ticketmaster.com venue page also loaded",
+   "how": "livenation.com venue page (KovZpZAEA67A) listed Dec 30 to Jan 8 with times and TM links, no prices",
    "listed": 50,
    "recurring": 0,
    "lastChecked": "2026-12-25"
@@ -1969,7 +1969,7 @@
     "comedy"
    ],
    "calendar": "https://improv.com/calendar/irvine/jan-2027/",
-   "how": "search results give improv.com/calendar/irvine/jan-2027/ and /irvine/calendar/feb-2027/ (full list to June, no prices); ticketweb event pages via search give price/time",
+   "how": "improv.com irvine dec-2026 and jan-2027 calendars; improv.com comic pages for prices and wait-list status; ticketweb event pages for times. Chris Millhouse 12/30 is NOT on the Dec calendar and its ticketweb page 404s (possibly pulled; Millhouse's improv.com page shows a Hollywood Improv show that night instead)",
    "listed": 122,
    "recurring": 0,
    "lastChecked": "2026-12-25",
@@ -2009,7 +2009,7 @@
     "theater"
    ],
    "calendar": "https://www.todaytix.com/los-angeles/collections/laguna-playhouse",
-   "how": "todaytix Laguna Playhouse collection page lists every show with from-price",
+   "how": "todaytix show page: run ends 12/27; 12/26 at 12 PM (from $56) and 4 PM ($60); 12/27 also 12 PM and 4 PM ($60). lagunaplayhouse.com pages came back empty. A search snippet mentions 'The Golden Age of Musicals' on 1/8, unverified, so it is not listed as new",
    "listed": 5,
    "recurring": 0,
    "lastChecked": "2026-12-25"
@@ -2127,7 +2127,7 @@
     "festival"
    ],
    "calendar": "https://www.queenmary.com/new-years-eve-celebrations.htm",
-   "how": "queenmary.com NYE page for NYE; insomniac.com/events/long-beach-ca/ for Zombie Apocalypse dates",
+   "how": "queenmary.com NYE page: Dec 31, GA $175 advance / $195 day-of, VIP sold out, no start time. Only the NYE page was read",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-25"
@@ -2273,7 +2273,7 @@
     "sound"
    ],
    "calendar": "https://www.eventbrite.com/d/ca--tustin/sound-bath/",
-   "how": "Eventbrite Tustin list shows a Wednesday 7:15 PM Pay What You Can series, undated; no event URL",
+   "how": "not reached 2026-12-25: fetch blocked: Eventbrite Tustin and Huntington Beach lists returned 405; the one Eventbrite event page that loaded was the ended July 8 session. Only aggregators (venunite) show Dec 30 7:00 PM, so it is not counted as seen",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-25"
@@ -2340,7 +2340,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEA67A/house-of-blues-anaheim-events",
-   "how": "livenation HOB Anaheim page 1 lists all Parish shows with TM links; no prices; TM venue page renders no events",
+   "how": "livenation.com HOB Anaheim venue page; only Parish-labelled show in window is Red Jumpsuit Apparatus; no prices",
    "listed": 4,
    "recurring": 0,
    "lastChecked": "2026-12-25"
@@ -2366,7 +2366,7 @@
     "openmic"
    ],
    "calendar": "https://www.eventbrite.com/o/20250596796",
-   "how": "Eventbrite organizer page lists open mic and nightly shows",
+   "how": "eventbrite.com/o/20250596796 organizer page, Dec 26 to Jan 8; paid shows' prices not shown",
    "listed": 8,
    "recurring": 1,
    "lastChecked": "2026-12-25"
@@ -2379,7 +2379,7 @@
     "club"
    ],
    "calendar": "https://www.axs.com/venues/130984/time-nightclub-costa-mesa-tickets",
-   "how": "AXS venue page loaded (stored copy 12/24, only Niiko x SWAE); tixr empty shell; ticketweb refused",
+   "how": "not reached 2026-12-25: fetch blocked: 403 on both AXS venue URLs and tixr (group and R3HAB pages); ticketweb event pages 404; timenightclub.com/event/wax-motif/ is a 2024 page",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-25",
@@ -3385,7 +3385,7 @@
     "theater"
    ],
    "calendar": "https://www.hamburgermarys.com/longbeach/events",
-   "how": "official events page loaded today (URL from search); ticketmaster.ca venue/74851 gave Wednesday dates; Universe pages title-only",
+   "how": "not reached 2026-12-25: fetch blocked: 403 on hamburgermarys.com/longbeach and /longbeach/events, the ticketmaster.com venue page and a ticketmaster.ca artist page",
    "listed": 25,
    "recurring": 0,
    "lastChecked": "2026-12-25"
@@ -3398,7 +3398,7 @@
     "concert"
    ],
    "calendar": "https://www.lasantaoc.com/",
-   "how": "lasantaoc.com plus Ticketmaster venue 74735 (via search) both show only 12/31 and 1/23; no prices.",
+   "how": "lasantaoc.com homepage: only 12/31 in window, 9:00 PM, no price",
    "listed": 2,
    "recurring": 0,
    "lastChecked": "2026-12-25"
