@@ -17,7 +17,7 @@
 "til": 23.2,
 "gid": "ChIJ1yf9U_Xc3IARldkj0KYVcN8",
 "hs": "g",
-"hu": "2026-12-16",
+"hu": "2026-12-26",
 "wk": [
 [
 0,
@@ -485,7 +485,7 @@
 "til": 26.0,
 "gid": "ChIJQ6Mnh7PFwoAR0ZN5z8FK3y4",
 "hs": "g",
-"hu": "2026-12-16",
+"hu": "2026-12-26",
 "wk": [
 [
 0,
@@ -659,7 +659,7 @@
 "h": "Till 1 AM, 11 PM Sun, midnight Wed–Thu, closed Mon–Tue",
 "til": 25.0,
 "hs": "g",
-"hu": "2026-12-16",
+"hu": "2026-12-26",
 "wk": [
 [
 0,
@@ -1811,7 +1811,7 @@
 30,
 80
 ],
-"hu": "2026-12-15"
+"hu": "2026-12-26"
 },
 {
 "n": "Pip's on La Brea",
@@ -2186,7 +2186,7 @@
 },
 "gid": "ChIJ-VCetFtT2YARLsCJsJCuQPM",
 "hs": "g",
-"hu": "2026-12-16",
+"hu": "2026-12-26",
 "gp": [
 20,
 30
@@ -3556,7 +3556,7 @@
 "h": "Till 9 PM, 10 PM Fri–Sat",
 "til": 22.0,
 "hs": "g",
-"hu": "2026-12-16",
+"hu": "2026-12-26",
 "wk": [
 [
 0,
@@ -3617,7 +3617,7 @@
 "src": "osm",
 "gid": "ChIJobNaHIO4woARmjJB77L7Heg",
 "hs": "g",
-"hu": "2026-12-16",
+"hu": "2026-12-26",
 "wk": [
 [
 0,
@@ -4855,9 +4855,9 @@
 ],
 "gp": [
 20,
-70
+30
 ],
-"hu": "2026-12-15"
+"hu": "2026-12-26"
 },
 {
 "n": "The Boiling Crab",
@@ -4918,7 +4918,7 @@
 20,
 80
 ],
-"hu": "2026-12-15"
+"hu": "2026-12-26"
 },
 {
 "n": "The Boiling Crab",
@@ -4979,7 +4979,7 @@
 20,
 80
 ],
-"hu": "2026-12-15"
+"hu": "2026-12-26"
 },
 {
 "n": "Haidilao Hot Pot",
@@ -5436,7 +5436,7 @@
 },
 "gid": "ChIJs8sSha_X3IAR4rxBXvHDE-I",
 "hs": "g",
-"hu": "2026-12-16",
+"hu": "2026-12-26",
 "wk": [
 [
 0,
@@ -5496,7 +5496,7 @@
 "h": "Till 11 PM",
 "til": 23.0,
 "hs": "g",
-"hu": "2026-12-16",
+"hu": "2026-12-26",
 "deal": {
 "t": "Happy hour: $3, $6 and $9 sushi, bites and cocktails",
 "d": "Mon–Fri 3–6 PM, sushi bar & lounge, not on holidays",
@@ -5880,7 +5880,7 @@ null
 "src": "osm",
 "gid": "ChIJSRvZ1yHGwoARcLrfvc-APl4",
 "hs": "g",
-"hu": "2026-12-16",
+"hu": "2026-12-26",
 "wk": [
 [
 0,
@@ -6038,7 +6038,7 @@ null
 "gid": "ChIJCyut3fC8woARXveMIyXrGWU",
 "til": 22.0,
 "hs": "g",
-"hu": "2026-12-16",
+"hu": "2026-12-26",
 "wk": [
 [
 0,
@@ -6191,14 +6191,14 @@ null
 ],
 "lat": 34.09894,
 "lon": -118.33136,
-"h": "Till 2 AM, midnight Wed, closed Mon, Sun",
+"h": "Till 2 AM, closed Mon, Sun",
 "u": "https://hollywoodpartnership.com/go/bar-lis",
 "geo": "amenity",
 "src": "web",
 "gid": "ChIJ7_ZmZnq_woARM5bhOgi8kXw",
 "til": 26.0,
 "hs": "g",
-"hu": "2026-12-16",
+"hu": "2026-12-26",
 "wk": [
 [
 2,
@@ -6208,7 +6208,7 @@ null
 [
 3,
 1080,
-1440
+1560
 ],
 [
 4,
@@ -6308,7 +6308,7 @@ null
 "geo": "amenity",
 "src": "web",
 "gid": "ChIJ4Tk4iBQb24ARXDC6PU0MbZo",
-"hu": "2026-12-16"
+"hu": "2026-12-26"
 },
 {
 "n": "The Rooftop at Andaz San Diego",
@@ -8604,7 +8604,7 @@ null
 "src": "osm",
 "gid": "ChIJq25yHpv_24ARQtsH2buPm_A",
 "hs": "g",
-"hu": "2026-12-16",
+"hu": "2026-12-26",
 "wk": [
 [
 0,
@@ -8946,7 +8946,7 @@ null
 10,
 20
 ],
-"hu": "2026-12-15"
+"hu": "2026-12-26"
 },
 {
 "n": "Fuego Hibachi",
@@ -9730,7 +9730,7 @@ null
 "src": "osm",
 "gid": "ChIJi_7ynA0tw4ARkDQrK_rURyM",
 "hs": "g",
-"hu": "2026-12-16",
+"hu": "2026-12-26",
 "wk": [
 [
 0,
@@ -12941,11 +12941,7 @@ null
 1440
 ]
 ],
-"hu": "2026-12-15",
-"gp": [
-20,
-30
-]
+"hu": "2026-12-26"
 },
 {
 "n": "Extraordinary Desserts",
