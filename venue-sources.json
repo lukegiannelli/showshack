@@ -1690,7 +1690,7 @@
     "dance"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-26: No official or seller page surfaced; only the venunite aggregator.",
+   "how": "not reached 2026-12-26: No Eventbrite event URL surfaced in search; the one category page tried returned 405. Snippets only for Jan 9.",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-02"
@@ -1742,7 +1742,7 @@
     "concert"
    ],
    "calendar": "https://livenation.com/venue/KovZpZAF6JkA/the-observatory-events",
-   "how": "LN venue page covers Jan to early Apr; ticketmaster.com/constellation-room-boletos-santa-ana/venue/74683?page=1 covers Apr-May. Both from search.",
+   "how": "livenation.com/venue/KovZ917AGff page, no prices. It lists Black Flag at The Observatory (main room), not Constellation Room, so our venue for that show looks wrong.",
    "listed": 27,
    "recurring": 0,
    "lastChecked": "2026-12-26"
@@ -1833,7 +1833,7 @@
     "concert"
    ],
    "calendar": "https://gardenamp.com/",
-   "how": "Search 'Garden Amp gardenamp.com' surfaces gardenamp.com/ (full list, no times/prices); TM venue 74785 page 1 gives times + ticketweb links; ticketweb event pages via search give price.",
+   "how": "gardenamp.com/ (full list) + livenation.com/venue/KovZ917APd3/garden-amp-events (times); ticketweb event pages via search. Only Dinerboy and Ska pages showed face prices.",
    "listed": 29,
    "recurring": 0,
    "lastChecked": "2026-12-26",
@@ -1888,7 +1888,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEA67A/house-of-blues-anaheim-events",
-   "how": "Search livenation.com for KovZpZAEA67A: ?linkId= URL = shows to late Mar, /pg/2 = Apr-May (TM links, no prices); gametime venue page gives resale prices. houseofblues /shows redirect refused.",
+   "how": "livenation.com/venue/KovZpZAEA67A page (to Jan 16+), no prices. Includes The Parish room. Our gametime prices on Armnhmr and Wild Child are resale and were not verified.",
    "listed": 50,
    "recurring": 0,
    "lastChecked": "2026-12-26"
@@ -2127,7 +2127,7 @@
     "festival"
    ],
    "calendar": "https://www.queenmary.com/new-years-eve-celebrations.htm",
-   "how": "NYE page via search: GA $175 advance/$195 day-of, VIP sold out, no start time. events.htm lists no dates.",
+   "how": "queenmary.com/new-years-eve-celebrations.htm: GA $175 advance, $195 day-of; VIP sold out; no start time.",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-26"
@@ -2340,7 +2340,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/the-parish-at-house-of-blues-boletos-anaheim/venue/74687",
-   "how": "Ticketmaster Parish venue page via search gives the full list (stored copy of 12-22); no prices",
+   "how": "livenation.com/venue/KovZpZAEA67A/house-of-blues-anaheim-events (labels Parish shows). Ticketmaster returned 403 and the HOB Parish page 429.",
    "listed": 4,
    "recurring": 0,
    "lastChecked": "2026-12-26"
@@ -2366,7 +2366,7 @@
     "openmic"
    ],
    "calendar": "https://www.eventbrite.com/o/20250596796",
-   "how": "Organizer page shows only 12 (to Jan 8); later shows found via WebSearch limited to eventbrite.com, then each event page. wayfarercm.com/calendar is empty.",
+   "how": "eventbrite.com/o/the-wayfarer-20250596796 (12 events, to Jan 8) plus the Del Sol, Planet Caravan and NYE event pages. Times all match; paid-show prices not shown.",
    "listed": 19,
    "recurring": 1,
    "lastChecked": "2026-12-26"
@@ -2379,7 +2379,7 @@
     "club"
    ],
    "calendar": "https://www.axs.com/venues/130984/time-nightclub-costa-mesa-tickets",
-   "how": "AXS venue page loads (lists only Niiko x SWAE). ticketweb refused at site; tixr r3hab page empty; songkick loads.",
+   "how": "not reached 2026-12-26: fetch blocked: AXS venue URLs and the Tixr R3HAB page 403; TicketWeb Wax Motif 404. Songkick (not official, so not counted) marks Niiko x SWAE on Dec 26 as CANCELED; unconfirmed, worth a manual check today.",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-26",
@@ -3385,7 +3385,7 @@
     "theater"
    ],
    "calendar": "https://www.hamburgermarys.com/longbeach",
-   "how": "hamburgermarys.com/longbeach (from search) loaded today; shows only the next weekend's 3 events, no prices.",
+   "how": "not reached 2026-12-26: fetch blocked: hamburgermarys.com/longbeach and /longbeach/events both 403. Universe pages loaded empty; the one Eventbrite page fetched ended in 2025. Nothing verified.",
    "listed": 24,
    "recurring": 0,
    "lastChecked": "2026-12-26"
@@ -3398,7 +3398,7 @@
     "concert"
    ],
    "calendar": "https://www.lasantaoc.com/tm-venue/la-santa/",
-   "how": "tm-venue page via search restricted to lasantaoc.com; lists both shows.",
+   "how": "lasantaoc.com/ homepage: main Shows list goes from Dec 31 straight to Jan 23. /calendar/ didn't load.",
    "listed": 2,
    "recurring": 0,
    "lastChecked": "2026-12-26"
