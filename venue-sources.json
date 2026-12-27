@@ -1,6 +1,6 @@
 {
  "about": "Every venue the Show Shack covers, in one place. The daily refresh routine sweeps the venues checked longest ago (null = never) and writes back lastChecked, calendar and how. Add a venue here and the refresh picks it up.",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "venues": [
   {
    "name": "Acrisure Arena",
@@ -1690,7 +1690,7 @@
     "dance"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-27: only an aggregator (venunite) surfaced; it links a meetup event that search didn't return",
+   "how": "not reached 2026-12-27: fetch blocked: two Eventbrite city pages from search returned 405",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-02"
@@ -1742,7 +1742,7 @@
     "concert"
    ],
    "calendar": "https://livenation.com/venue/KovZpZAF6JkA/the-observatory-events",
-   "how": "livenation KovZpZAF6JkA page lists all Observatory rooms with times and ticketmaster links, no prices; ticketmaster venue 74683 page is stale",
+   "how": "livenation.com/venue/KovZpZAF6JkA/the-observatory-events (to Jan 15); no prices. Black Flag has no room listed there, so it may not be in the Constellation Room. observatoryoc.com 429",
    "listed": 27,
    "recurring": 0,
    "lastChecked": "2026-12-27"
@@ -1888,7 +1888,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEA67A/house-of-blues-anaheim-events",
-   "how": "livenation venue page + /pg/2 give the full list with TM links; TM Parish page (venue/74687) too; no face prices; gametime venue page has resale prices",
+   "how": "livenation.com/venue/KovZpZAEA67A/house-of-blues-anaheim-events (to Jan 9, next is Jan 15); no prices. Broadway Rave is in The Parish room, so it is filed under the wrong venue here. Existing gametime resale prices not confirmable",
    "listed": 50,
    "recurring": 0,
    "lastChecked": "2026-12-27"
@@ -1956,7 +1956,7 @@
     "theater"
    ],
    "calendar": "https://www.axs.com/uk/venues/133998/irvine-barclay-theatre-irvine-tickets",
-   "how": "AXS UK venue page lists dates/times (page 1 = 10 shows); thebarclay show pages via search; thebarclay calendar page is empty",
+   "how": "not reached 2026-12-27: fetch blocked: AXS UK venue page 403 and thebarclay IBT_Events 403",
    "listed": 36,
    "recurring": 0,
    "lastChecked": "2026-12-27"
@@ -2127,7 +2127,7 @@
     "festival"
    ],
    "calendar": "https://www.queenmary.com/new-years-eve-celebrations.htm",
-   "how": "official NYE page: GA $175 advance/$195 day-of, VIP sold out, no start time",
+   "how": "queenmary.com NYE page: GA $175 advance/$195 day-of, VIP sold out, no start time",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-27"
@@ -2260,7 +2260,7 @@
     "sound"
    ],
    "calendar": "https://www.eventbrite.de/d/ca--tustin/sound-bath",
-   "how": "Foreign-domain Eventbrite city list shows the listing",
+   "how": "eventbrite.sg Tustin sound-bath list shows it Sun Jan 10, 5:00 PM (no price)",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-27"
@@ -2340,7 +2340,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEA67A/house-of-blues-anaheim-events",
-   "how": "livenation HOB Anaheim page (labels Parish shows, gives TM links); Ticketmaster Parish venue page also loaded this time",
+   "how": "livenation HOB Anaheim venue page labels Parish shows; no prices. Ticketmaster venue 74687 403. The only other Parish show in the window, Broadway Rave (Jan 9), we already list under House of Blues Anaheim",
    "listed": 4,
    "recurring": 0,
    "lastChecked": "2026-12-27"
@@ -2366,7 +2366,7 @@
     "openmic"
    ],
    "calendar": "https://www.eventbrite.com/o/20250596796",
-   "how": "eventbrite.com/o/20250596796 worked (12 events, to Jan 8; copy dated Dec 25); the /o/the-wayfarer- variant is a stale empty copy. Songkick for later dates",
+   "how": "eventbrite.com/o/20250596796 (12 events to Jan 9, may be capped at 12); ticketed event pages show no price",
    "listed": 17,
    "recurring": 1,
    "lastChecked": "2026-12-27"
@@ -3385,7 +3385,7 @@
     "theater"
    ],
    "calendar": "https://www.hamburgermarys.com/longbeach/events",
-   "how": "hamburgermarys.com/longbeach/events loads now (surfaced via extended search); universe event pages load empty; no prices anywhere",
+   "how": "not reached 2026-12-27: fetch blocked: hamburgermarys.com /longbeach/events and /events/dining-with-the-divas-drag-show both 403; universe.com/events/H81NM4 loads empty",
    "listed": 22,
    "recurring": 0,
    "lastChecked": "2026-12-27"
