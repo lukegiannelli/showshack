@@ -52,6 +52,13 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
       ok(`No script errors on Home at ${vp.width}px`, !p._errs.length, p._errs.join(" | "));
       await p.context().close();
     }
+    // 1a. What's new never opens on its own for a returning visitor; Settings still opens it
+    { const p = await page(br, { init: () => { localStorage.setItem("shack-onboarded", "1"); } });
+      await p.waitForTimeout(1800);
+      ok("No pop-up on Home for a returning visitor", !(await p.$("dialog[open]")));
+      await p.click("#bSetBtn"); await p.click("[data-snew]");
+      ok("What's new still opens from Settings", !!(await p.$("#bNew[open]")));
+      await p.context().close(); }
     // 1b. Trust: every card says where it came from; no ticket button unless the link is the show's own page;
     //     "Link broken?" sends a report with no sign-in (report_listing)
     { let sent = null;

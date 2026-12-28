@@ -328,7 +328,7 @@ function trust(){const m=window.SHACK_META||{},el=$("bInfo");if(!el||!state.even
   set("n",state.events.length.toLocaleString());set("upd",m.lastRun?ago(m.lastRun):"daily");
   set("tmn",tm?tm[1]:"daily");set("tm",tm?`Ticketmaster prices got re-checked ${ago(m.tmRun)}.`:"Ticketmaster prices get re-checked daily.");
   set("rec",state.events.filter(isRec).length+" weekly and monthly series");}
-/* ---- What's new: a one-time sheet (again from Settings) with a "Show me" for each thing ---- */
+/* ---- What's new: a sheet opened from Settings (never pops up on its own) with a "Show me" for each thing ---- */
 const WN_VER="2026-11";
 const WHATSNEW=[["🍜","Space ramen","Pull the disco ball down. Four swipes serve a random food spot and afters.",()=>{goHome();setTimeout(()=>$("disco").scrollIntoView({behavior:"smooth",block:"center"}),250);}],
   ["🆕","New rows on Home","Just announced, Because you're into, and your going-out streak.",()=>{goHome();setMore(true);setTimeout(()=>{const t=[$("bBecBox"),$("bFreshBox")].find(x=>x&&!x.hidden);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});},250);}],
@@ -993,6 +993,7 @@ else show("home",true);
   const tap=sel=>{let n=0;const t=()=>{const b=document.querySelector(sel);if(b)b.click();else if(n++<40)setTimeout(t,150);};t();};
   setTimeout(()=>{if(g==="tonight"){state.when="tonight";openResults("all");}else if(g==="saved")tap('#bTabs [data-tab="saved"]');
     else if(g==="plan")tap('#bTabs [data-tab="budget"]');else if(g==="afters")tap('[data-spots="after"]');},250);})();
-setTimeout(()=>{let seen="";try{seen=SH.store.raw("shack-new")||"";}catch(e){}if(window.SHACK_FIRST){try{SH.store.put("shack-new",WN_VER);}catch(e){}return;}if(seen!==WN_VER&&screen==="home"&&!document.querySelector("dialog[open],#nightView,#bCmp:not([hidden])"))whatsNew();},1600);
+// mark a first visit as seen, so the welcome walkthrough only ever runs once (What's new opens from Settings only)
+if(window.SHACK_FIRST)setTimeout(()=>{try{SH.store.put("shack-new",WN_VER);}catch(e){}},1600);
 })();
 
