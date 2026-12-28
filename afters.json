@@ -14127,6 +14127,22 @@ null
 null
 ],
 "hu": "2026-12-21"
+},
+{
+"n": "The Butcher, The Baker, and The Cappuccino Maker",
+"c": "burger",
+"city": "West Hollywood",
+"a": "8653 West Sunset Boulevard",
+"t": [
+"~7 min walk from The Comedy Store"
+],
+"lat": 34.09219,
+"lon": -118.38054,
+"geo": "osm",
+"src": "osm",
+"added": "2026-12-28",
+"zip": "90069",
+"u": "https://www.bbcmcafe.com"
 }
 ]
 }
