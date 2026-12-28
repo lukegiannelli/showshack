@@ -24,11 +24,11 @@
     "concert",
     "theater"
    ],
-   "calendar": "https://gametime.co/agua-caliente-casino-rancho-mirage-tickets/venues/show_at_agua",
-   "how": "Read the livenation.com venue page and the three official aguacalientecasinos.com event pages (face price ranges).",
-   "listed": 34,
+   "calendar": "https://www.livenation.com/venue/KovZ917A2Af/the-show-at-agua-caliente-casino-rancho-mirage-events",
+   "how": "Live Nation venue page (dates/times) + aguacalientecasinos.com/agua-event/ pages (face prices) via search.",
+   "listed": 33,
    "recurring": 0,
-   "lastChecked": "2026-12-24"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Backstreet Art District",
@@ -199,11 +199,11 @@
     "concert",
     "theater"
    ],
-   "calendar": "https://www.songkick.com/venues/513281-fox-performing-arts-center",
-   "how": "songkick partial list (5 of 10) read; axs refused, gametime page unreadable, no times/prices",
-   "listed": 19,
+   "calendar": "https://www.ticketmaster.com/fox-performing-arts-center-billets-riverside/venue/90322",
+   "how": "TM venue page via search (20 events, event URLs + times, no prices).",
+   "listed": 20,
    "recurring": 0,
-   "lastChecked": "2026-12-07"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Glen Helen Amphitheater",
@@ -265,11 +265,11 @@
    "kinds": [
     "comedy"
    ],
-   "calendar": "https://improv.com/ontario/calendar/",
-   "how": "improv.com/ontario/calendar + livenation venue page (Whitney Cummings Dec 31-Jan 2; no Aries Spears)",
-   "listed": 106,
+   "calendar": "https://improv.com/calendar/ontario/jan-2027/",
+   "how": "livenation.com/venue/KovZpZAknA1A/ontario-improv-events (times, ticketweb links) + improv.com/calendar/ontario/<mon-yyyy>/ via search; no prices.",
+   "listed": 121,
    "recurring": 0,
-   "lastChecked": "2026-12-24",
+   "lastChecked": "2026-12-28",
    "site": "https://improv.com/ontario/"
   },
   {
@@ -403,11 +403,11 @@
     "comedy",
     "concert"
    ],
-   "calendar": "https://www.axs.com/venues/128382/yaamava-theater-highland-tickets",
-   "how": "not reached 2026-12-24: fetch blocked: AXS and yaamava.com pages HTTP 403",
-   "listed": 42,
+   "calendar": "https://www.yaamava.com/entertainment/yaamava-theater",
+   "how": "yaamava.com/entertainment/yaamava-theater + axs.com/venues/128382 (20 of 45, times) via search; /entertainment/beats-concerts for bEATS room. No prices.",
+   "listed": 50,
    "recurring": 0,
-   "lastChecked": "2026-12-24"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Academy LA",
@@ -610,10 +610,10 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/echoplex-billets-los-angeles/venue/74535",
-   "how": "not reached 2026-12-21: fetch blocked: Ticketmaster venue page 403; livenation page 2 starts Mar 2027",
+   "how": "Ticketmaster venue page via search (20 of 24, no prices); livenation pages mix in shows at The Echo.",
    "listed": 31,
    "recurring": 0,
-   "lastChecked": "2026-12-21"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "El Rey Theatre",
@@ -636,11 +636,11 @@
    "kinds": [
     "club"
    ],
-   "calendar": "https://www.vividseats.com/exchange-tickets/venue/9574",
-   "how": "not reached 2026-12-16: fetch blocked: AXS venue page HTTP 403; otherwise aggregators",
+   "calendar": "https://exchangela.com/",
+   "how": "exchangela.com homepage via search lists events with own pages; event + TicketWeb pages give doors time and 21+.",
    "listed": 20,
    "recurring": 0,
-   "lastChecked": "2026-12-13",
+   "lastChecked": "2026-12-28",
    "site": "https://exchangela.com/"
   },
   {
@@ -800,10 +800,10 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEAlaA/hollywood-palladium-events",
-   "how": "livenation.com Palladium venue page and Hiero Day event page: times match, no face prices. Our 72/65 prices are from gametime (resale), not a valid source",
-   "listed": 38,
+   "how": "Live Nation venue page via search (to May 27); no prices; axs.com/venues/100984 also loads (first 10).",
+   "listed": 41,
    "recurring": 0,
-   "lastChecked": "2026-12-24"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Hollywood Pantages Theatre",
@@ -868,11 +868,11 @@
     "comedy",
     "concert"
    ],
-   "calendar": "https://largo-la.com (official calendar page, found via search; no times/prices shown)",
-   "how": "largo-la.com home page (Jan 5 Judd Apatow $50, Jan 6 Pete Holmes $40; none of our listed shows on it)",
-   "listed": 18,
+   "calendar": "https://largo-la.com/",
+   "how": "largo-la.com home via search (allowed_domains) lists all upcoming shows with prices, times (8 PM unless noted), seetickets links.",
+   "listed": 37,
    "recurring": 0,
-   "lastChecked": "2026-12-24"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Laugh Factory",
@@ -961,11 +961,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://www.ticketmaster.com/the-moroccan-lounge-tickets-los-angeles/venue/74796?page=1",
-   "how": "ticketmaster ?page=1 loaded (Feb 17-Apr 2 only); Jan shows and Apr 3+ not checked",
-   "listed": 46,
+   "calendar": "https://www.livenation.com/venue/KovZ917AJ5H/the-moroccan-lounge-events",
+   "how": "Live Nation venue page via search (to May 21) is the full list; themoroccan.com/calendar/ gives ages; no prices.",
+   "listed": 49,
    "recurring": 0,
-   "lastChecked": "2026-12-24"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Ontario Museum of History & Art",
@@ -1094,11 +1094,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://www.livenation.com/venue/KovZpZAJ6daA/the-regent-theater-events",
-   "how": "livenation.com Regent venue page: all 6 shows with matching dates and times; no prices or status shown",
-   "listed": 39,
+   "calendar": "https://www.ticketmaster.com/the-regent-theater-boletos-los-angeles/venue/74649",
+   "how": "Ticketmaster venue page (+?page=2) via search: dates, times, event URLs; no prices; 82 results, pages 1-2 only.",
+   "listed": 40,
    "recurring": 0,
-   "lastChecked": "2026-12-24"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Rose Bowl Stadium",
@@ -1216,11 +1216,11 @@
     "club",
     "concert"
    ],
-   "calendar": "https://www.ticketmaster.com/teragram-ballroom-tickets-los-angeles/venue/74663?page=1",
-   "how": "teragramballroom.com home listing (no prices)",
-   "listed": 43,
+   "calendar": "https://teragramballroom.com/",
+   "how": "teragramballroom.com home (page 1) via search + Ticketmaster venue page; no prices.",
+   "listed": 46,
    "recurring": 0,
-   "lastChecked": "2026-12-24",
+   "lastChecked": "2026-12-28",
    "site": "https://www.teragramballroom.com/"
   },
   {
@@ -1257,10 +1257,10 @@
     "comedy"
    ],
    "calendar": "https://thecomedystore.com/calendar/by-month/",
-   "how": "Read thecomedystore.com calendar by-month (Dec and Jan) and comedy.tickets pages. WARNING: comedy.tickets 'from' prices look dynamic or marked up, not face value. It charges for shows the official site marks free (both Potlucks, Live from the Belly Room) and shows $956 for Learnmore, so check before applying those prices. Learnmore is on the official calendar 12/28 7:30 PM (Belly), not 12/31; the URL slug still says 12/31 8 PM and comedy.tickets lists 12/31. 12/29 8:30 PM OR is now titled 'The Regulars'.",
-   "listed": 33,
+   "how": "by-month/ and by-month/2027-01 via search (allowed_domains); no prices on official pages, only sold-out flags.",
+   "listed": 51,
    "recurring": 0,
-   "lastChecked": "2026-12-24"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "The Continental Club",
@@ -1337,10 +1337,10 @@
     "comedy"
    ],
    "calendar": "https://groundlings.com/shows",
-   "how": "Read groundlings.com/shows, some show pages and the NYE purchase page. Not explicitly dated, so omitted: Sunday Company 12/27 (show page: $22 advance), Crazy Uncle Joe 12/30 ($22 advance) and Lights Up 1/2. Sold-out labels for 12/26 and 1/2 4PM appeared only in a search snippet, not in the fetched pages, so no status set.",
+   "how": "groundlings.com/shows + show pages (prices) via search; purchase.groundlings.com has dated performance pages.",
    "listed": 14,
    "recurring": 0,
-   "lastChecked": "2026-12-24"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "The Ice House",
@@ -1377,11 +1377,11 @@
     "concert",
     "theater"
    ],
-   "calendar": "https://www.cap.ucla.edu/calendar",
-   "how": "cap.ucla.edu/calendar via search: all listed shows confirmed, 8 PM; no prices",
+   "calendar": "https://cap.ucla.edu/calendar",
+   "how": "cap.ucla.edu/calendar via search: all shows with event-page URLs; no prices (ucla.evenue.net).",
    "listed": 17,
    "recurring": 0,
-   "lastChecked": "2026-12-14"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "The Novo",
@@ -1407,11 +1407,11 @@
     "club",
     "concert"
    ],
-   "calendar": "https://gametime.co/roxy-theatre-tickets/venues/the_roxy_theatre",
-   "how": "not reached 2026-12-16: fetch blocked: AXS event page HTTP 403; otherwise resale/aggregators",
-   "listed": 36,
+   "calendar": "https://www.axs.com/venues/102530/the-roxy-los-angeles-tickets",
+   "how": "AXS venue page (10 of 52) + AXS event pages via search (doors/show, ages, no face price); theroxy.com/shows renders empty.",
+   "listed": 38,
    "recurring": 0,
-   "lastChecked": "2026-12-13",
+   "lastChecked": "2026-12-28",
    "site": "https://www.theroxy.com/shows"
   },
   {
@@ -1461,11 +1461,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://www.ticketmaster.com/the-wiltern-billets-los-angeles/venue/73790",
-   "how": "livenation.com Wiltern events page (all 6 shows, times match; no prices)",
-   "listed": 68,
+   "calendar": "https://www.livenation.com/venue/KovZpZAEAl6A/the-wiltern-events",
+   "how": "Live Nation page (to Apr 18) + ticketmaster venue/73790?page=3 (May-Nov) via search; no prices.",
+   "listed": 72,
    "recurring": 0,
-   "lastChecked": "2026-12-24"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Troubadour",
@@ -1527,11 +1527,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://laphil.com/deckthehall",
-   "how": "laphil.com individual event pages (Chanticleer, Sing-Along, Celebrating Christmas Dec 18-20)",
+   "calendar": "https://www.laphil.com/tickets-and-events/calendar",
+   "how": "Calendar renders empty; search laphil.com by program name, fetch /events/instances/ pages (date, time, 'from' price).",
    "listed": 43,
    "recurring": 0,
-   "lastChecked": "2026-12-15",
+   "lastChecked": "2026-12-28",
    "site": "https://www.laphil.com/events/performances"
   },
   {
@@ -1555,11 +1555,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://gametime.co/you-tube-theater-tickets/venues/youtube_theater",
-   "how": "youtubetheater.com/events (official; Dec 16-31, Ticketmaster links, no prices); Victoria Monet 12/18 labeled Rescheduled",
+   "calendar": "https://www.youtubetheater.com/events",
+   "how": "youtubetheater.com/events via search (12 events to Mar 1) + /events/detail/ pages; no prices.",
    "listed": 26,
    "recurring": 0,
-   "lastChecked": "2026-12-16"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Zebulon",
@@ -1582,7 +1582,7 @@
     "openmic"
    ],
    "calendar": "https://sparkoc.com/event/the-coollab-project-open-mic/",
-   "how": "sparkoc page loads but is expired (shows June 11, 2026); no 2027 date.",
+   "how": "not reached 2026-12-28: search only; no 2027 open-mic listing surfaced",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-26"
@@ -1595,7 +1595,7 @@
     "concert"
    ],
    "calendar": "https://songkick.com/venues/31241-alexs-bar",
-   "how": "not reached 2026-12-27: DICE venue page is a stale May copy and DICE event pages fail; search dice.fm for event URLs, events.extrachill.com pages load",
+   "how": "not reached 2026-12-28: no primary-seller listings: DICE venue page stale, TicketWeb empty; only Songkick current",
    "listed": 5,
    "recurring": 0,
    "lastChecked": "2026-12-04",
@@ -1608,11 +1608,11 @@
    "kinds": [
     "drum"
    ],
-   "calendar": "https://solaguna.com/laguna-beach-events/",
-   "how": "Extended search 'solaguna ... full moon drum circle Aliso Beach' surfaces solaguna and visitlagunabeach.com/events/full-moon-drum-circle-at-aliso-beach.",
+   "calendar": "https://www.visitlagunabeach.com/events/full-moon-drum-circle-at-aliso-beach",
+   "how": "visitlagunabeach event page (Jan 22, ~7-10 PM, free) + solaguna per-date pages via search",
    "listed": 7,
    "recurring": 0,
-   "lastChecked": "2026-12-26"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Art studio near Fairview & Baker (address on RSVP)",
@@ -1622,7 +1622,7 @@
     "sound"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-27: one search: only a 2023 christian-reid.squarespace.com page; not fetched",
+   "how": "not reached 2026-12-28: one search: only a 2023 squarespace page; no current listing",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -1648,10 +1648,10 @@
     "openmic"
    ],
    "calendar": "https://openmikes.org/near/90802",
-   "how": "openmikes.org directory lists Mondays Dec 7-28, no time; no official page.",
+   "how": "openmikes.org/near/90802 (directory) lists Mondays Dec 7-28, no times; no official page",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-26"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Behind the Lids Healing Collective",
@@ -1662,7 +1662,7 @@
     "sound"
    ],
    "calendar": "https://www.meetup.com/behind-the-lids-healing-collective/",
-   "how": "Meetup group page is a 12-16 stored copy (Wed 6 PM $35); eventbrite series page shows no current dates.",
+   "how": "not reached 2026-12-28: meetup page from search is from Sep 2025; no current listing",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-26"
@@ -1690,7 +1690,7 @@
     "dance"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-27: fetch blocked: two Eventbrite city pages from search returned 405",
+   "how": "not reached 2026-12-28: search never surfaced the listing or a venue calendar; an Eventbrite city page failed",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-02"
@@ -1703,7 +1703,7 @@
     "contact"
    ],
    "calendar": "https://happeningnext.com/event/2027-long-beach-contact-improvisation-festival-eid3a0dvaxnct",
-   "how": "happeningnext listing via search: Jan 15-18, 6:30 PM start, tiered prices. badgoatdance page not surfaced.",
+   "how": "not reached 2026-12-28: only happeningnext aggregator via search (CI festival Jan 15-18, late tier $375-475); no official page surfaced",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-26"
@@ -1741,11 +1741,11 @@
    "kinds": [
     "concert"
    ],
-   "calendar": "https://livenation.com/venue/KovZpZAF6JkA/the-observatory-events",
-   "how": "livenation.com/venue/KovZpZAF6JkA/the-observatory-events (to Jan 15); no prices. Black Flag has no room listed there, so it may not be in the Constellation Room. observatoryoc.com 429",
+   "calendar": "https://www.ticketmaster.com/constellation-room-tickets-santa-ana/venue/74683",
+   "how": "TM Constellation Room page via search is room-specific (20 of 25, no prices); livenation Observatory page mixes main-room shows; observatoryoc.com JS-only.",
    "listed": 27,
    "recurring": 0,
-   "lastChecked": "2026-12-27"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Cowboy Country Saloon",
@@ -1755,10 +1755,10 @@
     "social"
    ],
    "calendar": "https://cowboycountrysaloon.com/calendar",
-   "how": "Official site found: cowboycountrysaloon.com (hours, lessons, cover, 21+). /calendar copy only shows early Dec.",
+   "how": "calendar page loads but only lists Dec 2-16; no cover/ages",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-26"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Downtown Fullerton",
@@ -1767,11 +1767,11 @@
    "kinds": [
     "art"
    ],
-   "calendar": "https://www.artwalkdtf.com/promotion",
-   "how": "not reached 2026-12-27: search returned only old listings (sparkoc 2016); organizer page not reached",
+   "calendar": "https://www.artwalkdtf.com/about",
+   "how": "search 'artwalkdtf', fetch artwalkdtf.com/about (1st Fri, ~6-9 PM)",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-25"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Downtown Santa Ana Artists Village",
@@ -1781,10 +1781,10 @@
     "art"
    ],
    "calendar": "https://dtsaartwalk.org/",
-   "how": "dtsaartwalk.org (search with allowed_domains): first Saturdays 5-10 PM, free, all ages.",
+   "how": "dtsaartwalk.org via search: 1st Saturdays 5-10 PM, free, all ages",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-26"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Durty Nelly's",
@@ -1794,10 +1794,10 @@
     "openmic"
    ],
    "calendar": "https://new.openmikes.org/open-mics-in-Costa+Mesa-CA",
-   "how": "Only openmikes.org; listing last updated Feb 2026 (stale). No official page.",
+   "how": "openmikes directory only (Wed 7pm, updated Feb); no official page",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-26"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "East Village Arts District",
@@ -1807,10 +1807,10 @@
     "art"
    ],
    "calendar": "https://downtownlongbeach.org/event/east-village-arts-district-second-saturday/",
-   "how": "not reached 2026-12-27: DTLB pages found are passed one-offs (Art Block was June 14, 2025)",
+   "how": "DTLB page is a one-off dated Feb 14 2026 (11-5); no current 2nd Saturday listing",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-25"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Fingerprints",
@@ -1820,7 +1820,7 @@
     "art"
    ],
    "calendar": "https://fingerprintsmusic.com/tag/signing",
-   "how": "Signing tag page (page 1) newest is Sep 26 2026; nothing upcoming.",
+   "how": "not reached 2026-12-28: search returned no fingerprintsmusic.com page; nothing upcoming",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-12-26"
@@ -1833,8 +1833,8 @@
     "concert"
    ],
    "calendar": "https://gardenamp.com/",
-   "how": "gardenamp.com/ (full list) + livenation.com/venue/KovZ917APd3/garden-amp-events (times); ticketweb event pages via search. Only Dinerboy and Ska pages showed face prices.",
-   "listed": 27,
+   "how": "not reached 2026-12-28: not reached",
+   "listed": 26,
    "recurring": 0,
    "lastChecked": "2026-12-26",
    "site": "https://www.gardenamp.com/"
@@ -1847,7 +1847,7 @@
     "openmic"
    ],
    "calendar": "https://openmikes.org/near/90802",
-   "how": "openmikes.org directory lists Fridays only through 12/25; no later date, no time, no official page.",
+   "how": "not reached 2026-12-28: search found no current listing or official page",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-26"
@@ -1860,10 +1860,10 @@
     "dance"
    ],
    "calendar": "https://www.eventbrite.com/e/1998392467666",
-   "how": "Eventbrite page: next 1/23/2027 7:30-11 PM, $25-55.",
+   "how": "Eventbrite page via search: next 1/23/2027 7:30-11 PM, $25-55",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-26"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Honda Center",
@@ -1874,10 +1874,10 @@
     "festival"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpakTme/honda-center-events",
-   "how": "Live Nation venue page: dates/times + TM URLs, no prices. ocvibe.com refused at site. starsonice.com/buy-tickets for Stars on Ice.",
+   "how": "Live Nation venue page via search: dates, times, TM URLs, no prices.",
    "listed": 16,
    "recurring": 0,
-   "lastChecked": "2026-12-26",
+   "lastChecked": "2026-12-28",
    "site": "https://www.ocvibe.com/hondacenter/events"
   },
   {
@@ -1888,10 +1888,10 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEA67A/house-of-blues-anaheim-events",
-   "how": "livenation.com/venue/KovZpZAEA67A/house-of-blues-anaheim-events (to Jan 9, next is Jan 15); no prices. Broadway Rave is in The Parish room, so it is filed under the wrong venue here. Existing gametime resale prices not confirmable",
-   "listed": 50,
+   "how": "Live Nation venue page (to Mar 27) + ticketmaster venue/74096?page=1 (to May 2) via search; no prices; houseofblues.com JS-only.",
+   "listed": 53,
    "recurring": 0,
-   "lastChecked": "2026-12-27"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Huntington Beach beach (spot on RSVP)",
@@ -1901,10 +1901,10 @@
     "volunteer"
    ],
    "calendar": "https://www.coastkeeper.org/ccd",
-   "how": "coastkeeper.org/ccd via search: dated monthly list, 9-11 AM (year not printed); April 10 is at Bolsa Chica",
+   "how": "coastkeeper.org/ccd via search: dated monthly list, 9-11 AM, year not printed",
    "listed": 9,
    "recurring": 0,
-   "lastChecked": "2026-12-26"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Huntington City Beach",
@@ -2140,7 +2140,7 @@
     "volunteer"
    ],
    "calendar": "https://www.justinrudd.com/beachcleanup.html",
-   "how": "fetch blocked 2026-12-27: fetch blocked: justinrudd.com beachcleanup.html and cat.html robots unreachable; eventbrite event page failed",
+   "how": "not reached 2026-12-28: search returned no justinrudd.com or event page",
    "listed": 1,
    "recurring": 1,
    "lastChecked": "2026-12-25"
@@ -2165,11 +2165,11 @@
    "kinds": [
     "volunteer"
    ],
-   "calendar": "https://shfboc.vomo.org/opportunity/distribution-center-volunteering-am-shift",
-   "how": "not reached 2026-12-27: search showed only old third-party events; current shift page not surfaced",
+   "calendar": "https://shfboc.vomo.org/initiative/shfboc-distribution-center",
+   "how": "WebSearch (allowed_domains feedoc.org, vomo.org) -> vomo initiative page: Mon-Sat, 8014 Marine Way, min age 13 w/ chaperone; no shift times",
    "listed": 1,
    "recurring": 1,
-   "lastChecked": "2026-12-25"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Segerstrom Concert Hall",
@@ -2286,7 +2286,7 @@
     "dance"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-27: search found no page for this group",
+   "how": "not reached 2026-12-28: one WebSearch found no page for this group",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -2366,10 +2366,10 @@
     "openmic"
    ],
    "calendar": "https://www.eventbrite.com/o/20250596796",
-   "how": "eventbrite.com/o/20250596796 (12 events to Jan 9, may be capped at 12); ticketed event pages show no price",
+   "how": "eventbrite.com/o/20250596796 via search (12 events to Jan 8); later dates via eventbrite event pages from search.",
    "listed": 17,
    "recurring": 1,
-   "lastChecked": "2026-12-27"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "TIME Nightclub",
@@ -2419,7 +2419,7 @@
     "sound"
    ],
    "calendar": null,
-   "how": "not reached 2026-12-27: one search: nothing ties an event to this name",
+   "how": "not reached 2026-12-28: one search: nothing ties an event to this name (2nd run in a row)",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-12-04"
@@ -2565,11 +2565,11 @@
     "club",
     "concert"
    ],
-   "calendar": "https://www.ticketmaster.com/house-of-blues-san-diego-billets-san-diego/venue/82551",
-   "how": "not reached 2026-12-24: fetch blocked: Ticketmaster venue page 403; houseofblues.com 429",
-   "listed": 85,
+   "calendar": "https://www.livenation.com/venue/KovZpZAEAltA/house-of-blues-san-diego-events",
+   "how": "Live Nation venue page via search (Jan 8-Feb 15, TM event URLs, no prices); houseofblues.com shows only Loading.",
+   "listed": 87,
    "recurring": 0,
-   "lastChecked": "2026-12-24"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Humphreys Concerts by the Bay",
@@ -2686,10 +2686,10 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZ917AxAB/the-observatory-north-park-events?page=1",
-   "how": "livenation venue page fetch works; 33 events, no prices; 4 'Presale Now' adds",
+   "how": "Live Nation venue page via search lists all shows with times; no prices.",
    "listed": 35,
    "recurring": 0,
-   "lastChecked": "2026-12-04"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "Pala Casino Events Center",
@@ -2765,12 +2765,12 @@
     "comedy",
     "theater"
    ],
-   "calendar": "https://www.sandiegotheatres.org/calendar-list",
+   "calendar": "https://www.sandiegotheatres.org/events",
    "site": "https://sandiegotheatres.org/events/",
-   "how": "sandiegotheatres.org Elf page (all 7 dates/times match; on sale; no prices)",
-   "listed": 59,
+   "how": "WebSearch limited to sandiegotheatres.org, fetch /events/detail/ pages (dates/times, no prices); /events shows only 4 before Load More.",
+   "listed": 62,
    "recurring": 0,
-   "lastChecked": "2026-12-24"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "San Diego Woman's Club",
@@ -3012,7 +3012,7 @@
     "sound"
    ],
    "calendar": "https://www.eventbrite.com.au/d/ca--costa-mesa/sound-bath/",
-   "how": "not reached 2026-12-27: only an aggregator (happeningnext) surfaced; no official or seller page",
+   "how": "not reached 2026-12-28: only happeningnext aggregator has it (OC Divine Healing 'Energetic Rest' 1/23); no official/seller page",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-18"
@@ -3289,7 +3289,7 @@
     "openmic"
    ],
    "calendar": "https://www.eventbrite.com/e/the-kosmics-ruby-red-sameh-marey-lunar-riptide-tickets-1984323999499",
-   "how": "not reached 2026-12-27: songkick shows 0 upcoming (copy dated 11/26); no primary-seller shows",
+   "how": "fetch blocked 2026-12-28: DICE venue page and Eventbrite pages from search failed (client_error)",
    "listed": 0,
    "recurring": 0,
    "lastChecked": "2026-12-24"
@@ -3385,10 +3385,10 @@
     "theater"
    ],
    "calendar": "https://www.hamburgermarys.com/longbeach/events",
-   "how": "not reached 2026-12-27: fetch blocked: hamburgermarys.com /longbeach/events and /events/dining-with-the-divas-drag-show both 403; universe.com/events/H81NM4 loads empty",
+   "how": "WebSearch (allowed_domains hamburgermarys.com) -> /longbeach/events fetches (10 events, no prices); Universe pages load empty.",
    "listed": 22,
    "recurring": 0,
-   "lastChecked": "2026-12-27"
+   "lastChecked": "2026-12-28"
   },
   {
    "name": "La Santa",
