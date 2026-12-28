@@ -74,6 +74,12 @@ select{font:500 13px var(--body);background:var(--chip);color:var(--ink);border:
 .side .sold{color:var(--sold);font-weight:600}
 /* card tint: left half = price, right half = drive time; green cheap/close to red pricey/far, blended in the middle */
 .ev{background:linear-gradient(90deg,var(--lc,transparent) 0%,var(--lc,transparent) 28%,var(--rc,transparent) 72%,var(--rc,transparent) 100%),var(--surface)}
+/* event cards only: a pressed-cardboard relief under the text. It blends into the price and distance colours, so they still read. */
+:root{--card-tx:url("card-light.jpg?v=1");--card-mix:multiply}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card-tx:url("card-dark.jpg?v=1");--card-mix:overlay}}
+:root[data-theme="dark"]{--card-tx:url("card-dark.jpg?v=1");--card-mix:overlay}
+.card .ev.face.front{background:var(--card-tx) 0 0/300px,linear-gradient(90deg,var(--lc,transparent) 0%,var(--lc,transparent) 28%,var(--rc,transparent) 72%,var(--rc,transparent) 100%),var(--surface);background-blend-mode:var(--card-mix),normal,normal}
+.card .ev.face.back,html.ui-b .bfc-b{background:var(--card-tx) 0 0/300px,var(--surface);background-blend-mode:var(--card-mix),normal}
 
 
 
