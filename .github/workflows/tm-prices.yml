@@ -36,9 +36,10 @@ jobs:
             python3 scripts/sg_check.py events.json || echo "SeatGeek pass failed; Ticketmaster changes still go out."
             TIDY=$(python3 scripts/tidy.py events.json)   # duplicates + banned sources (see the script's header)
             echo "$TIDY"
-            git diff --quiet events.json && { echo "No price changes."; exit 0; }
+            python3 scripts/soon.py   # the next 30 days, for a fast first visit
+            git diff --quiet events.json soon.json && { echo "No price changes."; exit 0; }
             python3 scripts/check_events.py events.json || exit 1
-            git add events.json
+            git add events.json soon.json
             git commit -q -m "Ticketmaster prices: $(python3 -c "import json;d=json.load(open('events.json'));print(' · '.join(x for x in (d.get('tmNote'),d.get('sgNote')) if x))") · $TIDY"
             git push origin HEAD:main && exit 0
             sleep 10

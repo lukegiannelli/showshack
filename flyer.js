@@ -48,7 +48,7 @@ function merge(){if(!loaded||!state.loaded)return;const base=(state.events||[]).
   EVS=ROWS.map(toEvent).filter(e=>!matches(e,base).strong.length);
   state.events=base.concat(EVS.filter(e=>typeof e.lat==="number"));
   if(typeof render==="function")render();drawRow();}
-(function wait(n){if(state.loaded&&(state.events||[]).length){load();return;}if(n<60)setTimeout(()=>wait(n+1),500);})(0);
+(function wait(n){if(state.loaded&&!state.partial&&(state.events||[]).length){load();return;}if(n<60)setTimeout(()=>wait(n+1),500);})(0);
 C.onUser(()=>{if(loaded)load();});
 
 /* ===== the "From flyers" row on Home ===== */

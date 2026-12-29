@@ -40,6 +40,7 @@ function youHTML(){const u=C.user,owner=SH.store.raw("shack-owner")==="1";
     <details class="byou-more" data-ymore${moreOpen()?" open":""}><summary><span>More</span><small>${E(moreList())}</small></summary>
     ${window.SHACK_MUSIC?SHACK_MUSIC.sectionHTML():""}
     ${remShown()?`<section class="byou-sec"><h3>🔔 Reminders</h3><div id="bRem">${remHTML()}</div></section>`:""}
+    ${u?`<section class="byou-sec"><h3>📅 Shows in your calendar</h3><div id="bCal">${calHTML()}</div></section>`:""}
     <section class="byou-sec"><h3>↗ Share</h3><p class="bset-p">Your year, your passport, a night plan, or the Shack itself.</p><div class="bset-acts"><button type="button" data-yshare="all">Open the Share sheet</button></div></section>
     <section class="byou-sec"><h3>🏷 Missing a show?</h3><div id="bMiss">${missHTML()}</div></section>
     </details>
@@ -96,7 +97,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-ngo]");i
 // "More": the rarely-used sections fold away (remembered on this device)
 const MOREK="shack-you-more";
 const moreOpen=()=>{try{return localStorage.getItem(MOREK)==="1";}catch(e){return false;}};
-const moreList=()=>[window.SHACK_MUSIC?"music":"",remShown()?"reminders":"","share","missing a show"].filter(Boolean).join(" · ");
+const moreList=()=>[window.SHACK_MUSIC?"music":"",remShown()?"reminders":"",C.user?"calendar":"","share","missing a show"].filter(Boolean).join(" · ");
 document.addEventListener("toggle",ev=>{const d=ev.target;if(!d.matches||!d.matches("[data-ymore]"))return;try{localStorage.setItem(MOREK,d.open?"1":"0");}catch(e){}},true);
 // Reminders only show where they can work (or where one step makes them work: iPhone → Home Screen app)
 const remShown=()=>canPush()||(isIOS&&!standalone);
@@ -126,7 +127,7 @@ function openYou(focus){const d=youPage();paintYou(d);bbSeen();
     document.querySelectorAll("#bTabs [aria-current]").forEach(b=>b.removeAttribute("aria-current"));const t=$("bYouTab");if(t)t.setAttribute("aria-current","page");
     document.documentElement.classList.add("b-you");d.show();}
   window.scrollTo(0,0);
-  if(C.user)refreshAdmin();refreshRem();
+  if(C.user)refreshAdmin();refreshRem();calLoad().catch(()=>{});
   if(focus==="signin"){const b=d.querySelector('[data-cl="in"]');if(b)b.click();}
   if(focus==="start"){const p=$("bYouPlan");if(p)setTimeout(()=>{p.scrollIntoView({block:"start"});const b=$("startEdit");if(b)b.click();},30);}
   if(focus==="pass"){const p=$("bYouPass");if(p)setTimeout(()=>p.scrollIntoView({block:"start"}),30);}
@@ -191,6 +192,24 @@ async function remTest(){try{const sb=await C.client();const {data}=await sb.aut
 document.addEventListener("click",ev=>{const b=ev.target.closest("button[data-rem]");if(!b)return;ev.preventDefault();const a=b.dataset.rem;b.disabled=true;
   (a==="on"?remOn():a==="off"?remOff():a==="test"?remTest():Promise.resolve()).catch(()=>{remMsg="Something went wrong. Try again.";drawRem();});},true);
 document.addEventListener("change",ev=>{if(ev.target.closest("input[data-rem]")&&remState&&remState.on)remSave().catch(()=>{});},true);
+
+/* ===== calendar link: one secret address a calendar app keeps checking (supabase/functions/calendar) ===== */
+let calTok=null,calMsg="";
+const calUrl=()=>SH.sb.url+"/functions/v1/calendar?t="+calTok;
+function calHTML(){const hook=calUrl().replace(/^https/,"webcal");
+  return calTok?`<p class="bset-p">On. New ★ shows turn up by themselves, but calendar apps only check a few times a day. Weekly series aren't included.</p>
+    <div class="bset-acts"><a href="${SH.cal.apple()?hook:"https://calendar.google.com/calendar/r?cid="+encodeURIComponent(hook)}"${SH.cal.apple()?"":' target="_blank" rel="noopener"'}>${SH.cal.apple()?"Add to Apple Calendar":"Add to Google Calendar"}</a><button type="button" data-calk="copy">Copy the link</button><button type="button" data-calk="off">Turn off</button></div>
+    ${SH.cal.apple()?"":`<p class="bset-p">Google only takes calendar links on a computer. Its phone app shows them after that.</p>`}<p class="bset-p">Keep the link to yourself: anyone who has it can see your ★ shows.</p>${calMsg?`<p class="bset-msg">${E(calMsg)}</p>`:""}`
+    :`<p class="bset-p">Your ★ shows in Apple or Google Calendar, kept up to date.</p><div class="bset-acts"><button type="button" data-calk="on">Get my calendar link</button></div>${calMsg?`<p class="bset-msg">${E(calMsg)}</p>`:""}`;}
+function drawCal(){const el=$("bCal");if(el)el.innerHTML=calHTML();}
+async function calLoad(){if(!C.user)return;const {data}=await (await C.client()).from("calendar_links").select("token").eq("user_id",C.user.id).maybeSingle();calTok=data?data.token:null;drawCal();}
+document.addEventListener("click",async ev=>{const b=ev.target.closest("button[data-calk]");if(!b)return;ev.preventDefault();const a=b.dataset.calk;calMsg="";
+  if(a==="copy"){copyOut(calUrl(),b);return;}
+  b.disabled=true;
+  try{const t=(await C.client()).from("calendar_links");
+    const {data,error}=a==="on"?await t.insert({user_id:C.user.id}).select("token").single():await t.delete().eq("user_id",C.user.id);if(error)throw error;
+    calTok=a==="on"?data.token:null;if(a==="off")calMsg="Off. The old link stopped working; you can delete it from your calendar app.";
+  }catch(e){calMsg="Couldn't do that. Try again.";}drawCal();},true);
 
 /* ===== report a missing show ===== */
 function huntRow(){const H=window.SHACK_HUNT;if(!H)return "";

@@ -1276,6 +1276,10 @@ let paintedFrom=null;
   const d=await c.json();if(fileLoaded||!d.lastRun||Date.now()-new Date(d.lastRun)>3*864e5)return;
   const evs=(d.events||[]).filter(e=>e.title&&!e.hidden&&(e.start||isRec(e)));if(!evs.length||fileLoaded)return;
   paintedFrom=d.lastRun;state.events=withComm(evs);state.loaded=true;window.SHACK_META={lastRun:d.lastRun,tmRun:d.tmRun,tmNote:d.tmNote};render();}catch(e){}})();
+// first visits: the next 30 days (soon.json) arrive first. state.partial = the rest is still on its way, so totals wait.
+(async()=>{const d=await window.SHACK_SOON;if(!d||fileLoaded||state.loaded)return;
+  const evs=(d.events||[]).filter(e=>e.title&&!e.hidden&&(e.start||isRec(e)));if(!evs.length)return;
+  paintedFrom=d.lastRun;state.partial=true;state.events=withComm(evs);state.loaded=true;window.SHACK_META={lastRun:d.lastRun,tmRun:d.tmRun,tmNote:d.tmNote};render();})();
 (async()=>{
   try{
     const early=window.SHACK_EV;window.SHACK_EV=null;   // started in <head> (index.html) so it downloads alongside the scripts
@@ -1284,13 +1288,13 @@ let paintedFrom=null;
     const d=await r.json();
     const evs=(d.events||[]).filter(e=>e.title&&!e.hidden&&(e.start||isRec(e)));
     if(!evs.length) throw 0;
-    fileLoaded=true; state.events=withComm(evs); state.loaded=true;
+    fileLoaded=true; state.partial=false; state.events=withComm(evs); state.loaded=true;
     window.SHACK_META={lastRun:d.lastRun,tmRun:d.tmRun,tmNote:d.tmNote};
     const el=document.getElementById("refreshed");
     if(d.lastRun){const t=new Date(d.lastRun);el.innerHTML="Updated <b>"+esc(t.toLocaleDateString("en-US",{month:"short",day:"numeric"}))+"</b>";}
     render();
   }catch(err){
-    if(paintedFrom){fileLoaded=true;return;}   // offline or a hiccup: keep showing the cached list
+    if(paintedFrom){fileLoaded=true;if(state.partial){state.partial=false;render();}return;}   // offline or a hiccup: keep showing the cached list
     const fail=()=>{if(!fileLoaded&&!dbRef&&!state.loaded){state.loaded=true;state.loadErr=navigator.onLine===false?"offline":"failed";document.getElementById("refreshed").textContent="Couldn't load shows";render();}};
     if(window.claude)setTimeout(fail,12000);else fail();   // inside a Claude artifact a second source may still answer; on the live site, say so now
   }

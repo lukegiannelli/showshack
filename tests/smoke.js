@@ -36,6 +36,7 @@ async function page(br, opts = {}) {
       if (/preview_friend_code/.test(u.pathname)) return r.fulfill({ json: "LUCKY-ARMADILLO" });
       if (/rest\/v1\/profiles/.test(u.pathname)) return r.fulfill({ json: opts.profile || null });
       if (/rest\/v1\/passports/.test(u.pathname)) return r.fulfill({ json: null });
+      if (/rest\/v1\/calendar_links/.test(u.pathname)) return r.fulfill({ json: r.request().method() === "POST" ? { token: "11111111-2222-4333-8444-555555555555" } : null });
       return r.fulfill({ json: [] });
     }
     return r.abort();   // fonts, weather, logos, maps: the app has to work without them
@@ -82,8 +83,10 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
     { const p = await page(br);
       ok("Walkthrough opens on a first visit", !!(await p.$("dialog.ob[open]")));
       // slides cross-fade and answers bob on the water, so wait out the fade and don't wait for "stable"
-      const tap = async sel => { await p.waitForTimeout(320); await p.click(sel, { force: true }); };
-      await tap("[data-ob=hello]");
+      const settled = () => p.waitForSelector(".ob-sea:not(.out)");
+      const tap = async sel => { await p.waitForTimeout(320); await settled(); await p.click(sel, { force: true }); };
+      await p.evaluate(() => { const b = document.querySelector("[data-ob=hello]"); b.click(); b.click(); });   // a double tap must not skip a question
+      ok("Walkthrough: a double tap moves one screen", await p.waitForSelector(".ob-sea [name=a]", { timeout: 3000 }).then(() => true, () => false));
       await p.waitForTimeout(320); await p.fill(".ob-sea [name=a]", "Khruangbin"); await tap("[data-ob=music]");
       await tap(".ob-sea [data-ob=next]");                                     // skip the start point (no network here)
       await tap('[data-pick=drive][data-v="30"]'); await tap(".ob-sea [data-ob=next]");
@@ -152,6 +155,23 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
       ok("Weather: NWS forecast becomes daily highs/lows", !!w && w.temperature_2m_max[1] === 71 && w.temperature_2m_min[1] === 54 && w.precipitation_probability_max[1] === 70, JSON.stringify(w).slice(0, 120));
       ok("Weather: tonight-only shows one temperature", !!w && w.temperature_2m_max[0] === 52 && w.temperature_2m_min[0] === 52);
       await p.context().close(); }
+    // 1c. A first visit paints the next 30 days (soon.json) while the full list is still on its way, and never shows a
+    //     half total; a link to a show months away still opens
+    { const far = JSON.parse(fs.readFileSync(path.join(ROOT, "events.json"), "utf8")).events.filter(e => e.title && !e.hidden && !e.recurrence && e.start > new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10))[0];
+      const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" }), p = await ctx.newPage(); const errs = []; p.on("pageerror", e => errs.push(e.message));
+      let go; const hold = new Promise(r => go = r); await p.addInitScript(returning);
+      await p.route("**/*", async r => { const u = new URL(r.request().url()); if (u.origin + "/" !== BASE) return r.abort();
+        if (u.pathname === "/events.json") await hold; const f = path.join(ROOT, u.pathname === "/" ? "index.html" : u.pathname); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: "" }); });
+      await p.goto(BASE, { waitUntil: "commit" }); await p.waitForSelector("#bPicks .bfc", { timeout: 15000 }).catch(() => {});
+      const a = await p.evaluate(() => ({ partial: state.partial, n: state.events.length, cards: document.querySelectorAll("#bPicks .bfc").length, count: document.querySelector("[data-count]").textContent.trim() }));
+      ok("First visit: cards show before the full list arrives", a.partial === true && a.cards >= 3, JSON.stringify(a)); ok("First visit: no half totals", !/\d/.test(a.count), a.count);
+      go(); await p.waitForFunction(() => state.partial === false, null, { timeout: 15000 }).catch(() => {});
+      const b = await p.evaluate(() => ({ n: state.events.length, count: document.querySelector("[data-count]").textContent }));
+      ok("First visit: then the full list takes over", b.n > a.n && /\d/.test(b.count) && !errs.length, JSON.stringify(b) + errs.join("; ")); await ctx.close();
+      const id = "e-" + far.id.toLowerCase().replace(/[^a-z0-9-]/g, "-").slice(0, 80), q = await page(br, { init: returning, hash: "#" + id }); await q.waitForTimeout(1500);
+      await q.evaluate(() => render()); await q.waitForTimeout(200);   // a late redraw used to lose the show
+      const far1 = await q.evaluate(() => { const c = document.querySelector("#list article.card"); return { id: c && c.id, open: !!c && c.classList.contains("open") }; });
+      ok("A link to a show months away: that show is first, open, and stays", far1.id === id && far1.open, JSON.stringify(far1)); await q.context().close(); }
     // 6c. Venue cards are windows onto one pinned galaxy; the ramen bowl survives a full set of swipes
     { const errs = []; const p = await page(br, { init: returning }); p.on("pageerror", e => errs.push(e.message));
       await p.locator('#bTabs [data-tab="venues"]').click(); await p.waitForSelector(".vsky i");
@@ -237,6 +257,8 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
       ok("Signed in: You shows the synced account", /Synced to/.test(await p.textContent("#bCloud").catch(() => "")));
       ok("Signed in: your name shows", /Tester/.test(await p.evaluate(() => (document.querySelector('#bSocial input[name="n"]') || {}).value || "")));
       ok("Signed in: no friends or leaderboard", !/friend code|leaderboard/i.test(await p.textContent("#bYou").catch(() => "")));
+      await p.evaluate(() => { document.querySelector("[data-ymore]").open = true; }); await p.click('[data-calk="on"]').catch(() => {}); await p.waitForTimeout(500);
+      ok("Signed in: calendar link turns on", /^https:\/\/calendar\.google\.com\/calendar\/r\?cid=webcal|^webcal:/.test(await p.getAttribute("#bCal a", "href").catch(() => "") || ""));
       ok("Delete my account needs two taps", await (async () => { await p.click('[data-cl="del"]'); return /Tap again/.test(await p.textContent('[data-cl="del"]')); })());
       ok("No script errors signed in", !p._errs.length, p._errs.join(" | "));
       await p.context().close(); }

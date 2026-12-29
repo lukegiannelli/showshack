@@ -137,9 +137,16 @@
   // over about 5 s). The bowl rocks the other way, the high side climbs over the rim and throws drops, and everything
   // floating slides and rides the wave. RIP = ripple rings, DROPS = flying soup. X,Y = spot on the broth (disk, r = 1). ----
   const SL={x:0,v:0},RIP=[],DROPS=[];let slT=0,slTh=0,slOm=0;
+  // tilt the phone and the soup runs to the low side (LEAN = how far gravity pulls it, measured from how you were holding it)
+  let LEAN=0,tiltOn=false,rest=null;
+  function tilt(e){if(e.gamma==null||mode!=="ramen"||!vis)return;const a=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+    const g=a===90?e.beta:a===270||a===-90?-e.beta:e.gamma;if(rest==null)rest=g;rest+=(g-rest)*.004;LEAN=Math.max(-1,Math.min(1,(g-rest)/32));}
+  // iPhone asks permission first, so this only runs from a tap on the bowl (once per visit)
+  function askTilt(){if(tiltOn||still||!("DeviceOrientationEvent" in window)||!matchMedia("(pointer:coarse)").matches)return;tiltOn=true;const D=DeviceOrientationEvent,on=()=>addEventListener("deviceorientation",tilt);
+    if(D.requestPermission)D.requestPermission().then(p=>{if(p==="granted")on();}).catch(()=>{});else on();}
   function slosh(now){const dt=slT?Math.min(.05,(now-slT)/1000):0;slT=now;if(!dt){slTh=th;return;}
     const om=(th-slTh)/dt;slTh=th;SL.v-=Math.max(-.5,Math.min(.5,(om-slOm)*.08));slOm=om;   // drag the bowl and the soup lags behind
-    for(let i=0;i<3;i++){const h=dt/3;SL.v+=(-34*SL.x-.95*SL.v)*h;SL.x+=SL.v*h;}
+    for(let i=0;i<3;i++){const h=dt/3;SL.v+=(-34*(SL.x-LEAN)-.95*SL.v)*h;SL.x+=SL.v*h;}
     if(Math.abs(SL.x)>1.5){SL.x=Math.sign(SL.x)*1.5;SL.v*=.5;}
     if(Math.abs(SL.x)>.75&&SL.x*SL.v>0&&DROPS.length<70)splash(Math.sign(SL.x),2,Math.abs(SL.x));
     for(let i=RIP.length-1;i>=0;i--)if(now-RIP[i].t0>2200)RIP.splice(i,1);
@@ -392,6 +399,7 @@
     if(moved>=24){const v=vel();if(Math.abs(v)>.05)dir=v>0?1:-1;const sp=Math.min(.6,Math.max(.05,Math.abs(v)*.214));
       if(fired){spin=sp;idle=performance.now();}else swipe(dir,sp);}};   // already sounded mid-swipe: just hand over the finger's speed   // .0128 rad per px * 16.7 ms = .214 rad per frame per px/ms
   box.addEventListener("touchend",()=>{audio();},{passive:true});   // iPhone only allows sound to start on a finger-up inside the disco area
+  box.addEventListener("click",()=>{if(mode==="ramen"&&onBall&&moved<10)askTilt();});
   box.addEventListener("pointerup",end);box.addEventListener("pointercancel",()=>{x0=null;});
   ball.addEventListener("keydown",e=>{unghost();if(e.key==="ArrowUp"){e.preventDefault();flip();return;}if(e.key==="ArrowDown"){e.preventDefault();bowl();return;}if(e.key==="Enter"||e.key===" "){e.preventDefault();tx=(Math.random()-.5)*1.1;ty=(Math.random()-.5)*1.1;swipe(1);}});
 })();

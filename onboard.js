@@ -145,7 +145,7 @@ function open(){if(el)return;step=0;linkJob=null;linkRes=null;el=document.create
   document.body.appendChild(el);document.documentElement.classList.add("ob-on");
   if(window.SHACK_SHORE)try{shore=SHACK_SHORE.mount(el);}catch(e){shore=null;}
   el.addEventListener("click",ev=>{const p=ev.target.closest("[data-pick]");if(p){ev.preventDefault();pick(p);return;}
-    const b=ev.target.closest("[data-ob]");if(b){ev.preventDefault();act(b.dataset.ob,b);}});
+    const b=ev.target.closest("[data-ob]");if(b){ev.preventDefault();if(b.closest(".ob-sea.out"))return;act(b.dataset.ob,b);}});
   // Enter in a box = that slide's main button
   el.addEventListener("submit",ev=>{ev.preventDefault();const g=el.querySelector(".ob-sea .ob-go");if(g)act(g.dataset.ob,g);});
   el.addEventListener("focusin",ev=>{if(touchy&&ev.target.matches(".ob-in"))setTimeout(()=>ev.target.scrollIntoView({block:"center",behavior:"smooth"}),300);});
