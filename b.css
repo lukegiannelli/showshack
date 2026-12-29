@@ -432,12 +432,11 @@
 .vrate button[aria-pressed="true"]{color:#FFD27A;border-color:#FFD27A;text-shadow:0 0 8px #FFD27A}
 input.vnote{width:100%;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:500 15px var(--body)}
 .vwant.on,.tag.bwant{color:#FF8AD8;border-color:#FF8AD8}
-/* clusters: a ring in the main vibe's color with the total shows and how many venues */
+/* clusters: a ring in the main vibe's color with the total shows (tap to see the venues) */
 .bclu{display:grid;place-content:center;justify-items:center;width:var(--ps);height:var(--ps);border-radius:50%;cursor:pointer;
   background:radial-gradient(circle,rgba(14,8,30,.92) 58%,color-mix(in srgb,var(--pc) 35%,rgba(14,8,30,.9)));border:2px solid var(--pc);
   box-shadow:0 0 16px 2px color-mix(in srgb,var(--pc) 60%,transparent);color:#fff;transition:transform .15s}
-.bclu b{font:800 13px/1 var(--mono);text-shadow:0 0 6px var(--pc)}
-.bclu small{font:600 8px/1.2 var(--mono);color:#cfc6e8}
+.bclu b{font:800 15px/1 var(--mono);text-shadow:0 0 6px var(--pc)}
 .bclu.star{border-color:#FFD27A}
 .bpin-w:hover .bclu{transform:scale(1.1)}
 /* My night route */
