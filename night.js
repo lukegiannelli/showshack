@@ -432,14 +432,14 @@ function drawBuilder(){const el=$("bNight");if(!el)return;const n=plan.s.length,
     ${NIGHTS.length?`<p class="bn-fine">Every night you build is kept in <button type="button" class="bn-lnk" data-gosaved="1">Saved → Your nights</button>.</p>`:""}
     <p class="bn-fine">Changed something after you sent it? Send the new link. Every card shows when it was last updated, so the newest one is easy to spot.</p>`;
   nightWx();}
-/* weather for the night: forecast at the show (or the first stop with a place, or your start) when the date is within ~11 days */
+/* weather for the night: National Weather Service forecast at the show (or the first stop with a place, or your start) when the date is within a week */
 function nightWx(){const el=$("bnWx");if(!el||!plan.d||typeof wxGet!=="function")return;
-  const days=Math.round((new Date(plan.d+"T12:00")-new Date(todayISO()+"T12:00"))/864e5);if(days<0||days>11)return;
+  const days=Math.round((new Date(plan.d+"T12:00")-new Date(todayISO()+"T12:00"))/864e5);if(days<0||days>6)return;   // the NWS forecast covers about a week
   const s=plan.s.find(x=>x.k==="show"&&typeof x.la==="number")||plan.s.find(x=>typeof x.la==="number");
   const la=s?s.la:(typeof origin!=="undefined"&&origin&&origin.lat),lo=s?s.lo:(origin&&origin.lon);if(typeof la!=="number")return;
   const d0=plan.d;wxGet(la.toFixed(2)+","+lo.toFixed(2)).then(d=>{if(!d||!el.isConnected||plan.d!==d0)return;const i=d.time.indexOf(d0);if(i<0)return;
     const hi=Math.round(d.temperature_2m_max[i]),low=Math.round(d.temperature_2m_min[i]),rain=d.precipitation_probability_max[i];
-    el.innerHTML=`${wxIcon(d.weather_code[i])} <b>${hi}°/${low}°</b>${rain>=20?` · ${rain}% rain`:""}${low<60?" · bring a layer":""}<small>${esc(s?(s.p||s.n||"").split(",")[0]:"near you")}</small>`;el.hidden=false;});}
+    el.innerHTML=`${wxIcon(d.weather_code[i])} <b>${hi===low?hi+"°":hi+"°/"+low+"°"}</b>${rain>=20?` · ${rain}% rain`:""}${low<60?" · bring a layer":""}<small>${esc(s?(s.p||s.n||"").split(",")[0]:"near you")}</small>`;el.hidden=false;});}
 /* drag a stop by its grip to reorder (the ↑↓ buttons inside a stop still work too) */
 let drag=null;
 function dragStart(ev){const g=ev.target.closest("[data-grip]");if(!g)return;ev.preventDefault();const li=g.closest(".bn-stop"),ol=li.parentNode,items=[...ol.children];

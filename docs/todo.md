@@ -1,41 +1,25 @@
 # The Show Shack to-do list
 
-Updated 2026-12-29. Top of each list = do first. Tick a box with `[x]`.
+Updated 2026-12-29. Do them in this order.
 
-## Only Luke can do these
+## Luke
 
-- [ ] **Merge the new pull request** (hall fix, two new venues, safety checks). Nothing below "Done" is live until then.
-- [ ] **Get the Instagram keys using Hivemind808** (about 20 min, on a laptop): `docs/instagram.md`, start at step 2. No need
-      to wait for the Show Shack account's Facebook Page.
-- [ ] **Look at alexsbar.com/events** (30 seconds) and say if these January shows are right. The ticket seller blocks Claude,
-      so they aren't on the site yet: Jan 2 Sublime/Offspring/Blink tributes, Jan 3 Funstravaganza, Jan 7 Them Dogs,
-      Jan 8 Spiders From Gnars (Bowie), Jan 10 Cadillac Hearse (2 PM), Jan 17 Fragile Porcelain Mice (8 PM).
-- [ ] **Decide on three old pull requests.** All three now clash with newer changes, so Claude has to redo any you want:
-  - [ ] #46 Data-source audit. Suggest: yes, needed before the site earns money.
-  - [ ] #53 Two more Restricted festival nights. Suggest: yes, after re-checking them.
-  - [ ] #54 Ramen soup physics and drifting galaxy. Your taste; suggest closing it, it doesn't help anyone find a show.
-- [ ] **Send 5-10 promoters you follow** for the Instagram watch list. The 22 there now are mostly venues.
-- [ ] Ask SeatGeek if we may use their prices next to other sellers' in a public file. No key until they say yes.
-- [ ] Confirm in Google Cloud that the Maps key is locked to our site and has a daily limit.
-- [ ] Show Shack Instagram: connect its Facebook Page when Meta lets you.
+1. [ ] Merge the pull request that redoes #46 and #53.
+2. [ ] Watch the #54 videos: keep it or close it.
+3. [ ] Get the Instagram keys with Hivemind808, on a laptop (`docs/instagram.md`, start at step 2).
+4. [ ] Look at alexsbar.com/events. Are these January shows right? Jan 2 Sublime/Offspring/Blink tributes, Jan 3
+       Funstravaganza, Jan 7 Them Dogs, Jan 8 Spiders From Gnars, Jan 10 Cadillac Hearse, Jan 17 Fragile Porcelain Mice.
+5. [ ] Send Claude 5-10 promoters you follow on Instagram.
+6. [ ] In Google Cloud, check the Maps key is locked to our site and has a daily limit.
 
-## Claude does these once the Instagram keys are in
+## Claude, once the Instagram keys are in
 
-- [ ] Run the Instagram job once and drop any account it can't read.
-- [ ] Read dates off flyer pictures, not just captions.
-- [ ] "Tag us to get listed" and the weekly "This weekend in OC" post. These need the Show Shack account connected.
+- [ ] Turn on the Instagram watch and drop accounts it can't read.
+- [ ] Read dates off flyer pictures.
 
 ## Later
 
-- [ ] One calendar link for all your starred shows (#26).
-- [ ] Affiliate ticket links at about 100 regular users, after the data sources are cleared (#45).
-
-## Done 2026-12-29
-
-- [x] Segerstrom: Broadway and ballet moved to the right hall, double listings merged, and the cause fixed.
-- [x] New venues: Tiki Bar and Campus JAX fill in by themselves from their own calendars. Casa Romantica and the Muckenthaler
-      are on the daily refresh's list. Kitsch Bar and The Copper Door have no readable calendar, so they wait for Instagram.
-- [x] The show list is checked before it's saved, so a broken file can't empty the site.
-- [x] Effects after the shows (#26): measured, not worth doing. They delay the first show card by well under the 200 ms bar.
-- [x] Security checks for leaked keys and unsafe workflows.
-- [x] Instagram watch list drafted. Show Shack Instagram account made (Luke).
+- [ ] Show Shack Instagram: connect its Facebook Page, then weekly posts and "tag us to get listed".
+- [ ] One calendar link for your starred shows (#26).
+- [ ] Ask SeatGeek for permission. No key until they say yes.
+- [ ] Paid ticket links at about 100 regular users, after a lawyer reads `docs/data-sources.md` (#45).
