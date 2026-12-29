@@ -442,7 +442,9 @@ function drawMap(){const L=window.L;
 function sheetOpen(html){const sh=$("bMapSheet");sh.innerHTML=`<button type="button" class="bms-x" aria-label="Close">✕</button>`+html;sh.hidden=false;sh.scrollTop=0;sh.querySelector(".bms-x").onclick=closeSheet;}
 function closeSheet(){$("bMapSheet").hidden=true;}
 // pins: starred shows glow brighter (★), followed venues get an outer ring, the time slider dims venues with nothing on,
-// and below street zoom, venues closer than ~38px share one numbered bubble (tap it to zoom in)
+// and below street zoom, venues closer than ~38px share one numbered bubble (tap it to zoom in); bubbles that would touch join up
+const showsIn=c=>c.reduce((s,g)=>s+g.evs.length,0);
+const cellSize=c=>c.length>1?Math.round(34+Math.min(14,Math.sqrt(showsIn(c))*1.6)):Math.round(26+Math.min(10,Math.sqrt(c[0].evs.length)*3));
 function drawPins(){const L=window.L;if(!LM||!L||!LMG)return;LMG.pins.clearLayers();if(MAPV.route&&MAPV.only&&routeStops().length)return;
   const hasO=origin&&typeof origin.lat==="number",T=tMin(),z=LM.getZoom();
   CUR.forEach(g=>{g.star=g.evs.some(e=>state.stars.has(skey(e)));g.fol=isPinned(g.k);g.on=T==null||g.evs.some(e=>evOn(e,T));g.fair=false;
@@ -452,16 +454,20 @@ function drawPins(){const L=window.L;if(!LM||!L||!LMG)return;LMG.pins.clearLayer
   const cells=[];
   if(z<13){const used=new Set(),pts=CUR.map(g=>LM.latLngToLayerPoint([g.lat,g.lon]));
     const solo=g=>g.fair||g.stamp;   // Meet-halfway picks and stamped venues always get their own pin
-    CUR.forEach((g,i)=>{if(used.has(i))return;used.add(i);const c=[g];if(!solo(g))CUR.forEach((h,j)=>{if(!used.has(j)&&!solo(h)&&pts[i].distanceTo(pts[j])<38){used.add(j);c.push(h);}});cells.push(c);});}
+    CUR.forEach((g,i)=>{if(used.has(i))return;used.add(i);const c=[g];if(!solo(g))CUR.forEach((h,j)=>{if(!used.has(j)&&!solo(h)&&pts[i].distanceTo(pts[j])<38){used.add(j);c.push(h);}});cells.push(c);});
+    const at=new Map(CUR.map((g,i)=>[g,pts[i]])),mid=c=>c.reduce((s,g)=>s.add(at.get(g)),L.point(0,0)).divideBy(c.length);
+    const bub=c=>({c,p:mid(c),r:cellSize(c)/2}),bs=cells.filter(c=>!solo(c[0])).map(bub),own=cells.filter(c=>solo(c[0]));
+    for(let i=0;i<bs.length;i++)for(let j=i+1;j<bs.length;j++)if(bs[i].p.distanceTo(bs[j].p)<bs[i].r+bs[j].r+3){bs[i]=bub(bs[i].c.concat(bs[j].c));bs.splice(j,1);i=-1;break;}
+    cells.length=0;cells.push(...bs.map(b=>b.c),...own);}
   else CUR.forEach(g=>cells.push([g]));
   cells.forEach(c=>{if(c.length===1)return pin(c[0],hasO);
-    const n=c.reduce((s,g)=>s+g.evs.length,0),lat=c.reduce((s,g)=>s+g.lat,0)/c.length,lon=c.reduce((s,g)=>s+g.lon,0)/c.length;
+    const n=showsIn(c),lat=c.reduce((s,g)=>s+g.lat,0)/c.length,lon=c.reduce((s,g)=>s+g.lon,0)/c.length;
     const cnt={};c.forEach(g=>cnt[g.v.k]=(cnt[g.v.k]||0)+g.evs.length);const v=VIBES.find(x=>x.k===Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0])||VIBES[0];
-    const sz=Math.round(36+Math.min(14,Math.sqrt(n)*1.6)),st=c.some(g=>g.star),on=c.some(g=>g.on);
+    const sz=cellSize(c),st=c.some(g=>g.star),on=c.some(g=>g.on);
     const mk=L.marker([lat,lon],{title:`${c.length} venues, ${n} shows. Tap to zoom in.`,zIndexOffset:st?400:0,icon:L.divIcon({className:"bpin-w"+(on?"":" dim"),
-      html:`<span class="bclu${st?" star":""}" style="--pc:${v.c};--ps:${sz}px"><b>${n}</b><small>${c.length} spots</small></span>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]})});
+      html:`<span class="bclu${st?" star":""}" style="--pc:${v.c};--ps:${sz}px"><b>${n}</b></span>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]})});
     mk.on("click",ev=>{L.DomEvent.stopPropagation(ev);LM.flyToBounds(L.latLngBounds(c.map(g=>[g.lat,g.lon])).pad(.35),{maxZoom:14,duration:.5});});mk.addTo(LMG.pins);});}
-function pin(g,hasO){const L=window.L,n=g.evs.length,sz=Math.round(26+Math.min(10,Math.sqrt(n)*3)),far=hasO&&g.d&&g.d.mins>60&&!g.fair;
+function pin(g,hasO){const L=window.L,n=g.evs.length,sz=cellSize([g]),far=hasO&&g.d&&g.d.mins>60&&!g.fair;
   const mk=L.marker([g.lat,g.lon],{title:`${g.k.split(" · ")[0]}: ${n} show${n>1?"s":""}`,riseOnHover:true,zIndexOffset:g.fair?800:g.star?500:g.fol?300:0,
     icon:L.divIcon({className:"bpin-w"+(far?" far":"")+(g.on?"":" dim"),html:`<span class="bpin${g.star?" star":""}${g.fol?" fol":""}${g.fair?" fair":""}${g.stamp?" stamp":""}" style="--pc:${g.v.c};--ps:${sz}px">${vIcon(g.v,"bpin-ic")}${n>1?`<b>${n}</b>`:""}${g.star?'<i class="bpin-star">★</i>':""}</span>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]})});
   mk.on("click",ev=>{L.DomEvent.stopPropagation(ev);openSheet(g);});mk.addTo(LMG.pins);}
