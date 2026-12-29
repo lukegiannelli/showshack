@@ -122,7 +122,7 @@ def fetch_all():
                     break
                 for x in (j.get("_embedded") or {}).get("events", []):
                     v = ((x.get("_embedded") or {}).get("venues") or [{}])[0]
-                    pr = [p for p in (x.get("priceRanges") or []) if (p.get("min") or 0) > 0 and (p.get("currency") or "USD") == "USD"]  # $0 = "no price set", never "free"
+                    pr = face_ranges(x.get("priceRanges"))
                     cl = (x.get("classifications") or [{}])[0]
                     out.append({
                         "id": x.get("id"), "name": x.get("name") or "", "url": clean_url(x.get("url")),
@@ -156,6 +156,17 @@ ADD_MAX, ADD_PER_VENUE = 120, 20   # per run; it runs every morning, so the back
 # its start is at least SET_GAP minutes from every show we list there that night, and all of those have a known time.
 SET_GAP = 60
 CLOCK_RE = re.compile(r"(\d{1,2})(?::(\d\d))?\s*([ap])\.?\s?m\b", re.I)
+def face_ranges(ranges):
+    """Ticketmaster price ranges we can show as the face price.
+
+    $0 means "no price set", never "free". A range whose type says it includes fees ("standard including fees")
+    is not the face price: when a show has both kinds we keep the face one, and when it only has fee-inclusive
+    ranges we keep none, so the show reads "price TBA" instead of a number that's too high
+    (Bug Guts at Belly Up: Ticketmaster $33, face $25)."""
+    usable = [p for p in (ranges or []) if (p.get("min") or 0) > 0 and (p.get("currency") or "USD") == "USD"]
+    return [p for p in usable if "fee" not in (p.get("type") or "").lower()]
+
+
 def minutes(s):
     """'9:30 PM' -> 1290. With 'Doors 7 PM · show 8 PM' the last time (the show) wins. None when there's no clock time."""
     ms = CLOCK_RE.findall(str(s or ""))
