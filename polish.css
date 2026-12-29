@@ -272,3 +272,24 @@ html.ui-b .bvsearch input::placeholder{color:var(--muted);opacity:1}
 /* dark mode: a card with no price or drive color gets a brighter edge, so it doesn't sink into the night sky */
 html.ui-b[data-theme="dark"] .ev.plain{border-color:#7A6FB0}
 @media (prefers-color-scheme:dark){html.ui-b:not([data-theme="light"]) .ev.plain{border-color:#7A6FB0}}
+/* ---- You page: galaxy cards with a neon ring per section, like Venues (dark in both themes, so they carry their own text colors) ---- */
+html.ui-b .byou-page .byou-sec:not(.byou-pass),html.ui-b .byou-page .byou-more>summary{--ink:#F5F0FF;--muted:#CFC4E8;--surface:#1a1433;--chip:#221D38;--line:rgba(205,180,255,.28);
+  --lbl:#FFC66B;--accent:#FF9A6B;--drive:#7EE0B8;--rfill:#1a1433;--rk:100%;color-scheme:dark;color:var(--ink);border:1.5px solid var(--vc,#B48CFF);box-shadow:0 0 16px -5px var(--vc,#B48CFF);
+  background:linear-gradient(180deg,rgba(8,6,22,.5),rgba(8,6,22,.68)),url(nebula.webp?v=2) 0 0/720px 720px #120c2a;-webkit-backdrop-filter:none;backdrop-filter:none}
+.byou-plan{--vc:#7fd6ff}.tx-sec{--vc:#ff6fb5}.bmus{--vc:#5ee7ff}.byou-adm{--vc:#ffc66b}
+html.ui-b .byou-page .byou-sec:not(.byou-pass)>h3{color:var(--ink)}
+html.ui-b .byou-page .byou-sec:not(.byou-pass) :is(.bset-acts>:not(.bset-clear),.bpass-share){background:var(--surface);border:1.5px solid var(--vc,#B48CFF)}
+html.ui-b .byou-page .byou-foot>button{background:var(--rfill);border:1.5px solid #B48CFF;box-shadow:0 0 10px -3px #B48CFF}
+html.ui-b .byou-page .byou-sec :is(.bset-clear:not(.sure),.bcloud-del.sure,.bcloud-s.warn,.bmus-err){color:#FF8AAE}
+.byou-page #bSocial:empty{display:none}
+.byou-page #bSocial+#bCloud{margin-top:10px}
+/* planning box: label on the left, answer on the right */
+.byou-plan .start{border:0;border-radius:14px}
+.byou-plan .start-view{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.byou-plan .start-view[hidden]{display:none}
+html.ui-b .byou-plan .start .label{margin:0;font:600 14px var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
+.byou-plan .start-label{margin-left:auto;min-width:0;overflow-wrap:anywhere;text-align:right}
+.byou-plan #startEdit{flex:1 0 100%;justify-content:center;text-align:center}
+.byou-plan .costbar{gap:10px;padding:0}
+.byou-plan :is(.range,.cf){display:flex;flex:1 0 100%;justify-content:space-between;align-items:center;margin:0}
+html.ui-b .byou-plan :is(.range,.cf) :is(select,input){width:140px;height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
