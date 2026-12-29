@@ -31,19 +31,19 @@ function youHTML(){const u=C.user,owner=SH.store.raw("shack-owner")==="1";
     ${u?"":`<p class="bset-p byou-lede">Everything works without an account. Sign in (just your email, free) to sync across devices and get reminders.</p>`}
     ${bbSec()}
     ${nightsSec()}
-    ${recapSec()}
     ${passSec()}
     <section class="byou-sec byou-plan" id="bYouPlan"><h3>🌊 Your nights out</h3><p class="bset-p">Where you leave from, who's rolling with you, and what you want to spend. Drive times, the map rings and every Night out price use these.</p></section>
     ${window.SHACK_TIX?SHACK_TIX.sectionHTML():""}
     <section class="byou-sec" style="--vc:#8fb0ff"><h3>☁ Account &amp; sync</h3>${window.shackSocialHTML?shackSocialHTML():""}${window.shackCloudHTML?shackCloudHTML():""}</section>
-    <details class="byou-more" data-ymore${moreOpen()?" open":""}><summary><span>More</span><small>${E(moreList())}</small></summary>
+    <details class="byou-more" data-ymore="${MOREK}"${moreOpen(MOREK)?" open":""}><summary><span>More</span><small>${E(moreList())}</small></summary>
     ${window.SHACK_MUSIC?SHACK_MUSIC.sectionHTML():""}
     ${remShown()?`<section class="byou-sec" style="--vc:#ffd23f"><h3>🔔 Reminders</h3><div id="bRem">${remHTML()}</div></section>`:""}
     ${u?`<section class="byou-sec" style="--vc:#7ee0b8"><h3>📅 Shows in your calendar</h3><div id="bCal">${calHTML()}</div></section>`:""}
     <section class="byou-sec"><h3>↗ Share</h3><p class="bset-p">Your year, your passport, a night plan, or the Shack itself.</p><div class="bset-acts"><button type="button" data-yshare="all">Open the Share sheet</button></div></section>
     <section class="byou-sec" style="--vc:#ffb347"><h3>🏷 Missing a show?</h3><div id="bMiss">${missHTML()}</div></section>
     </details>
-    ${u&&(admin||owner)?`<section class="byou-sec byou-adm"><h3>📊 Owner: Hivemind808 &amp; review</h3>${insHTML()}<div id="bAdm">${admHTML(owner)}</div></section>`:""}
+    ${u&&(admin||owner)?`<details class="byou-more byou-own" data-ymore="shack-you-owner"${moreOpen("shack-you-owner")?" open":""}><summary><span>Hivemind808</span><small id="bAdmSum">${ownList()}</small></summary>
+    <section class="byou-sec byou-adm"><h3>📊 Insights &amp; review</h3>${insHTML()}<div id="bAdm">${admHTML(owner)}</div></section></details>`:""}
     <div class="bset-acts byou-foot"><button type="button" data-yset>⚙ Settings &amp; your data</button></div><p class="bset-p byou-priv"><a href="privacy.html">Privacy</a></p>`;}
 /* ===== bulletin board: updates on your starred shows (just went on sale), worked out in app.js.
    Each note stays until you clear it (×). The You tab gets a dot for an unseen note until you open You.
@@ -69,20 +69,6 @@ document.addEventListener("click",ev=>{
 const isoDay=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 function nightStats(){const L=window.NIGHT&&NIGHT.nlog?NIGHT.nlog():{},xs=Object.values(L),m=isoDay(new Date()).slice(0,7);
   return {L,planned:xs.length,played:xs.filter(x=>x.g===1).length,mPlayed:xs.filter(x=>x.g===1&&String(x.d).startsWith(m)).length};}
-// monthly recap: this month so far, or last month during the first week of a new one. Shown once there's something.
-function recapData(){const now=new Date(),early=now.getDate()<=7,d=early?new Date(now.getFullYear(),now.getMonth()-1,1):now;
-  const ym=isoDay(d).slice(0,7),name=d.toLocaleDateString("en-US",{month:"long"});
-  const L=window.NIGHT&&NIGHT.nlog?Object.values(NIGHT.nlog()):[],out=L.filter(x=>x.g===1&&String(x.d).startsWith(ym)).length,plan=L.filter(x=>String(x.d).startsWith(ym)).length;
-  const sh=window.SHACK_PASS&&SHACK_PASS.showsIn?SHACK_PASS.showsIn(ym):[],ven=new Set(sh.map(x=>x.k)).size;
-  return {ym,name,done:early,out,plan,shows:sh.length,ven};}
-function recapSec(){const r=recapData();if(!r.out&&!r.shows)return "";
-  const bits=[[r.out,"night"+(r.out===1?"":"s")+" out"],[r.shows,"show"+(r.shows===1?"":"s")],[r.ven,"venue"+(r.ven===1?"":"s")],[r.plan,"planned"]].filter(x=>x[0]);
-  return `<section class="byou-sec byou-recap"><h3>${r.done?"Your "+E(r.name):E(r.name)+" so far"}</h3><div class="byou-rc">${bits.map(([n,l])=>`<span><b>${n}</b>${E(l)}</span>`).join("")}</div>
-    <div class="bset-acts"><button type="button" data-recap>↗ Share my ${E(r.name)}</button></div></section>`;}
-document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-recap]");if(!b)return;ev.preventDefault();ev.stopPropagation();const r=recapData();
-  const txt=`My ${r.name}${r.done?"":" so far"} on The Show Shack 🛖 ${[r.out&&`${r.out} night${r.out===1?"":"s"} out`,r.shows&&`${r.shows} show${r.shows===1?"":"s"}`,r.ven&&`${r.ven} venue${r.ven===1?"":"s"}`].filter(Boolean).join(" · ")}`,url=location.origin+location.pathname;
-  if(navigator.share){try{await navigator.share({text:txt,url});return;}catch(e){if(e&&e.name==="AbortError")return;}}
-  try{await navigator.clipboard.writeText(txt+"\n"+url);say("Copied. Paste it anywhere");}catch(e){prompt("Copy this",txt+"\n"+url);}},true);
 function nightsSec(){const st=nightStats();if(!st.planned)return "";
   const t=isoDay(new Date()),from=isoDay(new Date(Date.now()-14*864e5)),all=NIGHT.allNights?NIGHT.allNights():[];
   const ask=all.filter(x=>{const o=st.L[x.id];return o&&o.g==null&&o.d<t&&o.d>=from;}).sort((a,b)=>b.p.d.localeCompare(a.p.d))[0];
@@ -95,9 +81,12 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-ngo]");i
   const n=nightStats().played;say(g?`🙌 Logged. That's ${n} night${n===1?"":"s"} out`:"Got it. It won't count as a night out");},true);
 // "More": the rarely-used sections fold away (remembered on this device)
 const MOREK="shack-you-more";
-const moreOpen=()=>{try{return localStorage.getItem(MOREK)==="1";}catch(e){return false;}};
+const moreOpen=k=>{try{return localStorage.getItem(k)==="1";}catch(e){return false;}};
 const moreList=()=>[window.SHACK_MUSIC?"music":"",remShown()?"reminders":"",C.user?"calendar":"","share","missing a show"].filter(Boolean).join(" · ");
-document.addEventListener("toggle",ev=>{const d=ev.target;if(!d.matches||!d.matches("[data-ymore]"))return;try{localStorage.setItem(MOREK,d.open?"1":"0");}catch(e){}},true);
+// the closed Hivemind808 row still says when something is waiting for you
+const ownList=()=>{const n=((review||{}).missing||[]).length,f=((review||{}).flyers||[]).length;
+  return [n?`${n} report${n===1?"":"s"} waiting`:"",f?`${f} flyer show${f===1?"":"s"}`:""].filter(Boolean).join(" · ")||"insights · review · show hunters";};
+document.addEventListener("toggle",ev=>{const d=ev.target;if(!d.matches||!d.matches("[data-ymore]"))return;try{localStorage.setItem(d.dataset.ymore,d.open?"1":"0");}catch(e){}},true);
 // Reminders only show where they can work (or where one step makes them work: iPhone → Home Screen app)
 const remShown=()=>canPush()||(isIOS&&!standalone);
 // Show passport + badges in one card (built by b.js: stamps, show log, regions, badges)
@@ -298,7 +287,7 @@ async function refreshAdmin(){if(!C.user)return;try{const sb=await C.client();co
   if(admin){const h=await sb.rpc("admin_hunters");HUNTERS=h.error?false:(h.data||{hunters:[],requests:[]});
     const r=await sb.rpc("admin_review");review=r.data||null;const c=await sb.rpc("admin_counts");counts=c.data||[];
     try{const er=await sb.rpc("admin_errors");ERRS=er.error?null:(er.data||[]);}catch(e){ERRS=null;}}
-  const s=$("bYou");if(s&&s.open&&(admin||SH.store.raw("shack-owner")==="1")){if(!$("bAdm"))redrawYou();else $("bAdm").innerHTML=admHTML(SH.store.raw("shack-owner")==="1");}}catch(e){}}
+  const s=$("bYou");if(s&&s.open&&(admin||SH.store.raw("shack-owner")==="1")){if(!$("bAdm"))redrawYou();else{$("bAdm").innerHTML=admHTML(SH.store.raw("shack-owner")==="1");$("bAdmSum").textContent=ownList();}}}catch(e){}}
 // errors on people's phones, last 7 days (core.js sends them; supabase/feedback.sql)
 let ERRS=null;
 function errsHTML(){if(!ERRS)return "";
