@@ -538,7 +538,15 @@ input.vnote{width:100%;height:40px;padding:0 12px;border-radius:10px;border:1px 
 .ui-b .bfollow.on{color:#1a0f12;background:#FFC66B!important;border-color:#FFC66B!important}
 .ui-b .bfollow .ni{width:15px;height:15px}
 .ui-b .tag.bnew{color:#1a0f12;background:#FF6FE0;border-color:#FF6FE0;font-weight:700}
-.ui-b .vcard.hasnew .vf{box-shadow:0 0 0 1.5px #FF6FE0,0 0 18px -4px #FF6FE0}
+/* venue type on the border (same colors as the type chips); a venue that does two types blends both */
+body.neb .vcard.vtype .vf{border:1.5px solid transparent;
+  background:linear-gradient(180deg,rgba(8,6,22,.18),rgba(8,6,22,.5)) padding-box,url(nebula.jpg?v=1) 0 0/720px 720px repeat padding-box,var(--vb) border-box;
+  box-shadow:-3px 0 12px -5px var(--vl),3px 0 12px -5px var(--vr)}
+body.neb .vcard.vtype .vmore{border:1.5px solid transparent;border-top:0;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--vb) border-box}
+/* new shows: the same colors, lit up */
+body.neb .vcard.hasnew .vf{box-shadow:-4px 0 20px -2px var(--vl,#FF6FE0),4px 0 20px -2px var(--vr,#FF6FE0)}
+.ui-b .vnew{padding:9px 11px;border-radius:10px;background:color-mix(in srgb,#FF6FE0 13%,transparent)}
+.ui-b .vnew .sl{color:var(--ink);font-weight:700}
 .ui-b .bvmap{display:inline-flex;align-items:center;gap:6px}
 .ui-b #bTabs [data-tab].bdot{position:relative}
 .ui-b #bTabs [data-tab].bdot::after{content:"";position:absolute;top:7px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:#FF6FE0;box-shadow:0 0 8px #FF6FE0}
