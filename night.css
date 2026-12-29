@@ -166,7 +166,7 @@ html.nview-on,html.nview-on body{overflow:hidden}
 .ui-b.b-saved .bnights:not([hidden]){display:flex}
 .bnights .bsec{display:inline-flex;align-items:center;gap:8px}
 .bnights-sh{margin-top:6px}
-.bnc-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.bnc-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
 .bnc-row::-webkit-scrollbar{display:none}
 .bnc{flex:none;width:min(280px,80vw);scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;
   background:linear-gradient(160deg,rgba(180,140,255,.16),rgba(255,111,165,.08) 55%,rgba(126,224,184,.08)),rgba(14,8,32,.72);

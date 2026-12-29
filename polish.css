@@ -249,3 +249,23 @@ html.ui-b .bvsearch input:focus-visible,html.ui-b .bvsearch input:focus{outline:
   html.ui-b .bfc-tag{background:#EA6A40}
 }
 @media (prefers-color-scheme:light){html.ui-b .bpicks-h .blink{color:#A8380F}}
+
+/* ---- neon rings on chips and search bars (Luke, Dec 2026) ----
+   One look, taken from the ⚙ and ? buttons: slate fill, thin neon ring. No --vc = the rainbow ring. With --vc (a vibe, a
+   food or afters type, an icon's color) the ring and glow take that color. Pressed only swaps the fill (--rf). */
+html.ui-b{--rfill:#F6F3FC;--rk:76%}
+html.ui-b[data-theme="dark"]{--rfill:#221D38;--rk:100%}
+@media (prefers-color-scheme:dark){html.ui-b:not([data-theme="light"]){--rfill:#221D38;--rk:100%}}
+html.ui-b .chip:not(.save),html.ui-b .bseg,html.ui-b .bsearchall,html.ui-b label.search,html.ui-b .btools select{border:1.5px solid transparent;
+  background:linear-gradient(var(--rf,var(--rfill)),var(--rf,var(--rfill))) padding-box,
+    linear-gradient(100deg,color-mix(in srgb,var(--vc,#ff8fb1) var(--rk),#3a1050),color-mix(in srgb,var(--vc,#ffc58a) var(--rk),#3a1050),color-mix(in srgb,var(--vc,#ffe97a) var(--rk),#3a1050),color-mix(in srgb,var(--vc,#8ff0b0) var(--rk),#3a1050),color-mix(in srgb,var(--vc,#7fd6ff) var(--rk),#3a1050),color-mix(in srgb,var(--vc,#a99bff) var(--rk),#3a1050),color-mix(in srgb,var(--vc,#ff9be0) var(--rk),#3a1050)) border-box;
+  box-shadow:0 0 10px -3px var(--vc,#b9a2ff)}
+html.ui-b .chip:not(.save)[aria-pressed="true"]{--rf:var(--ink);color:var(--bg)}
+html.ui-b .bfbtn:is(.bfon,[aria-expanded="true"]){--rf:#F6EEE6;color:#17141F}
+html.ui-b .bvfc[aria-pressed="true"]{--rf:var(--vc);color:#160a2e}
+html.ui-b .bvsearch{background:var(--rfill);border:1.5px solid color-mix(in srgb,#B48CFF 70%,var(--rfill));box-shadow:0 0 14px -5px #B48CFF}
+html.ui-b label.search:focus-within{box-shadow:0 0 0 2px color-mix(in srgb,var(--vc,#B48CFF) 40%,transparent)}
+/* chips named by an icon take the icon's color */
+.chip:has(.ni-bell),.chip:has(.ni-sun){--vc:#ffd23f}.chip:has(.ni-home),.chip:has(.ni-hand){--vc:#ffb347}.chip:has(.ni-pin){--vc:#ff5d73}
+.chip:has(.ni-train){--vc:#5ee7ff}.chip:has(.ni-ticket){--vc:#ff6fb5}.chip[data-slate]{--vc:#b69cff}.chip[data-snow],.bdeal-chip{--vc:#7ee0b8}.chip[data-mheat]{--vc:#ff9a3d}
+html.ui-b .bvsearch input::placeholder{color:var(--muted);opacity:1}

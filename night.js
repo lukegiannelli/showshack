@@ -234,7 +234,7 @@ let iq=0;new MutationObserver(()=>{if(iq)return;iq=1;queueMicrotask(()=>{iq=0;in
 
 /* ---------- map hooks (called from b.js only when this file is loaded) ---------- */
 let mapOn=false,foodOn=false,LG=null,mapRef=null,sheetFn=null;
-function chip(){return `<button type="button" class="chip nafchip" data-mafter="1" aria-pressed="${mapOn}">${ic("jazz","sm")} Afters</button><button type="button" class="chip nafchip nfdchip" data-mfood="1" aria-pressed="${foodOn}">${ic("pho","sm")} Food</button>`;}
+function chip(){return `<button type="button" class="chip nafchip" style="--vc:${IC.jazz[0]}" data-mafter="1" aria-pressed="${mapOn}">${ic("jazz","sm")} Afters</button><button type="button" class="chip nafchip nfdchip" style="--vc:${IC.pho[0]}" data-mfood="1" aria-pressed="${foodOn}">${ic("pho","sm")} Food</button>`;}
 const icCol=c=>(IC[c]||["#E6DCFF"])[0];
 function drawLayer(){if(!LG||!window.L)return;LG.clearLayers();if(!mapOn&&!foodOn)return;const L=window.L;
   // pool spots ride along with afters; skipped while the Pool chip is on so the two layers don't stack
@@ -405,7 +405,7 @@ function picker(){if(pickK==="show"){
     const rows=A.filter(x=>!f||x.p.c===f).sort((a,b)=>late(a)-late(b)||(an?a.mi-b.mi:a.p.city.localeCompare(b.p.city))).slice(0,8);
     const where=sh?esc((sh.p||sh.n||"the show").split(",")[0]):"";
     return `<div class="bn-pick"><p class="bn-pt">${sh?`Near ${where}, closest first. ${eat?"It goes in before the show.":"It goes in after the show."}`:an?"Closest to your last stop first. Add a show and these follow it.":"Add a show (or a start point) and these sort by distance."}</p>
-      <div class="bn-cats"><button type="button" class="chip" data-cat="" aria-pressed="${!f}">Closest</button>${cats.map(c=>`<button type="button" class="chip spchip" data-cat="${c}" aria-pressed="${c===f}">${ic(c,"sm")}${AC[c][1]}</button>`).join("")}</div>
+      <div class="bn-cats"><button type="button" class="chip" data-cat="" aria-pressed="${!f}">Closest</button>${cats.map(c=>`<button type="button" class="chip spchip" style="--vc:${(IC[c]||["#E6DCFF"])[0]}" data-cat="${c}" aria-pressed="${c===f}">${ic(c,"sm")}${AC[c][1]}</button>`).join("")}</div>
       ${rows.map(({p,i,mi})=>{const c=cost(p);return `<button type="button" class="bn-pi bn-pi-ic" data-naft="${i}" style="--ic:${(IC[p.c]||["#e6dcff"])[0]}">${ic(p.c)}<span><b>${esc(p.n)}</b><small>${esc(p.city)}${mi!=null?` · ${mi<1?"under a mile":mi.toFixed(1)+" mi"}`:""}${p.h?" · "+esc(p.h):""}${c&&!c.free?` · ≈ $${c.all[0]}–${c.all[1]}`:""}${late({p})?" · may close before the show ends":""}</small></span></button>`;}).join("")}
       <div class="bn-row">${eat?`<button type="button" data-blank="eat">${tic("eat","sm")} Type one in</button>`:`<button type="button" data-blank="house">${tic("house","sm")} Someone's place</button><button type="button" data-blank="other">${tic("other","sm")} Other</button>`}<button type="button" data-pick="">Close</button></div></div>`;}
   return "";}
@@ -421,7 +421,7 @@ function drawBuilder(){const el=$("bNight");if(!el)return;const n=plan.s.length,
     ${(()=>{checkNight();const L=CHK.list;return (L.length?`<div class="bn-chk${L.some(x=>x.e)?" err":""}" role="alert"><b>${L.some(x=>x.e)?"⚠️ This night won't work as timed":"Heads up on timing"}</b><ul>${L.map(x=>`<li class="${x.e?"e":""}">${x.txt}</li>`).join("")}</ul>${n>1?`<small>Tap ⏱ Tighten the night to re-time it, or change a stop's time.</small>`:""}</div>`:"")
       +(CHK.home?`<p class="bn-leavehome">🏠 ${CHK.home}</p>`:"");})()}
     ${n?`<ol class="bn-stops">${plan.s.map(stopRow).join("")}</ol>`:`<p class="bn-empty">Nothing yet. Add stops below, or tap <b>＋ My night</b> on any show.</p>`}
-    <div class="bn-add">${["meet","eat","show","after"].map(k=>`<button type="button" class="chip bn-addc" data-addk="${k}" aria-pressed="${pickK===k}">${tic(k,"sm")} ${TYPES[k][1]}</button>`).join("")}</div>
+    <div class="bn-add">${["meet","eat","show","after"].map(k=>`<button type="button" class="chip bn-addc" style="--vc:${(TYPES[k]||[])[2]||"#e6dcff"}" data-addk="${k}" aria-pressed="${pickK===k}">${tic(k,"sm")} ${TYPES[k][1]}</button>`).join("")}</div>
     ${picker()}
     <details class="bn-host"${plan.h||plan.ph?" open":""}><summary>Who's hosting (for "I'm in" texts)</summary>
       <div class="bn-two"><label class="bn-f"><span>Your name</span><input data-m="h" value="${esc(plan.h)}" maxlength="30"></label><label class="bn-f"><span>Phone (optional)</span><input data-m="ph" type="tel" value="${esc(plan.ph)}" maxlength="20"></label></div>

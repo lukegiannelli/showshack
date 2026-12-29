@@ -102,7 +102,7 @@
 /* chill spots: a sideways row on the Chill & community results */
 .bchill{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
 .bchill[hidden]{display:none}
-.spc-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.spc-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
 .spc-row::-webkit-scrollbar{display:none}
 .spc-row .spc{flex:none;width:min(290px,78vw);scroll-snap-align:start}
 
