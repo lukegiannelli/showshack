@@ -699,7 +699,7 @@ function cardHtml(e){
     const rc=e._drive?band(e._drive.mins,D_STEPS):"transparent";
     const canRm = isPin && (amOwner || (myUid && e.createdBy===myUid));
     const fl=state.flipped.has(hid(e));
-    return `<article id="${hid(e)}" class="card${fl?" flipped":""}"><div class="flip"><div class="ev face front${isPin?" pick":""}" style="--lc:${lc};--rc:${rc}"${fl?' aria-hidden="true"':""}>
+    return `<article id="${hid(e)}" class="card${fl?" flipped":""}"><div class="flip"><div class="ev face front${isPin?" pick":lc===rc&&lc==="transparent"?" plain":""}" style="--lc:${lc};--rc:${rc}"${fl?' aria-hidden="true"':""}>
       <div class="stub"><span class="dow">${dow}</span><span class="day">${d.getDate()}</span><span class="mon">${mon}</span>${thru}${tix?`<a class="tix stubtix" href="${esc(tix)}" target="_blank" rel="noopener">${tixLabel}</a>`:""}</div>
       <div class="body">${logoOf(e)?`<img class="sticker" src="${esc(logoOf(e))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:""}
         ${isPin?`<span class="who">＋ Luke's pick</span>`:""}

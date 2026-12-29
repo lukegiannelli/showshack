@@ -269,3 +269,6 @@ html.ui-b label.search:focus-within{box-shadow:0 0 0 2px color-mix(in srgb,var(-
 .chip:has(.ni-bell),.chip:has(.ni-sun){--vc:#ffd23f}.chip:has(.ni-home),.chip:has(.ni-hand){--vc:#ffb347}.chip:has(.ni-pin){--vc:#ff5d73}
 .chip:has(.ni-train){--vc:#5ee7ff}.chip:has(.ni-ticket){--vc:#ff6fb5}.chip[data-slate]{--vc:#b69cff}.chip[data-snow],.bdeal-chip{--vc:#7ee0b8}.chip[data-mheat]{--vc:#ff9a3d}
 html.ui-b .bvsearch input::placeholder{color:var(--muted);opacity:1}
+/* dark mode: a card with no price or drive color gets a brighter edge, so it doesn't sink into the night sky */
+html.ui-b[data-theme="dark"] .ev.plain{border-color:#7A6FB0}
+@media (prefers-color-scheme:dark){html.ui-b:not([data-theme="light"]) .ev.plain{border-color:#7A6FB0}}
