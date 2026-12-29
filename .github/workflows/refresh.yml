@@ -45,9 +45,10 @@ jobs:
             echo "$NOTE"
             TIDY=$(python3 scripts/tidy.py events.json)
             echo "$TIDY"
-            git diff --quiet events.json && { echo "No changes."; exit 0; }
+            python3 scripts/soon.py   # the next 30 days, for a fast first visit
+            git diff --quiet events.json soon.json && { echo "No changes."; exit 0; }
             python3 scripts/check_events.py events.json || exit 1
-            git add events.json
+            git add events.json soon.json
             git commit -q -m "$NOTE · $TIDY"
             git push origin HEAD:main && exit 0
             sleep 10

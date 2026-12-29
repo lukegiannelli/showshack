@@ -232,6 +232,10 @@ $("list").addEventListener("click",ev=>{
   if(!more&&window.getSelection&&String(window.getSelection()).length)return;
   toggleCard(card);});
 let pendingOpen=null;
+// a shared link (#e-…): its show stays first in the list, open, through the redraws while the page loads, until they tap elsewhere
+let linkId=null;
+function pinLinked(){const e=linkId&&screen==="results"&&(state.events||[]).find(x=>hid(x)===linkId);if(e)state.surprise=skey(e);}
+["pointerdown","keydown"].forEach(t=>document.addEventListener(t,ev=>{if(linkId&&!(ev.target.closest&&ev.target.closest("#list")))linkId=null;},true));
 function openCard(id){pendingOpen=id;setTimeout(tryOpen,60);}
 let tries=0;
 function tryOpen(){if(!pendingOpen)return;if(!state.loaded){if(tries++<80)setTimeout(tryOpen,150);return;}const id=pendingOpen;
@@ -269,7 +273,7 @@ function drawPoolHits(){const q=state.q||"";if(screen!=="results"||!q||!POOL.len
 
 /* ---- after every render: counts, titles, sub-filters ---- */
 const _render=render;
-render=function(){_render();try{after();}catch(e){console.error(e);}};
+render=function(){pinLinked();_render();try{after();}catch(e){console.error(e);}};
 function after(){
   try{drawPoolHits();}catch(e){}
   try{importNights();}catch(e){}
@@ -281,7 +285,7 @@ function after(){
   if(screen==="home"&&state.loadErr&&$("bPicks").dataset.sig!=="err"){$("bPicks").dataset.sig="err";$("bPicks").innerHTML=loadErrHtml();}
   if(screen==="home"&&state.loaded&&!state.loadErr){
     for(const v of VIBES){const n=up.filter(e=>GROUPS[v.k].has(e.kind)&&inWhen(e)).length;
-      const el=document.querySelector(`[data-count="${v.k}"]`);if(el)el.textContent=n+" "+WHEN_WORD[state.when];}
+      const el=document.querySelector(`[data-count="${v.k}"]`);if(el&&!(state.partial&&state.when==="any"))el.textContent=n+" "+WHEN_WORD[state.when];}
     const wp=bWeekendPicks(up);
     const sig=wp?wp.picks.slice(0,5).map(p=>skey(p.e)).join("|")+(origin?"o":""):"";
     if(sig!==$("bPicks").dataset.sig){$("bPicks").dataset.sig=sig;
@@ -291,8 +295,8 @@ function after(){
       $("bBec").innerHTML=bc.xs.map(e=>flipCardHtml(e,`<i style="--vc:#FFC66B"></i>${esc((e.genres||[]).find(x=>(bc.s.genres||[]).includes(x))||(venueKey(e)===venueKey(bc.s)?"Same venue":"Same vibe"))}`)).join("");}}
     const fr=bFreshPicks(up,new Set(wp?wp.picks.slice(0,5).map(p=>skey(p.e)):[]));
     const fsig=fr.map(skey).join("|")+(origin?"o":"");
-    $("bFreshBox").hidden=!fr.length;
-    if(FRESH&&fsig!==$("bFresh").dataset.sig){$("bFresh").dataset.sig=fsig;const S=freshMap();   // FRESH (fresh.json) can arrive after the show list
+    $("bFreshBox").hidden=!fr.length||!!state.partial;
+    if(FRESH&&!state.partial&&fsig!==$("bFresh").dataset.sig){$("bFresh").dataset.sig=fsig;const S=freshMap();   // FRESH (fresh.json) can arrive after the show list
       $("bFresh").innerHTML=fr.map(e=>flipCardHtml(e,`<i style="--vc:#7ee0b8"></i>${freshWord(S[e.id])}`)).join("");
       const wa=isoDay(new Date(Date.now()-6*864e5)),wk=up.filter(e=>!e.added&&S[e.id]>=wa).length;$("bAllFresh").textContent=wk?`See all · ${wk}`:"See all";$("bAllFresh").setAttribute("aria-label",wk?`See all just announced (${wk} this week)`:"See all just announced");}
     trust();
@@ -301,7 +305,7 @@ function after(){
   if(screen==="results"||screen==="saved"){
     const v=VIBES.find(x=>x.k===cur);
     $("bTitle").textContent=cur==="ins"?"Hivemind808 insights":screen==="saved"?"Saved":state.venue&&state.venue!=="all"?state.venue.split(" · ")[0]:v?v.name:cur==="mymusic"?"Match My Music":cur==="fresh"?"Just announced":cur==="surprise"?"Surprise pick":state.q?"Search":"All shows";
-    const n=(state._shown||[]).length;$("bCount").textContent=n+(n===1?" event":" events")+(screen==="saved"?"":" · "+WHEN_WORD[state.when]);
+    const n=(state._shown||[]).length;$("bCount").textContent=state.partial&&(screen==="saved"||state.when==="any")?"Loading the rest…":n+(n===1?" event":" events")+(screen==="saved"?"":" · "+WHEN_WORD[state.when]);
     const subs=$("bSubs");let items=null,key="sub";
     if(cur==="music"){if(state.genre==="electronic"){state.genre="all";state.sub="dj";}items=[["","All"],["k:festival","Festival"],["k:dj","DJ / rave"],...GENRES.filter(([g])=>g!=="all"&&g!=="electronic")];key="music";} else if(SUBS[cur])items=SUBS[cur];
     if(screen==="saved")items=null;
@@ -321,7 +325,7 @@ $("bSubs").addEventListener("click",ev=>{const b=ev.target.closest("[data-sub]")
   else state.sub=v||null;render();});
 
 /* ---- "?" on the shack card: where the info comes from ---- */
-function trust(){const m=window.SHACK_META||{},el=$("bInfo");if(!el||!state.events.length)return;
+function trust(){const m=window.SHACK_META||{},el=$("bInfo");if(!el||!state.events.length||state.partial)return;
   const ago=t=>{if(!t)return "";const h=(Date.now()-new Date(t))/36e5;return h<1?"<1h ago":h<24?Math.round(h)+"h ago":Math.round(h/24)+"d ago";};
   const tm=/([\d,]+) listings checked/.exec(m.tmNote||"");
   const set=(k,v)=>el.querySelectorAll(`[data-t=${k}]`).forEach(x=>x.textContent=v);
@@ -994,7 +998,7 @@ function focusVenue(k){focusK=k;MAPV.vibe="all";const v=venueInfo(k);
 state.kind="all";state.sub=null;state.genre="all";state.view="list";
 const target=(location.hash||"").slice(1);
 if(/^pp=[01][A-Za-z0-9_-]+$/.test(target)){try{history.replaceState(null,"",location.pathname);}catch(e){}setTimeout(()=>compareFrom(target.slice(3)),300);}
-if(target&&/^[ep]-/.test(target)){cur="all";state.when="any";show("results",true);openCard(target);}
+if(target&&/^[ep]-/.test(target)){cur="all";state.when="any";show("results",true);linkId=target;openCard(target);}
 else show("home",true);
 // home-screen shortcuts (manifest "shortcuts", Android / desktop): ?go=tonight | saved | plan | afters
 (()=>{const g=new URLSearchParams(location.search).get("go");if(!g)return;

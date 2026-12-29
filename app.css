@@ -19,7 +19,7 @@ body{background:linear-gradient(var(--ov),var(--ov)),var(--sky) center top/100% 
 .wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 header h1{font-family:var(--display);font-weight:900;font-size:clamp(40px,10vw,64px);line-height:.9;margin:0;letter-spacing:.5px;text-transform:uppercase;text-wrap:balance}
 header h1 span{color:var(--accent)}
-:root{--wave:url("wave.jpg?v=1");--sky:url("sky.jpg?v=1")}
+:root{--wave:url("wave.webp?v=1");--sky:url("sky.webp?v=1")}
 header{background:var(--wave) center 20%/cover no-repeat;border-radius:14px;padding:22px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;box-shadow:0 1px 0 var(--line)}
 header h1{background:var(--ink);color:var(--bg);padding:8px 14px 6px;border-radius:10px}
 header .sub{margin-top:0;background:var(--surface);color:var(--muted);padding:6px 12px;border-radius:8px}
@@ -239,7 +239,7 @@ header .shack-share:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rg
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .map .sea{fill:hsl(210 35% 22%)}:root:not([data-theme="light"]) .map .land{fill:hsl(230 12% 15%);stroke:hsl(210 25% 35%)}:root:not([data-theme="light"]) .map .city{fill:hsl(220 10% 70%)}:root:not([data-theme="light"]) .badge.down{color:hsl(150 60% 65%)}:root:not([data-theme="light"]) .badge.up{color:hsl(10 80% 70%)}:root:not([data-theme="light"]) .badge.sale{color:hsl(45 90% 70%)}:root:not([data-theme="light"]) .badge.stale{color:hsl(30 90% 70%)}}
 
 /* ---- planning box: beach water, animated ---- */
-.start{position:relative;overflow:hidden;isolation:isolate;border-color:rgba(255,255,255,.28);background:#6d7fa8 url(water.jpg?v=1) center/100% 100% no-repeat}
+.start{position:relative;overflow:hidden;isolation:isolate;border-color:rgba(255,255,255,.28);background:#6d7fa8 url(water.webp?v=1) center/100% 100% no-repeat}
 .start>:not(.waterfx){position:relative;z-index:1}
 .start>.waterfx{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;pointer-events:none}
 .start::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(28,18,40,.34),rgba(28,18,40,.46))}
@@ -406,7 +406,7 @@ header .shack-share:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rg
 .morecards{height:1px}
 /* header art: same geometry the old background used (center 96% / auto 106%), so nothing moves */
 .hutart{position:absolute;z-index:-1;height:106%;aspect-ratio:952/1024;left:50%;top:-5.76%;transform:translateX(-50%);
-  background:url(header.jpg?v=6) center/100% 100% no-repeat;perspective:900px}
+  background:url(header.webp?v=6) center/100% 100% no-repeat;perspective:900px}
 .hutbtn{position:absolute;left:18.59%;top:14.55%;width:64.39%;height:73.34%;padding:0;border:0;background:none;cursor:pointer;
   -webkit-tap-highlight-color:transparent;transform-style:preserve-3d;outline-offset:4px}
 .hutbtn img{width:100%;height:100%;display:block;will-change:transform;transform-origin:47.8% 57.4%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
@@ -619,9 +619,9 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 body.neb .vcard{perspective:none}
 body.neb .vf{position:relative;isolation:isolate}
 .vsky{position:absolute;inset:0;z-index:-1;border-radius:inherit;clip-path:inset(.5px round 10px);pointer-events:none}
-.vsky i{position:fixed;top:-60px;left:-60px;width:calc(100vw + 120px);height:calc(100vh + 120px);height:calc(100lvh + 120px);background:url(nebula.jpg?v=2) 0 0/720px 720px}
+.vsky i{position:fixed;top:-60px;left:-60px;width:calc(100vw + 120px);height:calc(100vh + 120px);height:calc(100lvh + 120px);background:url(nebula.webp?v=2) 0 0/720px 720px}
 .vsky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,6,22,.42),rgba(8,6,22,.38) 70%,rgba(8,6,22,.12))}
-body.neb .vcard .vf{background:linear-gradient(180deg,rgba(8,6,22,.18),rgba(8,6,22,.5)),url(nebula.jpg?v=2) 0 0/720px 720px repeat #120c2a;border-color:rgba(205,180,255,.5);color:#F5F0FF;box-shadow:0 0 14px rgba(150,100,255,.18)}
+body.neb .vcard .vf{background:linear-gradient(180deg,rgba(8,6,22,.18),rgba(8,6,22,.5)),url(nebula.webp?v=2) 0 0/720px 720px repeat #120c2a;border-color:rgba(205,180,255,.5);color:#F5F0FF;box-shadow:0 0 14px rgba(150,100,255,.18)}
 body.neb .vcard .vf .vopen b{text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.4)}
 body.neb .vcard .vf .vopen span,body.neb .vcard .vf .vopen small{color:#DCD2F2;text-shadow:0 1px 2px rgba(0,0,0,.9)}
 body.neb .vcard .vf .vpin{opacity:.7}

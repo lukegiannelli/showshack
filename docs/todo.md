@@ -4,8 +4,8 @@ Updated 2026-12-29. Do them in this order.
 
 ## Luke
 
-1. [ ] Merge the ramen and galaxy pull request, then try both on your iPhone.
-2. [ ] Pick the first step from `docs/plan.md`. Suggest: cut the walkthrough to 1 screen.
+1. [ ] On your iPhone: tap the ramen bowl, allow motion, tilt. Then You → More → Shows in your calendar.
+2. [ ] Say yes or no: cut the walkthrough from 8 screens to 1?
 3. [ ] Get the Instagram keys with Hivemind808, on a laptop (`docs/instagram.md`, start at step 2).
 4. [ ] Look at alexsbar.com/events. Are these January shows right? Jan 2 Sublime/Offspring/Blink tributes, Jan 3
        Funstravaganza, Jan 7 Them Dogs, Jan 8 Spiders From Gnars, Jan 10 Cadillac Hearse, Jan 17 Fragile Porcelain Mice.
@@ -20,6 +20,6 @@ Updated 2026-12-29. Do them in this order.
 ## Later
 
 - [ ] Show Shack Instagram: connect its Facebook Page, then weekly posts and "tag us to get listed".
-- [ ] One calendar link for your starred shows (#26).
+- [ ] A second copy of the backup outside Supabase (`docs/backup.md`).
 - [ ] Ask SeatGeek for permission. No key until they say yes.
 - [ ] Paid ticket links at about 100 regular users, after a lawyer reads `docs/data-sources.md` (#45).

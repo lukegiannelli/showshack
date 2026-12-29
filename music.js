@@ -135,7 +135,7 @@ async function refresh(force){if(!M||refreshing)return;refreshing=true;let got=0
     if(got)save();
     if(force)msg=bad?`Updated ${got}, ${bad} couldn't be read (see below).`:`✓ Updated. Using ${plural(ART.length,"artist")} now.`;
   }finally{refreshing=false;if(force)redraw();}}
-(function wait(n){if(typeof state!=="undefined"&&state.loaded&&(state.events||[]).length&&window.SHACK_FLIP){drawRow();setTimeout(()=>refresh(false),4000);return;}if(n<60)setTimeout(()=>wait(n+1),500);})(0);
+(function wait(n){if(typeof state!=="undefined"&&state.loaded&&!state.partial&&(state.events||[]).length&&window.SHACK_FLIP){drawRow();setTimeout(()=>refresh(false),4000);return;}if(n<60)setTimeout(()=>wait(n+1),500);})(0);
 addEventListener("pageshow",()=>setTimeout(drawRow,300));
 // another device changed your music (sync): pick it up, and read any link this device hasn't seen
 addEventListener("shack:store",ev=>{if(selfSave||!ev.detail||ev.detail.key!==K)return;const v=loadM();if(JSON.stringify(v)===JSON.stringify(M))return;M=v;changed();setTimeout(()=>refresh(false),500);});

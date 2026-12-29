@@ -26,3 +26,20 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Run the checks
         run: node tests/smoke.js
+      - name: Calendar link rules
+        run: node --test tests/calendar.test.mjs
+  speed:
+    # Lighthouse on a simulated slow phone, 3 runs. The limits (.lighthouserc.json) sit well above today's numbers, so
+    # only a real slowdown or a heavy new file turns this red, not a busy test machine.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Is it still fast? (Lighthouse, version pinned)
+        run: |
+          npx --yes @lhci/cli@0.15.1 collect
+          node -e 'for(const f of require("fs").readdirSync(".lighthouseci").filter(f=>/^lhr-.*json$/.test(f))){const a=JSON.parse(require("fs").readFileSync(".lighthouseci/"+f)).audits;console.log(["largest-contentful-paint","total-blocking-time","cumulative-layout-shift","total-byte-weight"].map(k=>k+" "+a[k].displayValue).join(" | "))}'
+          npx --yes @lhci/cli@0.15.1 assert
