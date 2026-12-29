@@ -208,7 +208,7 @@ function draw(){mount();const K=SCR(cur),all=list(cur);
   const cats=[...new Set(all.map(x=>x.p.c))].sort((a,b)=>fr(a)-fr(b)),nDeals=all.filter(x=>dealOf(x.p)).length;
   // Food: "Fun experiences" and "Splurge" chips first (just filters), then the categories
   const xch=cur==="food"?[["x:fun",ic("boil"),"Fun experiences"],["x:splurge",ic("fine"),"Splurge"]]:[];
-  $("bSpSubs").innerHTML=(cats.length>1?[["","","All"],...xch,...cats.map(c=>[c,...label({c})])]:[]).map(([v,i,l])=>`<button type="button" class="chip spchip" data-ssub="${v}" aria-pressed="${v===sub}">${i}${esc(l)}</button>`).join("")
+  $("bSpSubs").innerHTML=(cats.length>1?[["","","All"],...xch,...cats.map(c=>[c,...label({c})])]:[]).map(([v,i,l])=>`<button type="button" class="chip spchip"${i?` style="${/--ic:[^"]+/.exec(i)[0].replace("--ic","--vc")}"`:""} data-ssub="${v}" aria-pressed="${v===sub}">${i}${esc(l)}</button>`).join("")
     +(cur!=="chill"?`<button type="button" class="chip" data-snow aria-pressed="${nowOnly}">🟢 Open now</button>`:"")
     +`<button type="button" class="chip" data-slate="1" aria-pressed="${late}">🌙 ${cur==="chill"?"Open till midnight":cur==="food"?"Late eats":"Past midnight"}</button>`
     +(cur==="after"&&(nDeals||F.deal)?`<button type="button" class="chip bdeal-chip" data-fdeal aria-pressed="${F.deal}">🏷 Deals</button>`:"")

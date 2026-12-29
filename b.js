@@ -309,6 +309,7 @@ function after(){
     const subs=$("bSubs");let items=null,key="sub";
     if(cur==="music"){if(state.genre==="electronic"){state.genre="all";state.sub="dj";}items=[["","All"],["k:festival","Festival"],["k:dj","DJ / rave"],...GENRES.filter(([g])=>g!=="all"&&g!=="electronic")];key="music";} else if(SUBS[cur])items=SUBS[cur];
     if(screen==="saved")items=null;
+    for(const el of [subs,document.querySelector("label.search")])if(el)v&&screen!=="saved"?el.style.setProperty("--vc",v.c):el.style.removeProperty("--vc");   // rings in the vibe's color
     subs.hidden=!items;
     if(items){const val=key==="music"?(state.sub?"k:"+state.sub:state.genre==="all"?"":state.genre):(state.sub||"");
       subs.innerHTML=items.map(([x,l])=>`<button type="button" class="chip" data-sub="${x}" data-key="${key}" aria-pressed="${x===val}">${esc(l)}</button>`).join("");}
