@@ -19,11 +19,16 @@ It uses Meta's **Business Discovery** API, the only allowed way to read other ac
 - Age-gated accounts (many bars/21+ venues set this) return nothing.
 
 **One-time setup (Luke, on a laptop):**
+
+Any Business or Creator account you own works; it only does the reading and never posts. Hivemind808 already has a
+Facebook Page, so use that one now. Swap in the Show Shack account later if you like. With Hivemind808, start at step 2.
+
 1. Switch your own Instagram to a **Creator or Business** account (free) and link it to a Facebook Page.
 2. developers.facebook.com → create an app (type **Business**). Add the Instagram product ("API setup with
    Facebook login").
-3. Graph API Explorer → your app → get a User token with `instagram_basic`, `pages_show_list`,
-   `pages_read_engagement`, `business_management`. Exchange it for a long-lived token, then read
+3. Graph API Explorer → your app → get a User token with `instagram_basic`,
+   `instagram_manage_insights`, `pages_show_list`, `pages_read_engagement`, `business_management` (Meta's Business
+   Discovery page lists the insights one as required). Exchange it for a long-lived token, then read
    `/me/accounts` → your Page's `access_token` (a Page token made from a long-lived user token shouldn't expire;
    if calls start failing after ~60 days, redo this step).
 4. `/<page-id>?fields=instagram_business_account` → that id is **IG_USER_ID**.

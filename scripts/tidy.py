@@ -15,9 +15,14 @@ Fixes the mistakes the refresh rules forbid but that still slip through, so they
      the room, and the refresh pinned them to the city center (fake drive times). If the same show is already listed
      at a real venue in that city on that day (same first two words of the title), the placeholder copy is dropped
      (its official link replaces a venue-list / Google-search link on the real one). Otherwise its pin is cleared.
+  6. Wrong room (TM_ROOMS): shows Ticketmaster puts in Segerstrom Hall that we filed under the Concert Hall move to the
+     right hall, and the copies that were listed in both halls merge (step 1).
 Never invents anything and never renames an id. Prints one summary line (used in the commit message).
 Usage: python3 scripts/tidy.py events.json"""
-import json, re, sys, urllib.parse
+import json, os, re, sys, unicodedata, urllib.parse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from refresh_core import TM_ROOMS
 
 PATH = sys.argv[1] if len(sys.argv) > 1 else "events.json"
 BANNED = ("theater.guide", "karlobag", "eventworld", "concerts50", "technoairlines", "catchmovement", "developer.songkick.com")
@@ -29,6 +34,9 @@ PRICE_FIELDS = ("priceFrom", "priceTo", "priceAsOf", "priceSrc", "priceWas", "pr
 
 def norm(s): return re.sub(r"[^a-z0-9]+", "", str(s or "").lower())
 def tnorm(t): return norm(re.sub(r"(?i)\bdoors?\b\s*(open\s*)?(at\s*)?", "", str(t or "")))
+def act(t):   # "Jersey Boys (Touring)" = "Jersey Boys", "Folklórico" = "Folklorico"
+    t = unicodedata.normalize("NFKD", re.sub(r"(?i)\(touring\)", "", str(t or "")))
+    return norm(t) or str(t)
 def host(u):
     try: return (urllib.parse.urlparse(u).hostname or "").lower()
     except Exception: return ""
@@ -74,7 +82,30 @@ def placeholders(evs, drop):
     return dropped, unpinned
 
 
+def fix_rooms(evs):
+    """step 6. A show with no Ticketmaster room name moves only when the same act is also listed in the right hall at the
+    same time, or it's a Broadway tour. Orchestras are never moved."""
+    hall, wrong = "Segerstrom Hall", "Segerstrom Concert Hall"
+    pin = next(((e["lat"], e["lon"]) for e in evs if e.get("venue") == hall and e.get("lat") is not None), None)
+    there = {(act(e.get("title")), e.get("start"), tnorm(e.get("time"))) for e in evs if e.get("venue") == hall}
+    moved = 0
+    for e in evs:
+        if e.get("venue") != wrong: continue
+        title = str(e.get("title") or "")
+        room = TM_ROOMS.get(e.get("tmVenue"))
+        if room is None and not e.get("tmVenue") and not re.search(r"(?i)symphony|philharmonic|orchestra", title):
+            if "(touring)" in title.lower() or (act(title), e.get("start"), tnorm(e.get("time"))) in there: room = hall
+        if room != hall: continue
+        e["venue"] = hall; moved += 1
+        if pin: e["lat"], e["lon"] = pin
+    return moved
+
+
 def merge_into(evs, keep, i, drop):
+    a, b = evs[keep], evs[i]
+    if b.get("priceFrom") is not None and a.get("priceFrom") is not None and str(b.get("priceAsOf") or "") > str(a.get("priceAsOf") or ""):
+        for k in PRICE_FIELDS + ("priceEst", "priceKind"): a[k] = b.get(k)   # both have a price: the newer one wins
+    if b.get("id"): a["aka"] = sorted(set(a.get("aka") or []) | {b["id"]} | set(b.get("aka") or []))   # stars move over (app.js)
     for k, v in evs[i].items():
         if evs[keep].get(k) in (None, "", []) and v not in (None, "", []): evs[keep][k] = v
     drop.add(i)
@@ -103,6 +134,8 @@ def main():
             for k in PRICE_FIELDS: e[k] = None
             prices += 1
 
+    rooms = fix_rooms(evs)
+
     drop = set()
     ph_dropped, ph_unpinned = placeholders(evs, drop)
 
@@ -110,7 +143,7 @@ def main():
     for i, e in enumerate(evs):
         if i in drop: continue
         if e.get("recurrence") or not e.get("start"): continue
-        groups.setdefault((norm(e.get("venue")), e["start"], norm(e.get("title"))), []).append(i)
+        groups.setdefault((norm(e.get("venue")), e["start"], act(e.get("title"))), []).append(i)
     for idx in groups.values():
         if len(idx) < 2: continue
         # split into shows by time; an entry with no time joins the group only when there is exactly one timed show
@@ -136,8 +169,8 @@ def main():
                 if len(ts) == 1 and ts <= set_times(evs[c]["time"]): merge_into(evs, c, i, drop)
     if drop: data["events"] = [e for i, e in enumerate(evs) if i not in drop]
 
-    msg = f"tidy: {len(drop) - ph_dropped} duplicates merged, {links} links fixed, {prices} banned-source prices cleared, {ranges} backwards price ranges fixed, {venues} venue names fixed, {ph_dropped} placeholder-venue copies dropped, {ph_unpinned} placeholder pins cleared"
-    if drop or ph_unpinned or links or prices or ranges or venues:
+    msg = f"tidy: {len(drop) - ph_dropped} duplicates merged, {links} links fixed, {prices} banned-source prices cleared, {ranges} backwards price ranges fixed, {venues} venue names fixed, {rooms} shows moved to the right hall, {ph_dropped} placeholder-venue copies dropped, {ph_unpinned} placeholder pins cleared"
+    if drop or ph_unpinned or links or prices or ranges or venues or rooms:
         json.dump(data, open(PATH, "w"), separators=(",", ":"), ensure_ascii=False)
     print(msg)
 

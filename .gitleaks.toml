@@ -1,0 +1,12 @@
+# Secret scan settings (.github/workflows/security.yml). The keys below are meant to be public: they ship to every phone.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public browser keys: Supabase publishable, web push public, Google Maps (locked to our site in Google Cloud)"
+regexTarget = "line"
+regexes = [
+  '''sb_publishable_ybHSIncwmDBn5nuUByG9vg_D194O2qo''',
+  '''BEtEpmMDVDp_B9DwYCAcK_whdpEXTK1sHCgId6DHcv1EFGUWwJoieTdvSiy01DmAExShwfzWu4PA3yJzIhb9-nc''',
+  '''AIzaSyA2xKGmdvsTlSvaqBcW7nwdKnAza5QmmyE''',
+]

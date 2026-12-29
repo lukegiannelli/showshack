@@ -1,0 +1,31 @@
+name: Security checks
+# Every pull request to main, and Mondays: looks for leaked secret keys in the whole history (gitleaks) and for unsafe
+# workflow settings (zizmor). Reads only; never commits. Settings: .gitleaks.toml and .github/zizmor.yml.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule: [{ cron: "37 15 * * 1" }]
+permissions:
+  contents: read
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: Look for leaked keys (gitleaks, version and checksum pinned)
+        run: |
+          curl -sSfL -o /tmp/gl.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/gitleaks_8.30.0_linux_x64.tar.gz
+          echo "79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e  /tmp/gl.tgz" | sha256sum -c
+          tar xzf /tmp/gl.tgz -C /tmp gitleaks
+          /tmp/gitleaks git . --redact --no-banner --verbose
+  workflows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Check the workflow files (zizmor, version pinned)
+        run: pipx run zizmor==1.33.1 --offline --min-severity medium .

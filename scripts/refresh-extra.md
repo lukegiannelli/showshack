@@ -164,6 +164,9 @@ Added Dec 4, 2026 after an audit. These override anything softer in the main pro
   next 30 days, nearest first, Orange County first, using the same price rules (seller's number, never invented).
 - In the FINISH line, add "W weak spots fixed" (links + prices + vanished shows checked).
 
+Before you push `events.json`, run `python3 scripts/check_events.py events.json`. If it says STOP, fix what it lists first;
+never push a file that fails.
+
 The Ticketmaster job also runs `scripts/tidy.py` after every refresh. It merges same-night duplicates (one copy with
 no time or only "Doors"), swaps banned-site links for the Google fallback, clears prices taken from banned sites, and
 drops backwards "to" prices. So never re-add a show it merged.

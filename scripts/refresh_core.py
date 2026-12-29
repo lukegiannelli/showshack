@@ -258,6 +258,11 @@ def _score(e, reg):
             e.get("lat") is not None, -len(str(e.get("id") or "")))
 
 
+# Ticketmaster room name -> ours, where one address has several of our venues and names alone are too close to tell apart.
+# (Broadway tours and ballet play Segerstrom Hall; the orchestras play the Concert Hall across the plaza.)
+TM_ROOMS = {"Segerstrom Center for the Arts-Segerstrom Hall": "Segerstrom Hall"}
+
+
 def dedupe_across_venues(events, reg=None, stars_alias=True):
     """Same headliner, same date, different venues. A touring act plays one room a night, so one copy is wrong.
     Drop a copy only when we can tell which is right: the keeper has a real event link (rank 3+) and the copy has only a

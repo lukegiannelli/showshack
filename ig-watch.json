@@ -1,4 +1,27 @@
 {
  "about": "Instagram accounts scripts/ig_watch.py reads every morning (Business or Creator accounts only). Add one per line: handle without @, plus the venue/city/kind it usually posts for (venue null for touring promoters). See docs/instagram.md.",
- "accounts": []
+ "accounts": [
+  {"handle": "alexsbarlbc", "venue": "Alex's Bar", "city": "Long Beach", "kind": "concert"},
+  {"handle": "fingerprintsmusic", "venue": "Fingerprints", "city": "Long Beach", "kind": "concert"},
+  {"handle": "wayfarercm", "venue": "The Wayfarer", "city": "Costa Mesa", "kind": "concert"},
+  {"handle": "tikibaroc", "venue": "Tiki Bar", "city": "Costa Mesa", "kind": "concert"},
+  {"handle": "thekitschbar", "venue": "Kitsch Bar", "city": "Costa Mesa", "kind": "club"},
+  {"handle": "timenightclub", "venue": "TIME Nightclub", "city": "Costa Mesa", "kind": "club"},
+  {"handle": "notesfromlastnight", "venue": null, "city": "Costa Mesa", "kind": "club"},
+  {"handle": "badcatfm", "venue": null, "city": "Orange County", "kind": "club"},
+  {"handle": "lasantaoc", "venue": "La Santa", "city": "Santa Ana", "kind": "concert"},
+  {"handle": "copperdoor_santaana", "venue": "The Copper Door", "city": "Santa Ana", "kind": "club"},
+  {"handle": "4thstreetmarket", "venue": "4th Street Market", "city": "Santa Ana", "kind": "openmic"},
+  {"handle": "programmehq", "venue": "Programme Skate & Sound", "city": "Fullerton", "kind": "concert"},
+  {"handle": "muckcc", "venue": "The Muckenthaler Cultural Center", "city": "Fullerton", "kind": "concert"},
+  {"handle": "gardenampoc", "venue": "Garden Amphitheatre", "city": "Garden Grove", "kind": "concert"},
+  {"handle": "atomicballroom", "venue": "ATOMIC Ballroom", "city": "Irvine", "kind": "social"},
+  {"handle": "greatparklive", "venue": "Great Park Live", "city": "Irvine", "kind": "concert"},
+  {"handle": "campus_jax", "venue": "Campus JAX", "city": "Newport Beach", "kind": "concert"},
+  {"handle": "lagunabeachlive", "venue": null, "city": "Laguna Beach", "kind": "concert"},
+  {"handle": "sawdustartfestival", "venue": "Sawdust Art Festival", "city": "Laguna Beach", "kind": "art"},
+  {"handle": "casaromanticasc", "venue": "Casa Romantica", "city": "San Clemente", "kind": "concert"},
+  {"handle": "ecstaticdance_oc", "venue": null, "city": "Orange County", "kind": "dance"},
+  {"handle": "heartspace_oc", "venue": "HeartSpace OC", "city": "Laguna Woods", "kind": "dance"}
+ ]
 }

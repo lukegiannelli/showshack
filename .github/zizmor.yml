@@ -1,0 +1,20 @@
+# Settings for the workflow security scan (.github/workflows/security.yml).
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        "actions/*": ref-pin   # GitHub's own actions: a version tag is fine
+        "*": hash-pin          # anyone else's: must be locked to an exact commit
+  artipacked:
+    ignore:                    # these push their results to main, so they need to keep the login
+      - add-show.yml
+      - coverage.yml
+      - credibility.yml
+      - food-near-venues.yml
+      - fresh.yml
+      - geocode-pool.yml
+      - ig-watch.yml
+      - logos.yml
+      - places-hours.yml
+      - refresh.yml
+      - tm-prices.yml

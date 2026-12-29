@@ -3415,6 +3415,62 @@
    "listed": 24,
    "recurring": 0,
    "lastChecked": "2026-12-29"
+  },
+  {
+   "name": "Tiki Bar",
+   "city": "Costa Mesa",
+   "region": "Orange County",
+   "kinds": [
+    "concert"
+   ],
+   "calendar": "https://tikibaroc.com/events/",
+   "how": "own calendar reads as data; new shows are added automatically",
+   "listed": 0,
+   "recurring": 0,
+   "lastChecked": null,
+   "add": true
+  },
+  {
+   "name": "Campus JAX",
+   "city": "Newport Beach",
+   "region": "Orange County",
+   "kinds": [
+    "concert"
+   ],
+   "calendar": "https://www.campusjax.com/events",
+   "how": "own calendar reads as data; new shows are added automatically",
+   "listed": 0,
+   "recurring": 0,
+   "lastChecked": null,
+   "add": true
+  },
+  {
+   "name": "Casa Romantica",
+   "city": "San Clemente",
+   "region": "Orange County",
+   "kinds": [
+    "concert",
+    "art"
+   ],
+   "calendar": "https://www.casaromantica.org/events/",
+   "how": "own calendar reads as data; mix of concerts, art and classes: add the concerts and art openings only",
+   "listed": 0,
+   "recurring": 0,
+   "lastChecked": null
+  },
+  {
+   "name": "The Muckenthaler Cultural Center",
+   "city": "Fullerton",
+   "region": "Orange County",
+   "kinds": [
+    "concert",
+    "art"
+   ],
+   "calendar": "https://themuck.org/events",
+   "how": "own events page, not readable as data",
+   "listed": 0,
+   "recurring": 0,
+   "lastChecked": null
   }
  ],
  "sources": [
