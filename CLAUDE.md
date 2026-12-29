@@ -9,6 +9,11 @@ Every Claude session in this repo reads this file first. These are the standing 
 - Never buy anything or sign up for paid services on his behalf.
 - He often works from his phone. Assume he can't read long diffs: summarize what changed and what he should check.
 
+## Direction (decided Dec 5, 2026)
+- Free, public, privacy-first: no ads, never sell or share people's data. Affiliate ticket links are the goal once there
+  are real users, always labelled "paid link". Before adding any new data source, or anything that earns money, check
+  `docs/data-sources.md` (what each source's terms allow) and keep it up to date.
+
 ## Product taste (the bar)
 - "Feels like you paid for it": calm, fast, obvious. People come for **what's on, when, how much, how far**. Everything
   else is secondary and should stay out of the way until asked for.
