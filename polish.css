@@ -171,8 +171,6 @@ header h1.shack-title{font-size:clamp(30px,8.6vw,48px);line-height:1.02}
 .bn-tix.got .tx-pill,.bn-tix.got .tx-buy,.bn-tix.got .tx-cal{display:none}
 .nv-b .bn-tix{margin:8px 0 0}
 .nv-b .bn-tix .tx-got,.nv-b .bn-tix .tx-cal{color:#fff}
-:root:not([data-theme="dark"]) .tx-row{background:rgba(255,255,255,.55)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tx-row{background:rgba(255,255,255,.06)}}
 
 /* Space Mono sets larger than JetBrains Mono did at the same size: pull the tight spots back in */
 .sides{font-size:12px}
@@ -293,3 +291,6 @@ html.ui-b .byou-plan .start .label{margin:0;font:600 14px var(--body);letter-spa
 .byou-plan .costbar{gap:10px;padding:0}
 .byou-plan :is(.range,.cf){display:flex;flex:1 0 100%;justify-content:space-between;align-items:center;margin:0}
 html.ui-b .byou-plan :is(.range,.cf) :is(select,input){width:140px;height:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+html.ui-b .byou-page .byou-sec{--accent-ink:#1A0E08}
+.byou-plan .budget.wbox{border-color:rgba(205,180,255,.28)}
+.byou-plan .budget.wbox::after{background:rgba(18,11,44,.7)}
