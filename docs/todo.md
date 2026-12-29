@@ -4,8 +4,8 @@ Updated 2026-12-29. Do them in this order.
 
 ## Luke
 
-1. [ ] Merge the pull request that redoes #46 and #53.
-2. [ ] Watch the #54 videos: keep it or close it.
+1. [ ] Merge the ramen and galaxy pull request, then try both on your iPhone.
+2. [ ] Pick the first step from `docs/plan.md`. Suggest: cut the walkthrough to 1 screen.
 3. [ ] Get the Instagram keys with Hivemind808, on a laptop (`docs/instagram.md`, start at step 2).
 4. [ ] Look at alexsbar.com/events. Are these January shows right? Jan 2 Sublime/Offspring/Blink tributes, Jan 3
        Funstravaganza, Jan 7 Them Dogs, Jan 8 Spiders From Gnars, Jan 10 Cadillac Hearse, Jan 17 Fragile Porcelain Mice.
