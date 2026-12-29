@@ -45,7 +45,7 @@ document.addEventListener("click",ev=>{if(ev.target.closest("[data-claim]")){ev.
 window.shackSocialHTML=()=>{const u=C.user;let h="";
   // picked a name before signing in: one quiet line, no pop-up
   if(!u){const pd=SH.store.get(MEK,{})||{};if(pd.name)h+=`<span class="bcloud-t bso-claim">✨ <b>${E(pd.name)}</b> is waiting for you. <button type="button" class="blink" data-claim>Sign in to claim it</button></span>`;
-    else h+=`<span class="bcloud-t">Sign in above to pick the name your night links use.</span>`;}
+}
   if(u&&!prof)h+=`<form class="bcloud-f" data-so-form="name"><input name="n" maxlength="30" required placeholder="Your name" aria-label="Your name" autocomplete="nickname" value="${E((SH.store.get(MEK,{})||{}).name||"")}"><button class="bpass-share">Save</button></form>
     <span class="bcloud-t">It greets you here and fills in "I'm in" on night links.</span>`;
   if(u&&prof)h+=`<form class="bcloud-f" data-so-form="rename"><input name="n" maxlength="30" required value="${E(prof.name||"")}" aria-label="Your name" placeholder="Your name" autocomplete="nickname"><button class="bpass-share">Change name</button></form>`;

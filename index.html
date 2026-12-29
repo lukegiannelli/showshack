@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="b.css?v=72">
 <link rel="stylesheet" href="night.css?v=21">
 <link rel="stylesheet" href="spots.css?v=19">
-<link rel="stylesheet" href="polish.css?v=19">
+<link rel="stylesheet" href="polish.css?v=20">
 <link rel="stylesheet" href="onboard.css?v=3">
 <script>/* start the show list now, in parallel with the styles and scripts (app.js picks it up) */
 /* first visit: the next 30 days first (soon.json, a third of the size), then the full list. Repeat visits paint the saved copy; links to one show need the full list */
@@ -107,7 +107,7 @@ window.SHACK_EV=Promise.resolve(window.SHACK_SOON).then(()=>fetch("events.json",
         <label class="cf" for="foodSel"><span class="label"><svg class="ni ni-food" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-food"/></svg> Food</span><select id="foodSel"><option value="0">Skip</option><option value="15">Quick bite ~$15</option><option value="30">Sit-down ~$30</option><option value="60">Nice dinner ~$60</option></select></label>
         <label class="cf" for="drinkSel"><span class="label"><svg class="ni ni-drink" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drink"/></svg> Drinks each</span><select id="drinkSel"><option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4+</option></select></label>
         <label class="cf" for="homeSel"><span class="label"><svg class="ni ni-home" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg> Getting home</span><select id="homeSel"><option value="drive">Sober driver</option><option value="ride">Rideshare</option><option value="transit">Transit</option></select></label>
-        <label class="cf" for="budgetIn"><span class="label"><svg class="ni ni-money" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-money"/></svg> Monthly fun budget $</span><input id="budgetIn" type="number" inputmode="numeric" min="0" step="10" placeholder="none"></label>
+        <label class="cf" for="budgetIn"><span class="label"><svg class="ni ni-money" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-money"/></svg> Monthly budget $</span><input id="budgetIn" type="number" inputmode="numeric" min="0" step="10" placeholder="none"></label>
       </div>
       <button type="button" class="budget wbox" id="budgetBar" hidden><canvas class="waterfx" aria-hidden="true"></canvas></button>
       
@@ -262,9 +262,9 @@ window.SHACK_EV=Promise.resolve(window.SHACK_SOON).then(()=>fetch("events.json",
 <script src="vsky.js?v=1"></script>
 <script src="google.js?v=5"></script>
 <script src="cloud.js?v=13"></script>
-<script src="social.js?v=13"></script>
+<script src="social.js?v=14"></script>
 <script src="flyer.js?v=4"></script>
-<script src="you.js?v=32"></script>
+<script src="you.js?v=33"></script>
 <script src="owner-venues.js?v=1"></script>
 <script src="shore.js?v=3"></script>
 <script src="onboard.js?v=9"></script>

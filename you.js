@@ -35,14 +35,13 @@ function youHTML(){const u=C.user,owner=SH.store.raw("shack-owner")==="1";
     ${passSec()}
     <section class="byou-sec byou-plan" id="bYouPlan"><h3>🌊 Your nights out</h3><p class="bset-p">Where you leave from, who's rolling with you, and what you want to spend. Drive times, the map rings and every Night out price use these.</p></section>
     ${window.SHACK_TIX?SHACK_TIX.sectionHTML():""}
-    <section class="byou-sec"><h3>☁ Account &amp; sync</h3>${window.shackCloudHTML?shackCloudHTML():""}</section>
-    <section class="byou-sec"><h3>🙋 Your name</h3>${window.shackSocialHTML?shackSocialHTML():""}</section>
+    <section class="byou-sec" style="--vc:#8fb0ff"><h3>☁ Account &amp; sync</h3>${window.shackSocialHTML?shackSocialHTML():""}${window.shackCloudHTML?shackCloudHTML():""}</section>
     <details class="byou-more" data-ymore${moreOpen()?" open":""}><summary><span>More</span><small>${E(moreList())}</small></summary>
     ${window.SHACK_MUSIC?SHACK_MUSIC.sectionHTML():""}
-    ${remShown()?`<section class="byou-sec"><h3>🔔 Reminders</h3><div id="bRem">${remHTML()}</div></section>`:""}
-    ${u?`<section class="byou-sec"><h3>📅 Shows in your calendar</h3><div id="bCal">${calHTML()}</div></section>`:""}
+    ${remShown()?`<section class="byou-sec" style="--vc:#ffd23f"><h3>🔔 Reminders</h3><div id="bRem">${remHTML()}</div></section>`:""}
+    ${u?`<section class="byou-sec" style="--vc:#7ee0b8"><h3>📅 Shows in your calendar</h3><div id="bCal">${calHTML()}</div></section>`:""}
     <section class="byou-sec"><h3>↗ Share</h3><p class="bset-p">Your year, your passport, a night plan, or the Shack itself.</p><div class="bset-acts"><button type="button" data-yshare="all">Open the Share sheet</button></div></section>
-    <section class="byou-sec"><h3>🏷 Missing a show?</h3><div id="bMiss">${missHTML()}</div></section>
+    <section class="byou-sec" style="--vc:#ffb347"><h3>🏷 Missing a show?</h3><div id="bMiss">${missHTML()}</div></section>
     </details>
     ${u&&(admin||owner)?`<section class="byou-sec byou-adm"><h3>📊 Owner: Hivemind808 &amp; review</h3>${insHTML()}<div id="bAdm">${admHTML(owner)}</div></section>`:""}
     <div class="bset-acts byou-foot"><button type="button" data-yset>⚙ Settings &amp; your data</button></div><p class="bset-p byou-priv"><a href="privacy.html">Privacy</a></p>`;}
