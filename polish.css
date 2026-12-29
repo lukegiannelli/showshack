@@ -295,3 +295,4 @@ html.ui-b .byou-plan :is(.range,.cf) :is(select,input){width:140px;height:44px;b
 html.ui-b .byou-page .byou-sec{--accent-ink:#1A0E08}
 .byou-plan .budget.wbox{border-color:rgba(205,180,255,.28)}
 .byou-plan .budget.wbox::after{background:rgba(18,11,44,.7)}
+html.ui-b .byou-lede .blink{display:inline;min-height:0;padding:12px 0;margin:-12px 0}   /* sits in the sentence; the padding keeps it easy to tap */
