@@ -58,6 +58,8 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
       const p = await page(br, { vp, init: returning });
       const n = await p.$$eval(".bfc", x => x.length);
       ok(`Home shows cards at ${vp.width}px (${n})`, n >= 3);
+      const [hx, cx] = await p.evaluate(() => [document.querySelector("#bPicks").previousElementSibling.querySelector("h2"), document.querySelector("#bPicks .bfc")].map(e => e.getBoundingClientRect().left));
+      ok(`Home cards line up with their heading at ${vp.width}px`, Math.abs(hx - cx) < 2, hx + " vs " + cx);
       ok(`No script errors on Home at ${vp.width}px`, !p._errs.length, p._errs.join(" | "));
       await p.context().close();
     }
