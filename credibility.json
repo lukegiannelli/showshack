@@ -1,18 +1,18 @@
 {
  "note": "Weekly credibility audit (scripts/credibility.py explains the scoring). Scores are /10. 'worst' = spots to fix first.",
- "checked": "2026-12-21",
+ "checked": "2026-12-29",
  "areas": {
   "Food": {
    "score": 9.6,
-   "n": 167,
+   "n": 168,
    "sub": {
     "hours": 9.6,
     "location": 9.7,
-    "price": 9.1,
+    "price": 9.2,
     "fresh": 9.7
    },
    "googleHours": 95,
-   "googlePrice": 85,
+   "googlePrice": 86,
    "noHours": 6
   },
   "Food trucks": {
@@ -67,9 +67,9 @@
    "noHours": 0
   },
   "Markets": {
-   "score": 10.0,
+   "score": 9.4,
    "n": 46,
-   "stale": 0
+   "stale": 14
   },
   "Deals": {
    "score": 10.0,
@@ -239,6 +239,16 @@
    "Speakeasies": 9.9,
    "Chill spots": 5.3,
    "Markets": 10.0,
+   "Deals": 10.0
+  },
+  {
+   "date": "2026-12-29",
+   "Food": 9.6,
+   "Food trucks": 8.6,
+   "Afters": 9.3,
+   "Speakeasies": 9.9,
+   "Chill spots": 5.3,
+   "Markets": 9.4,
    "Deals": 10.0
   }
  ]
