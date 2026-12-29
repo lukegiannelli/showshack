@@ -426,7 +426,6 @@
 .fly-f input,.fly-f select{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.3);color:#fff;font:500 15px var(--body);min-width:0;width:100%;box-sizing:border-box}
 .fly-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fly-warn{margin:4px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,198,107,.12);border:1px solid rgba(255,198,107,.45);font-size:13.5px;line-height:1.45}
-.bpass-regs span{background:linear-gradient(90deg,rgba(255,210,122,.22) var(--pp,0%),transparent var(--pp,0%))}
 .vrate{display:flex;gap:4px;margin:4px 0 6px}
 .vrate button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--muted);font-size:17px;cursor:pointer}
 .vrate button[aria-pressed="true"]{color:#FFD27A;border-color:#FFD27A;text-shadow:0 0 8px #FFD27A}
