@@ -17,7 +17,7 @@ from datetime import date, datetime, timedelta, timezone
 from difflib import SequenceMatcher
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from refresh_core import better_link, genres_for   # shared with scripts/ingest.py (one set of rules)
+from refresh_core import TM_ROOMS, better_link, genres_for   # shared with scripts/ingest.py (one set of rules)
 
 KEY = os.environ.get("TM_API_KEY", "").strip()
 PATH = sys.argv[1] if len(sys.argv) > 1 else "events.json"
@@ -249,7 +249,8 @@ def add_missing(data, tm, today):
         mine = [(vk, v) for vk, v in venues.items() if norm(vk[1]) == norm(t["city"]) and same_venue(vk[0], t["venue"], vk[1])]
         if not mine:
             continue
-        (vname, vcity), v = max(mine, key=lambda x: x[1]["n"])
+        room = TM_ROOMS.get(t["venue"])   # two of our venues share this address: Ticketmaster's room name decides
+        (vname, vcity), v = max(mine, key=lambda x: (x[0][0] == room, x[1]["n"]))
         if per_venue.get(vname, 0) >= ADD_PER_VENUE:
             continue
         second = False

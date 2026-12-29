@@ -28,6 +28,7 @@ jobs:
             git fetch -q origin main && git reset -q --hard origin/main
             python3 scripts/geocode_pool.py pool.json events.json afters.json community.json
             git diff --quiet pool.json events.json afters.json community.json && { echo "Nothing new."; exit 0; }
+            python3 scripts/check_events.py events.json || exit 1
             git add pool.json events.json afters.json community.json
             git commit -q -m "Coordinates from OpenStreetMap (pool halls / seeded events)"
             git push origin HEAD:main && exit 0

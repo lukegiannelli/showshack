@@ -112,6 +112,70 @@ class Shows(unittest.TestCase):
         self.assertEqual(len(unsure), 2)
 
 
+class Rooms(unittest.TestCase):
+    """Broadway tours were filed under the wrong Segerstrom hall, and listed twice"""
+    TM = "Segerstrom Center for the Arts-Segerstrom Hall"
+
+    def tidy(self, evs):
+        import contextlib, io, tempfile, tidy
+        with tempfile.NamedTemporaryFile("w+", suffix=".json") as f:
+            json.dump({"events": evs}, f); f.flush()
+            old, tidy.PATH = tidy.PATH, f.name
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    tidy.main()
+            finally:
+                tidy.PATH = old
+            return json.load(open(f.name))["events"]
+
+    def test_wrong_hall_moves_and_merges(self):
+        hall = dict(kind="theater", start="2027-01-26", time="7:30 PM")
+        out = self.tidy([ev(id="a", title="Jersey Boys (Touring)", venue="Segerstrom Concert Hall", tmVenue=self.TM, tmId="x", lat=1.0, lon=1.0, priceFrom=49, priceAsOf="2026-12-22", **hall),
+                         ev(id="b", title="Jersey Boys", venue="Segerstrom Hall", lat=2.0, lon=2.0, priceFrom=62, priceAsOf="2026-12-27", **hall),
+                         ev(id="c", title="Jersey Boys", venue="Segerstrom Hall", lat=2.0, lon=2.0, **{**hall, "time": "2:00 PM"}),
+                         ev(id="d", title="Pacific Symphony", venue="Segerstrom Concert Hall", tmVenue="Renee and Henry Segerstrom Concert Hall", lat=1.0, lon=1.0, **hall)])
+        self.assertEqual(len(out), 3, "the matinee is its own show")
+        both = next(e for e in out if e["time"] == "7:30 PM" and "Jersey" in e["title"])
+        self.assertEqual((both["venue"], both["lat"], both["tmId"], both["priceFrom"]), ("Segerstrom Hall", 2.0, "x", 62))
+        self.assertEqual({both["id"], *both["aka"]}, {"a", "b"}, "stars move over")
+        self.assertEqual(next(e for e in out if e["id"] == "d")["venue"], "Segerstrom Concert Hall")
+
+    def test_ticketmaster_adds_to_the_named_room(self):
+        import tm_prices as tm
+        from datetime import date
+        evs = [ev(id=f"c{i}", title=f"Orchestra {i}", venue="Segerstrom Concert Hall", city="Costa Mesa", lat=1.0, lon=1.0, start=f"2027-02-0{i}") for i in (1, 2, 3)]
+        evs.append(ev(id="h", title="Ballet", venue="Segerstrom Hall", city="Costa Mesa", lat=2.0, lon=2.0, start="2027-02-01"))
+        t = {"id": "t1", "name": "Waitress (Touring)", "artists": [], "date": "2027-04-27", "time": "19:30", "venue": self.TM, "city": "Costa Mesa", "status": "onsale",
+             "url": "https://www.ticketmaster.com/event/t1", "min": None, "max": None, "genre": "Theatre", "sub": "Musical", "seg": "Arts & Theatre"}
+        data = {"events": evs}
+        self.assertEqual(tm.add_missing(data, [t], date(2026, 12, 29)), 1)
+        self.assertEqual(data["events"][-1]["venue"], "Segerstrom Hall")
+
+
+class LastCheck(unittest.TestCase):
+    def test_damage_is_caught(self):
+        from check_events import problems
+        good = {"id": "a", "title": "T", "venue": "V", "kind": "concert", "start": "2027-01-01", "time": None, "priceFrom": 10, "url": "https://x.com/1"}
+        self.assertEqual(problems({"events": [good]}, 1), [])
+        for bad in ({"title": ""}, {"start": "soon"}, {"priceFrom": "10"}, {"url": "x.com"}, {"time": 7}):
+            self.assertEqual(len(problems({"events": [{**good, **bad}]})), 1, bad)
+        self.assertTrue(problems({"events": [good, good]}), "same id twice")
+        self.assertTrue(problems({"events": []}))
+        self.assertTrue(problems({"events": [good]}, 100), "most shows gone")
+
+
+class AutoAdd(unittest.TestCase):
+    def test_only_venues_turned_on(self):
+        import ingest
+        show = lambda t, d: feeds.show(t, d, "7:00 PM", f"https://tikibaroc.com/event/{d}/")
+        shows = [show("The Queers", "2027-02-13"), show("Closed for New Year's", "2027-01-01")]
+        for on, n in ((True, 1), (False, 0)):
+            v = {"name": "Tiki Bar", "city": "Costa Mesa", "kinds": ["concert"], "calendar": "https://tikibaroc.com/events/", **({"add": True} if on else {})}
+            data = {"events": []}
+            ingest.apply_feed(data, rc.Registry({"venues": [v]}, []), v, shows, "2026-12-29", {}, {"ids": set(), "added": 0})
+            self.assertEqual([e["title"] for e in data["events"]], ["The Queers"][:n])
+
+
 class Venues(unittest.TestCase):
     def test_registry(self):
         src = {"venues": [{"name": "A Noise Within", "city": "Pasadena", "calendar": "https://www.anoisewithin.org/shows/", "kinds": ["theater"]}]}

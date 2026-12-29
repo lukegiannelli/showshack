@@ -22,7 +22,7 @@ Usage:
 What stays with the Claude routine (scripts/refresh-extra.md): venues with no feed, Instagram-only spots, and the
 community kinds (open mics, sound baths, volunteer days, drum circles). The report lists which venues have no feed.
 """
-import argparse, copy, json, os, sys, time
+import argparse, copy, json, os, re, sys, time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
@@ -34,6 +34,7 @@ import refresh_core as rc
 
 HORIZON_DAYS = 280
 ADD_MAX, ADD_PER_VENUE = 150, 25
+NOT_A_SHOW = re.compile(r"\bclosed\b|private (event|party)|\bwrestling\b", re.I)   # calendar notices, not concerts
 MAX_DROP = 0.15
 WORKERS = 8
 
@@ -99,7 +100,7 @@ def apply_feed(data, reg, v, shows, today, stats, counters, add=False):
     junk = tm_mod().JUNK
     st = {"read": 0, "matched": 0, "links": 0, "times": 0, "prices": 0, "added": 0}
     for s in shows:
-        if not s["start"] or s["start"] < today or s["start"] > last or not s["title"] or junk.search(s["title"]):
+        if not s["start"] or s["start"] < today or s["start"] > last or not s["title"] or junk.search(s["title"]) or NOT_A_SHOW.search(s["title"]):
             continue
         st["read"] += 1
         hits = [e for e in mine.get(s["start"], []) if act_ok(e, s)]
@@ -128,8 +129,8 @@ def apply_feed(data, reg, v, shows, today, stats, counters, add=False):
         kind = s["kind"] or (r.get("kinds")[0] if len(r.get("kinds") or []) == 1 else None)
         if not kind or not s["url"] or rc.link_rank(s["url"], r.get("calendar")) < 3:
             continue
-        if not add:   # first dry run (Dec 2026) found most "missing" shows on district and city calendars were art
-            # walks, classes and markets, so adding is off until a person turns it on per venue (--add)
+        if not (add or v.get("add")):   # first dry run (Dec 2026) found most "missing" shows on district and city calendars were art
+            # walks, classes and markets, so adding is off unless the venue has "add": true in venue-sources.json (or --add)
             counters.setdefault("would_add", []).append(f"{v['name']} · {s['start']} · {s['title'][:60]}")
             st["added_off"] = st.get("added_off", 0) + 1
             continue

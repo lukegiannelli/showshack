@@ -19,6 +19,10 @@ It uses Meta's **Business Discovery** API, the only allowed way to read other ac
 - Age-gated accounts (many bars/21+ venues set this) return nothing.
 
 **One-time setup (Luke, on a laptop):**
+
+Any Business or Creator account you own works; it only does the reading and never posts. Hivemind808 already has a
+Facebook Page, so use that one now. Swap in the Show Shack account later if you like. With Hivemind808, start at step 2.
+
 1. Switch your own Instagram to a **Creator or Business** account (free) and link it to a Facebook Page.
 2. developers.facebook.com → create an app (type **Business**). Add the Instagram product ("API setup with
    Facebook login").
