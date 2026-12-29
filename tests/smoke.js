@@ -121,6 +121,8 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
     { const p = await page(br, { init: returning });
       await p.click("#bYouTab"); await p.waitForTimeout(800);
       ok("You page opens with Account & sync", /Account/.test(await p.textContent("#bYou")));
+      await p.click("#bYou .byou-lede [data-claim]"); await p.waitForTimeout(300);
+      ok("Sign in opens More and shows the email box", await p.isVisible('#bCloud input[name="e"]'));
       ok("Privacy link is there", !!(await p.$('#bYou a[href="privacy.html"]')));
       ok("No script errors on You", !p._errs.length, p._errs.join(" | "));
       await p.context().close(); }

@@ -74,7 +74,7 @@ window.shackCloudHTML=()=>{let body;
 function redraw(){const el=document.getElementById("bCloud");if(!el)return;el.outerHTML=window.shackCloudHTML();
   const f=document.querySelector("#bCloud input");if(f&&ui!=="idle"&&!user)f.focus();}
 function startSignIn(){ui="email";status="";const el=document.getElementById("bCloud");
-  if(el){redraw();el.scrollIntoView&&document.getElementById("bCloud").scrollIntoView({block:"center",behavior:"smooth"});return true;}return false;}
+  if(el){const m=el.closest("details");if(m)m.open=true;redraw();el.scrollIntoView&&document.getElementById("bCloud").scrollIntoView({block:"center",behavior:"smooth"});return true;}return false;}
 
 document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-cl]");if(!b)return;ev.stopPropagation();ev.preventDefault();
   const a=b.dataset.cl;

@@ -28,14 +28,14 @@ addEventListener("submit",ev=>{if(navigator.onLine)return;if(!ev.target.closest(
 /* ===== the You sheet ===== */
 function youHTML(){const u=C.user,owner=SH.store.raw("shack-owner")==="1";
   return `<div class="btitle byou-title"><h1 id="bYouH">You</h1><p class="byou-hi">${u?`Hey, <span id="bYouName">${E((window.SHACK_ME&&SHACK_ME()||{}).full||"there")}</span>`:"Make the Shack yours"}</p></div>
-    ${u?"":`<p class="bset-p byou-lede">Everything works without an account. Sign in (just your email, free) to sync across devices and get reminders.</p>`}
+    ${u?"":`<p class="bset-p byou-lede">Everything works without an account. <button type="button" class="blink" data-claim>Sign in</button> (just your email, free) to sync across devices and get reminders.</p>`}
     ${bbSec()}
     ${nightsSec()}
     ${passSec()}
     <section class="byou-sec byou-plan" id="bYouPlan"><h3>🌊 Your nights out</h3><p class="bset-p">Where you leave from, who's rolling with you, and what you want to spend. Drive times, the map rings and every Night out price use these.</p></section>
     ${window.SHACK_TIX?SHACK_TIX.sectionHTML():""}
-    <section class="byou-sec" style="--vc:#8fb0ff"><h3>☁ Account &amp; sync</h3>${window.shackSocialHTML?shackSocialHTML():""}${window.shackCloudHTML?shackCloudHTML():""}</section>
     <details class="byou-more" data-ymore="${MOREK}"${moreOpen(MOREK)?" open":""}><summary><span>More</span><small>${E(moreList())}</small></summary>
+    <section class="byou-sec" style="--vc:#8fb0ff"><h3>☁ Account &amp; sync</h3>${window.shackSocialHTML?shackSocialHTML():""}${window.shackCloudHTML?shackCloudHTML():""}</section>
     ${window.SHACK_MUSIC?SHACK_MUSIC.sectionHTML():""}
     ${remShown()?`<section class="byou-sec" style="--vc:#ffd23f"><h3>🔔 Reminders</h3><div id="bRem">${remHTML()}</div></section>`:""}
     ${u?`<section class="byou-sec" style="--vc:#7ee0b8"><h3>📅 Shows in your calendar</h3><div id="bCal">${calHTML()}</div></section>`:""}
@@ -82,7 +82,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-ngo]");i
 // "More": the rarely-used sections fold away (remembered on this device)
 const MOREK="shack-you-more";
 const moreOpen=k=>{try{return localStorage.getItem(k)==="1";}catch(e){return false;}};
-const moreList=()=>[window.SHACK_MUSIC?"music":"",remShown()?"reminders":"",C.user?"calendar":"","share","missing a show"].filter(Boolean).join(" · ");
+const moreList=()=>["account",window.SHACK_MUSIC?"music":"",remShown()?"reminders":"",C.user?"calendar":"","share","missing a show"].filter(Boolean).join(" · ");
 // the closed Hivemind808 row still says when something is waiting for you
 const ownList=()=>{const n=((review||{}).missing||[]).length,f=((review||{}).flyers||[]).length;
   return [n?`${n} report${n===1?"":"s"} waiting`:"",f?`${f} flyer show${f===1?"":"s"}`:""].filter(Boolean).join(" · ")||"insights · review · show hunters";};
@@ -116,7 +116,7 @@ function openYou(focus){const d=youPage();paintYou(d);bbSeen();
     document.documentElement.classList.add("b-you");d.show();}
   window.scrollTo(0,0);
   if(C.user)refreshAdmin();refreshRem();calLoad().catch(()=>{});
-  if(focus==="signin"){const b=d.querySelector('[data-cl="in"]');if(b)b.click();}
+  if(focus==="signin"){d.querySelector("[data-ymore]").open=true;const b=d.querySelector('[data-cl="in"]');if(b)b.click();}
   if(focus==="start"){const p=$("bYouPlan");if(p)setTimeout(()=>{p.scrollIntoView({block:"start"});const b=$("startEdit");if(b)b.click();},30);}
   if(focus==="pass"){const p=$("bYouPass");if(p)setTimeout(()=>p.scrollIntoView({block:"start"}),30);}
   if(focus==="missing"){const m=d.querySelector("[data-ymore]");if(m)m.open=true;const i=d.querySelector("[data-miss-form] textarea");if(i){i.scrollIntoView({block:"center"});i.focus();}}}
