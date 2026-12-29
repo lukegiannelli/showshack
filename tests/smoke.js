@@ -152,6 +152,17 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
       ok("Weather: NWS forecast becomes daily highs/lows", !!w && w.temperature_2m_max[1] === 71 && w.temperature_2m_min[1] === 54 && w.precipitation_probability_max[1] === 70, JSON.stringify(w).slice(0, 120));
       ok("Weather: tonight-only shows one temperature", !!w && w.temperature_2m_max[0] === 52 && w.temperature_2m_min[0] === 52);
       await p.context().close(); }
+    // 6c. Venue cards are windows onto one pinned galaxy; the ramen bowl survives a full set of swipes
+    { const errs = []; const p = await page(br, { init: returning }); p.on("pageerror", e => errs.push(e.message));
+      await p.locator('#bTabs [data-tab="venues"]').click(); await p.waitForSelector(".vsky i");
+      const at = () => p.evaluate(() => { const v = document.querySelector(".vsky"); return { card: v.getBoundingClientRect().top, sky: v.firstChild.getBoundingClientRect().top, n: document.querySelectorAll(".vsky").length, all: document.querySelectorAll(".vcard .vf").length }; });
+      const a = await at(); await p.evaluate(() => scrollBy({ top: 150, behavior: "instant" })); const b = await at();
+      ok("Venues: the galaxy stays put while cards scroll", Math.abs(a.card - b.card - 150) < 2 && Math.abs(a.sky - b.sky) < 5, JSON.stringify([a, b]));
+      ok("Venues: only cards near the screen get a sky", b.n > 0 && b.n < 25 && b.n < b.all, b.n + " of " + b.all);
+      await p.locator('#bTabs [data-tab="shows"], #bTabs button').first().click();
+      await p.evaluate(() => { DISCO.set("ramen"); const d = document.getElementById("dball"); for (let i = 0; i < 4; i++) d.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); });
+      await p.waitForTimeout(700); ok("Space ramen: four swipes, no errors", !errs.length, errs.join("; "));
+      await p.context().close(); }
     // 7. A friend's shared night link opens the Night Card (with rides + settle up)
     { const d = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
       const plan = { v: 1, t: "Shared night", d, s: [{ k: "show", n: "Big Show", p: "The Wiltern, Los Angeles", tm: "20:00" }], r: [{ n: "Sam", s: 2 }], b: [{ n: "Sam", a: 40 }], np: 2, up: 1 };

@@ -531,7 +531,6 @@ body.fx #bgfx{display:block}
 .wkstack:has(.wkdone) .wkdeck{height:150px}
 @media (prefers-reduced-motion:reduce){.wkc{transition:none}}
 
-/* venues: Chowder-style windows into a pinned, drifting nebula (nebula.js) */
 #nebfx{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:none}
 
 /* max drive: a neon sports sedan rides the slider */
@@ -614,8 +613,15 @@ body.fx #bgfx{display:block}
 /* never let the page itself slide sideways (carousels inside still scroll) */
 html,body{overflow-x:clip;overscroll-behavior-x:none}
 
-/* venues sky: CSS slices of one continuous galaxy (nebula.jpg) */
-body.neb .vcard .vf{background:linear-gradient(180deg,rgba(8,6,22,.18),rgba(8,6,22,.5)),url(nebula.jpg?v=1) var(--nx,0) var(--ny,0)/720px 720px repeat #120c2a;border-color:rgba(205,180,255,.5);color:#F5F0FF;box-shadow:0 0 14px rgba(150,100,255,.18)}
+/* venues sky: each card is a window onto one galaxy pinned behind the screen (vsky.js puts .vsky in the cards near the
+   screen). A fixed layer inside a clip-path box is clipped by the card but doesn't scroll with it, so the browser does all
+   the scroll work. It breaks if a parent of .vsky gets transform, filter, perspective or contain. */
+body.neb .vcard{perspective:none}
+body.neb .vf{position:relative;isolation:isolate}
+.vsky{position:absolute;inset:0;z-index:-1;border-radius:inherit;clip-path:inset(.5px round 10px);pointer-events:none}
+.vsky i{position:fixed;top:-60px;left:-60px;width:calc(100vw + 120px);height:calc(100vh + 120px);height:calc(100lvh + 120px);background:url(nebula.jpg?v=2) 0 0/720px 720px}
+.vsky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,6,22,.42),rgba(8,6,22,.38) 70%,rgba(8,6,22,.12))}
+body.neb .vcard .vf{background:linear-gradient(180deg,rgba(8,6,22,.18),rgba(8,6,22,.5)),url(nebula.jpg?v=2) 0 0/720px 720px repeat #120c2a;border-color:rgba(205,180,255,.5);color:#F5F0FF;box-shadow:0 0 14px rgba(150,100,255,.18)}
 body.neb .vcard .vf .vopen b{text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.4)}
 body.neb .vcard .vf .vopen span,body.neb .vcard .vf .vopen small{color:#DCD2F2;text-shadow:0 1px 2px rgba(0,0,0,.9)}
 body.neb .vcard .vf .vpin{opacity:.7}
