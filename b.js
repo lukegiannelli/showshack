@@ -680,7 +680,14 @@ function vibeLine(v){const cnt={};v.evs.forEach(e=>cnt[e.kind]=(cnt[e.kind]||0)+
   let head=[size,out?"open-air":"",type].filter(Boolean).join(" ");head=head.charAt(0).toUpperCase()+head.slice(1)+(cap?` (~${cap.toLocaleString()})`:"")+(age?`, ${age}`:"")+".";
   const tip=((VOPEN[v.name]||{}).w||[])[0]||(v.transit?`Near ${v.transit}`:"");
   return head+(tip?" "+tip.replace(/\.?$/,"."):"");}
-function newCount(v){const s=FSEEN[v.k];if(!s)return 0;const have=new Set(s);return v.evs.filter(e=>!have.has(skey(e))).length;}
+function newShows(v){const s=FSEEN[v.k];if(!s)return [];const have=new Set(s);return v.evs.filter(e=>!have.has(skey(e)));}
+const newCount=v=>newShows(v).length;
+// what a venue mostly books, biggest first. A type counts at 15% of its shows, so one comedy night doesn't make a rock club two-tone
+function venueVibes(v){const cnt={};let n=0;v.evs.forEach(e=>{const b=vibeOf(e);if(b){cnt[b.k]=(cnt[b.k]||0)+1;n++;}});
+  return VIBES.filter(b=>cnt[b.k]/n>=.15).sort((a,b)=>cnt[b.k]-cnt[a.k]);}
+// border colors for a venue card: one type = one color, more = blended left to right (none listed = the plain border)
+function vibeBorder(v){const cs=venueVibes(v).map(b=>b.c);if(!cs.length)return "";
+  return `--vb:linear-gradient(90deg,${(cs.length>1?cs:[cs[0],cs[0]]).join(",")});--vl:${cs[0]};--vr:${cs[cs.length-1]}`;}
 function markSeen(k){const v=venueInfo(k);FSEEN[k]=v.evs.map(skey);saveSeen();}
 function syncFollowDot(){if(!(state._up||[]).length)return;let n=0;(state.pinV||[]).forEach(k=>{if(!FSEEN[k])markSeen(k);n+=newCount(venueInfo(k));});
   const t=document.querySelector('#bTabs [data-tab="venues"]');if(t)t.classList.toggle("bdot",n>0);}
@@ -725,13 +732,14 @@ renderVenues=function(){const list=$("list");loadStations();
   const byNext=(a,b)=>(a.inR[0]?.start||"9").localeCompare(b.inR[0]?.start||"9")||(a.drive?.mins??1e9)-(b.drive?.mins??1e9);
   const byDrive=(a,b)=>origin?((a.drive?.mins??1e9)-(b.drive?.mins??1e9))||byNext(a,b):byNext(a,b);
   const card=v=>{const n=v.inR[0]||v.evs[0],when=n?parseDay(n.start).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})+(n.time?" · "+String(n.time).replace(/\s*\(.*\)/,""):""):"";
-    const fol=isPinned(v.k),nw=fol?newCount(v):0,been=BEEN.has(v.k);
+    const fol=isPinned(v.k),fresh=fol?newShows(v):[],nw=fresh.length,vb=vibeBorder(v),been=BEEN.has(v.k);
     const prices=v.evs.map(priceInfo).filter(p=>p&&!p.sold&&!p.none&&p.lo!=null).map(p=>p.lo);
     const tags=[nw?`<span class="tag bnew">● ${nw} new</span>`:"",been?`<span class="tag been">✓ Been here${(PLOG[v.k]||{}).r?" · "+"★".repeat(PLOG[v.k].r):""}</span>`:"",v.evs.some(isSmall)?`<span class="tag local">${ni("home")} Small &amp; local</span>`:"",VF.f.has("crawl")&&CRAWL.has(v.k)?`<span class="tag bcrawl">🚶 ${CRAWL.get(v.k).length} more in walking distance: ${esc(CRAWL.get(v.k).slice(0,3).join(", "))}</span>`:"",prices.length&&Math.min(...prices)===0?`<span class="tag">Free shows</span>`:"",quietTag(v)?`<span class="tag bquiet-t">${esc(quietTag(v))}</span>`:""].filter(Boolean).join("");
     const vo=VOPEN[v.name]||{},eats=vo.e||[],acc=vo.a||null,tips=(vo.w||[]).slice(1);
     const eatQ=u=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(u+" near "+v.name+", "+v.city);
     const fmt=e=>parseDay(e.start).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
     const more=`<div class="vmore" hidden>
+      ${nw?`<div class="vsec vnew"><span class="sl">Just added</span><ul>${fresh.slice(0,6).map(e=>`<li><b>${esc(fmt(e))}</b> ${esc(e.title)}</li>`).join("")}${nw>6?`<li class="mut">+${nw-6} more</li>`:""}</ul></div>`:""}
       ${walkHtml(walkScore(v.lat,v.lon))}
       ${tips.length?`<div class="vsec"><span class="sl">${ni("car")} Getting there</span><ul>${tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
       ${eats.length?`<div class="vsec"><span class="sl">${ni("food")} Local eats</span><ul>${eats.map(x=>`<li><a href="${eatQ(x.n)}" target="_blank" rel="noopener"><b>${esc(x.n)}</b></a> · ${esc(x.d)}</li>`).join("")}</ul></div>`:""}
@@ -742,7 +750,7 @@ renderVenues=function(){const list=$("list");loadStations();
         <input class="vnote" data-vnote="${esc(v.k)}" maxlength="140" value="${esc((PLOG[v.k]||{}).n||"")}" placeholder="Who you went with, best moment, what you saw…" aria-label="Note for ${esc(v.name)}">
         ${(()=>{const xs=pastShows(v.k);return `<p class="vacc">${xs.length?`Seen here: ${xs.slice(0,3).map(x=>esc(x.t)).join(" · ")}${xs.length>3?` +${xs.length-3}`:""}. `:""}<button type="button" class="vlogadd" data-pstamp="${esc(v.k)}">＋ Log a past show</button></p>`;})()}</div>`:""}
       <div class="vlinks">${v.evs.length?`<button type="button" class="bvmap" data-vmap="${esc(v.k)}">${ni("map")} On the map</button>`:`<a class="bvmap" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name+", "+(v.addr||"")+", "+v.city)}" target="_blank" rel="noopener">${ni("map")} Map ↗</a>`}<button type="button" class="vbeen${been?" on":""}" data-been="${esc(v.k)}" aria-pressed="${been}">${been?"✓ Been here":"I've been here"}</button>${v.evs.length?`<button type="button" class="vall" data-venue="${esc(v.k)}">All ${v.evs.length} show${v.evs.length===1?"":"s"} →</button>`:""}</div></div>`;
-    return `<div class="vcard${nw?" hasnew":""}"><div class="vf"><button type="button" class="vopen" data-vmore="1" aria-expanded="false"><b>${esc(v.name)}</b>
+    return `<div class="vcard${nw?" hasnew":""}${vb?" vtype":""}"${vb?` style="${vb}"`:""}><div class="vf"><button type="button" class="vopen" data-vmore="1" aria-expanded="false"><b>${esc(v.name)}</b>
       <span>${esc(v.city)}${v.drive?` · ${v.drive.real?"":"~"}${fmtMins(v.drive.mins)}`:""}${v.year?` · since ${v.year}`:""}</span>
       <em class="bvibe">${esc(v.evs.length||VOPEN[v.name]?.w?vibeLine(v):(v.addr||""))}</em>
       <small>${n?`${v.inR.length&&r?"":"Next "}${esc(when)}: ${esc(n.title)}${v.inR.length>1?` +${v.inR.length-1} more`:""}`:"No shows listed"}</small>
@@ -825,7 +833,8 @@ $("list").addEventListener("click",ev=>{if(screen!=="venues")return;
   const vq=ev.target.closest("[data-vff]");if(vq){ev.stopPropagation();const k=vq.dataset.vff;VF.f.has(k)?VF.f.delete(k):VF.f.add(k);if(k==="all"&&VF.f.has("all"))VF.f.delete("21");if(k==="21"&&VF.f.has("21"))VF.f.delete("all");render();return;}
   const vr=ev.target.closest("[data-vfr]");if(vr){ev.stopPropagation();VF.rg=VF.rg===vr.dataset.vfr?"":vr.dataset.vfr;render();return;}
   if(ev.target.closest("[data-vfx]")){ev.stopPropagation();VF.t="";VF.f.clear();VF.rg="";render();return;}
-  const vm=ev.target.closest("[data-vmore]");if(vm){const k=vm.closest(".vf").querySelector("[data-pinv]")?.dataset.pinv;if(k&&isPinned(k)&&newCount(venueInfo(k))){markSeen(k);setTimeout(()=>{const c=vm.closest(".vcard");c.classList.remove("hasnew");const t=c.querySelector(".bnew");if(t)t.remove();syncFollowDot();},0);}return;}
+  const vm=ev.target.closest("[data-vmore]");if(vm){if(vm.getAttribute("aria-expanded")==="true")vm.closest(".vcard").querySelector(".vnew")?.remove();   // seen: closing the card puts it back to normal
+    const k=vm.closest(".vf").querySelector("[data-pinv]")?.dataset.pinv;if(k&&isPinned(k)&&newCount(venueInfo(k))){markSeen(k);setTimeout(()=>{const c=vm.closest(".vcard");c.classList.remove("hasnew");const t=c.querySelector(".bnew");if(t)t.remove();syncFollowDot();},0);}return;}
   const pn=ev.target.closest("[data-pinv]");if(pn){const k=pn.dataset.pinv;if(!isPinned(k))markSeen(k);else undoToast(`Unfollowed ${k.split(" · ")[0]}`,()=>{togglePin(k);markSeen(k);render();syncFollowDot();});return;}
   const bnn=ev.target.closest("[data-been]");if(bnn&&BEEN.has(bnn.dataset.been)){const k=bnn.dataset.been;undoToast(`Took ${k.split(" · ")[0]} out of your passport`,()=>{stampVenue(k);render();});}   // runs before app.js takes it out
   const mp=ev.target.closest("[data-vmap]");if(mp){ev.stopPropagation();focusVenue(mp.dataset.vmap);return;}

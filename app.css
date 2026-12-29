@@ -75,9 +75,9 @@ select{font:500 13px var(--body);background:var(--chip);color:var(--ink);border:
 /* card tint: left half = price, right half = drive time; green cheap/close to red pricey/far, blended in the middle */
 .ev{background:linear-gradient(90deg,var(--lc,transparent) 0%,var(--lc,transparent) 28%,var(--rc,transparent) 72%,var(--rc,transparent) 100%),var(--surface)}
 /* event cards only: a pressed-cardboard relief under the text. It blends into the price and distance colours, so they still read. */
-:root{--card-tx:url("card-light.jpg?v=1");--card-mix:multiply}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card-tx:url("card-dark.jpg?v=1");--card-mix:overlay}}
-:root[data-theme="dark"]{--card-tx:url("card-dark.jpg?v=1");--card-mix:overlay}
+:root{--card-tx:url("card-light.jpg?v=2");--card-mix:multiply}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card-tx:url("card-dark.jpg?v=2");--card-mix:overlay}}
+:root[data-theme="dark"]{--card-tx:url("card-dark.jpg?v=2");--card-mix:overlay}
 .card .ev.face.front{background:var(--card-tx) 0 0/300px,linear-gradient(90deg,var(--lc,transparent) 0%,var(--lc,transparent) 28%,var(--rc,transparent) 72%,var(--rc,transparent) 100%),var(--surface);background-blend-mode:var(--card-mix),normal,normal}
 .card .ev.face.back,html.ui-b .bfc-b{background:var(--card-tx) 0 0/300px,var(--surface);background-blend-mode:var(--card-mix),normal}
 
@@ -357,7 +357,7 @@ header .shack-share:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rg
 .vsec ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.45}
 .vsec li.mut{color:var(--muted);list-style:none;margin-left:-18px}
 .vmore .vlinks{display:flex;flex-wrap:wrap;gap:8px}
-.vmore .vlinks a,.vmore .vall,.vmore .vbeen{font:inherit;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:transparent;text-decoration:none;cursor:pointer}
+.vmore .vlinks a,.vmore .bvmap,.vmore .vall,.vmore .vbeen{font:inherit;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:transparent;text-decoration:none;cursor:pointer}
 .vmore .vall{border-color:var(--accent);color:var(--accent);margin-left:auto}
 .vmore .ni{width:15px;height:15px}
 .vhead .vpin{border:1px solid var(--bamboo);border-radius:999px;padding:6px 14px;font:600 13px var(--body);color:var(--ink);filter:none;opacity:1}
