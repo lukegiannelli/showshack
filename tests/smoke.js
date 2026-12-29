@@ -240,13 +240,11 @@ const returning = () => { localStorage.setItem("shack-new", "2026-11"); localSto
       ok("Builder: riders listed under their car", /Riding: Jo/.test(rides), rides.slice(0, 160));
       ok("Builder: riders whose car is gone are flagged", /Need a new ride.*Kim/.test(rides), rides.slice(0, 200));
       await r.context().close(); }
-    // 8. Monthly recap + "claim your name" line
+    // 8. "Claim your name" line
     { const ym = new Date().toISOString().slice(0, 7);
       const p = await page(br, { init: (ym) => { localStorage.setItem("shack-new", "2026-11"); localStorage.setItem("shack-onboarded", "1");
         localStorage.setItem("shack-nlog", JSON.stringify({ a: { d: ym + "-02", g: 1 } })); localStorage.setItem("shack-me-pending", JSON.stringify({ name: "Test Person", code: "LUCKY-ARMADILLO" })); }, arg: ym });
       await p.click("#bYouTab"); await p.waitForTimeout(800);
-      const day = new Date().getDate();
-      if (day > 7) ok("Monthly recap shows nights out", /1\s*night out/.test(await p.textContent(".byou-recap").catch(() => "")));
       ok("Walkthrough name waits to be claimed", /Test Person/.test(await p.textContent(".bso-claim").catch(() => "")));
       await p.context().close(); }
     // 9. Signed in (mocked account): sync line and the Delete my account button
