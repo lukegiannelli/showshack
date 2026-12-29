@@ -14,7 +14,6 @@ reached 9 times (some of the 83 may be bots or repeat visits). The list is stron
 
 | Step | Why | Done when |
 |---|---|---|
-| Cut the walkthrough from 8 screens to 1 | About 1 in 9 get past the first screen | A new visitor sees shows after one tap |
 | Get 10 friends to use it for a week | Real use beats guesses | 10 people opened it on 2 different days |
 | Weekly "This weekend in OC" post: Claude picks shows and lays it out in Canva, Luke approves | Gives people a reason to come back and share | 4 posts in 4 weeks |
 
