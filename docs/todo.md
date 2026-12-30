@@ -1,6 +1,6 @@
 # The Show Shack to-do list
 
-Updated 2026-12-29. Open items only, in order.
+Updated 2026-12-30. Open items only, in order.
 
 ## Luke
 
@@ -23,7 +23,6 @@ Updated 2026-12-29. Open items only, in order.
 ## Claude
 
 - [ ] Fix whatever steps 1 to 3 turn up.
-- [ ] Add the missing Restricted nights, Apr 24 and 25 (the daily refresh is set to do it).
 - [ ] Once the Instagram keys are in: turn on the watch, drop accounts it can't read, then read dates off flyer pictures.
 
 ## Later
