@@ -313,7 +313,7 @@
 "til": 26.0,
 "gid": "ChIJQw15YnYo3YARTYS7bTW8kyI",
 "hs": "g",
-"hu": "2026-12-19",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -369,7 +369,7 @@
 "til": 26.0,
 "gid": "ChIJE6ao0m0n3YAR23RTKWcDOEE",
 "hs": "g",
-"hu": "2026-12-18",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -1068,7 +1068,7 @@
 },
 "gid": "ChIJY1k7H8PX3IARylGS5Xbamlw",
 "hs": "g",
-"hu": "2026-12-19",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -2102,7 +2102,7 @@
 "til": 23,
 "hq": "~",
 "gid": "ChIJ2y1Dpbm6woARP3MtcSoZ8OI",
-"hu": "2026-12-18"
+"hu": "2026-12-30"
 },
 {
 "n": "Broken Shaker",
@@ -2974,7 +2974,7 @@
 "h": "Till 10 PM, 9 PM Sun",
 "til": 22.0,
 "hs": "g",
-"hu": "2026-12-19",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -3058,7 +3058,7 @@
 "src": "osm",
 "gid": "ChIJF54QRfPe3IARev955iG3SXk",
 "hs": "g",
-"hu": "2026-12-18",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -3868,7 +3868,7 @@
 "src": "osm",
 "gid": "ChIJnSOQGa_AwoARVCBgUgjhlZA",
 "hs": "g",
-"hu": "2026-12-19",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -4328,7 +4328,7 @@
 "h": "Till 10 PM, 11 PM Fri–Sat",
 "til": 23.0,
 "hs": "g",
-"hu": "2026-12-19",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -4632,7 +4632,7 @@
 "h": "Till 10 PM, closed Mon",
 "til": 22.0,
 "hs": "g",
-"hu": "2026-12-19",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -5714,7 +5714,7 @@ null
 "h": "Till 10 PM, closed Mon–Tue",
 "til": 22.0,
 "hs": "g",
-"hu": "2026-12-19",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -5766,7 +5766,7 @@ null
 "h": "Till 10:30 PM, closed Mon–Tue",
 "til": 22.5,
 "hs": "g",
-"hu": "2026-12-18",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -6419,7 +6419,7 @@ null
 "gid": "ChIJ54-aIqXHwoAR2LbBhhiuj7M",
 "til": 24.0,
 "hs": "g",
-"hu": "2026-12-19",
+"hu": "2026-12-30",
 "wk": [
 [
 4,
@@ -6712,7 +6712,7 @@ null
 "src": "osm",
 "gid": "ChIJsR6mEFS_woAR-bYcpwWGTSg",
 "hs": "g",
-"hu": "2026-12-19",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -7100,7 +7100,7 @@ null
 "src": "osm",
 "gid": "ChIJ1eGRCbS9woARq08h4tNkijk",
 "hs": "g",
-"hu": "2026-12-19",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -7636,7 +7636,7 @@ null
 "src": "osm",
 "gid": "ChIJqTNLdAOr3oARx08fgT_mxGg",
 "hs": "g",
-"hu": "2026-12-19",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -8025,7 +8025,7 @@ null
 "src": "osm",
 "gid": "ChIJw_9yT25T2YARL25MQwI5JhE",
 "hs": "g",
-"hu": "2026-12-19",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -8351,7 +8351,7 @@ null
 "src": "osm",
 "gid": "ChIJw5XbtL9T2YARqEzr91y6DaE",
 "hs": "g",
-"hu": "2026-12-19",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -9385,7 +9385,7 @@ null
 "src": "osm",
 "gid": "ChIJq1ES0Ocn24ARSznr8zfQWzc",
 "hs": "g",
-"hu": "2026-12-19",
+"hu": "2026-12-30",
 "wk": [
 [
 0,
@@ -13555,7 +13555,7 @@ null
 30,
 60
 ],
-"hu": "2026-12-19"
+"hu": "2026-12-30"
 },
 {
 "n": "Miguel's California Mexican Cocina",
@@ -13930,7 +13930,7 @@ null
 10,
 20
 ],
-"hu": "2026-12-19"
+"hu": "2026-12-30"
 },
 {
 "n": "Pechanga Fried Chicken",
