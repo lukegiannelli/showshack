@@ -1595,7 +1595,7 @@
     "concert"
    ],
    "calendar": "https://psychichomily.com/venues/alexs-bar-long-beach-ca",
-   "how": "not reached 2026-12-30: DICE venue page only returns a stale 2023 copy; jambase/songkick load but are aggregators; no DICE event pages in search",
+   "how": "not reached 2026-12-30: fetch blocked: DICE event and venue pages both 403. Search snippet only (not counted) showed Jan 9, 8 PM, $27.20",
    "listed": 7,
    "recurring": 0,
    "lastChecked": "2026-12-29",
@@ -1676,7 +1676,7 @@
    ],
    "calendar": "https://improv.com/brea/calendar/jan-2027/",
    "site": "https://improv.com/brea/",
-   "how": "ticketweb.com/venue/brea-improv-brea-ca/427885 (times, first 20 shows) + improv.com/brea/calendar/jan-2027/ (dates through May 11); no prices on either",
+   "how": "improv.com/brea/calendar/ and /jan-2027/; show counts match ours; multi-show entries give no times; no prices",
    "listed": 117,
    "recurring": 0,
    "lastChecked": "2026-12-30"
@@ -1690,7 +1690,7 @@
     "dance"
    ],
    "calendar": "https://humanedesignglobal.com/laguna-beach-events",
-   "how": "Organizer page found by search; no prices. Organizer only, not the hall's full calendar.",
+   "how": "eventbrite.com/ttd/ca--laguna-beach/ list shows the event with starting price (no year shown); not the hall's calendar",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-30"
@@ -1742,7 +1742,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/constellation-room-boletos-santa-ana/venue/74683",
-   "how": "TM venue page (20 events) plus the same URL with ?page=1 (last 5), both from search; no prices",
+   "how": "not reached 2026-12-30: fetch blocked: both TM venue URLs (plain and ?page=1) returned 403",
    "listed": 28,
    "recurring": 0,
    "lastChecked": "2026-12-30"
@@ -1755,7 +1755,7 @@
     "social"
    ],
    "calendar": "https://cowboycountrysaloon.com/calendar",
-   "how": "Calendar shows about a week ahead; homepage has cover, lessons, 21+",
+   "how": "homepage fetched today has no NYE mention (cover and lessons only); no NYE page in search, only an old snippet with an NYE ticket link",
    "listed": 2,
    "recurring": 1,
    "lastChecked": "2026-12-30"
@@ -1888,7 +1888,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEA67A/house-of-blues-anaheim-events",
-   "how": "livenation venue page (+/pg/2) has both rooms with TM links; TM Parish venue page loads too; TM main-room page is partial; no prices",
+   "how": "livenation.com/venue page, both rooms, no prices; TM main-room page 403. Nova Charisma shows 6 PM there (ours 7 PM, a TM snippet says 7; possibly doors, not changed). Broadway Rave is actually in The Parish room",
    "listed": 53,
    "recurring": 0,
    "lastChecked": "2026-12-30"
@@ -1956,7 +1956,7 @@
     "theater"
    ],
    "calendar": "https://www.axs.com/nz/venues/133998",
-   "how": "axs.com/nz/venues/133998 (from search) lists first 10 events; per-event AXS pages load too; thebarclay.org calendar pages are empty shells",
+   "how": "not reached 2026-12-30: fetch blocked: AXS venue page and AXS event 1507210 both 403",
    "listed": 41,
    "recurring": 0,
    "lastChecked": "2026-12-30"
@@ -2127,7 +2127,7 @@
     "festival"
    ],
    "calendar": "https://www.queenmary.com/new-years-eve-celebrations.htm",
-   "how": "NYE page for price; insomniac.com/events/long-beach-ca/ confirms Zombie Apocalypse dates.",
+   "how": "queenmary.com NYE page: GA $175 advance / $195 day-of, VIP sold out, no times",
    "listed": 3,
    "recurring": 0,
    "lastChecked": "2026-12-30"
@@ -2194,7 +2194,7 @@
     "theater"
    ],
    "calendar": "https://www.todaytix.com/los-angeles/shows/46362-the-book-of-mormon",
-   "how": "TodayTix show pages (Book of Mormon, 46380-jersey-boys) work; scfta.org refused by robots (queue redirect); AXS 403 last run",
+   "how": "todaytix.com 46362 show page: lists Jan 1-3 only, nothing for Dec 30/31; broadway.com 403",
    "listed": 89,
    "recurring": 0,
    "lastChecked": "2026-12-30",
@@ -2260,7 +2260,7 @@
     "sound"
    ],
    "calendar": "https://www.eventbrite.de/d/ca--tustin/sound-bath",
-   "how": "not reached 2026-12-30: no search returned the event's own Eventbrite page; Eventbrite city list is a stale copy",
+   "how": "not reached 2026-12-30: not reached: event's own page never surfaced in search; Eventbrite Huntington Beach list returned 405",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-28"
@@ -2340,7 +2340,7 @@
     "concert"
    ],
    "calendar": "https://ticketmaster.com/the-parish-at-house-of-blues-tickets-anaheim/venue/74687",
-   "how": "Ticketmaster Parish venue page lists only Parish-room shows with times; no prices",
+   "how": "ticketmaster.com Parish venue page (venue/74687); no prices. Its only other show in window is Broadway Rave, which we list under House of Blues Anaheim",
    "listed": 17,
    "recurring": 0,
    "lastChecked": "2026-12-30"
@@ -2366,7 +2366,7 @@
     "openmic"
    ],
    "calendar": "https://www.eventbrite.co.uk/o/the-wayfarer-20250596796",
-   "how": "eventbrite.co.uk/o/the-wayfarer-20250596796 (via search) lists the next 12 events; .com organizer page is stale/empty. Later shows via eventbrite.com/e/ search results",
+   "how": "eventbrite.com/o/20250596796 lists next 12, through Jan 10 only. NYE, Planet Caravan and Del Sol event pages show no price (a search snippet gave prices; not used)",
    "listed": 23,
    "recurring": 1,
    "lastChecked": "2026-12-30"
@@ -3385,7 +3385,7 @@
     "theater"
    ],
    "calendar": "https://www.hamburgermarys.com/longbeach/events",
-   "how": "search 'universe.com Hamburger Mary's Long Beach' surfaces hamburgermarys.com/longbeach/events; it loaded today (stored copy of 12-29), no prices",
+   "how": "not reached 2026-12-30: one search only, per instruction; nothing fetched, no universe.com results",
    "listed": 34,
    "recurring": 0,
    "lastChecked": "2026-12-30"
@@ -3424,7 +3424,7 @@
     "concert"
    ],
    "calendar": "https://tikibaroc.com/events/",
-   "how": "WebSearch with allowed_domains tikibaroc.com surfaces /events/; first page only reaches late Jan; no prices",
+   "how": "tikibaroc.com homepage and /events/; no prices; NYE eventbrite page says 8 PM-1 AM (venue says 7 PM), early bird sold out, no price in text",
    "listed": 21,
    "recurring": 0,
    "lastChecked": "2026-12-30",
@@ -3438,7 +3438,7 @@
     "concert"
    ],
    "calendar": "https://www.campusjax.com/events/",
-   "how": "Search with allowed_domains campusjax.com returns /events/ ; it fetches fine with every date and time, no prices.",
+   "how": "campusjax.com/events/ lists every date and time; no prices there or on the 1318/1241 event pages",
    "listed": 44,
    "recurring": 0,
    "lastChecked": "2026-12-30",
