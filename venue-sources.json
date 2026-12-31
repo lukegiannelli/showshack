@@ -200,7 +200,7 @@
     "theater"
    ],
    "calendar": "https://www.ticketmaster.com/fox-performing-arts-center-billets-riverside/venue/90322",
-   "how": "Ticketmaster venue URL from search: all 20 shows with times and URLs, no prices",
+   "how": "livenation.com venue page (Ticketmaster returned 403); times and URLs, no prices",
    "listed": 20,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -266,7 +266,7 @@
     "comedy"
    ],
    "calendar": "https://improv.com/calendar/ontario/jan-2027/",
-   "how": "improv.com calendar + livenation.com/venue/KovZpZAknA1A (times, ticketweb URLs) + axs.com/venues/130681; no prices",
+   "how": "improv.com/ontario/, comic pages, calendar + ticketweb venue page 427965 (page 1 of 5 covers to Jan 14). IMPORTANT: Whitney Cummings Dec 31 looks moved to Jan 3: ticketweb 15086923 now header Sun Jan 3 2027 6:00 PM and 15086963 Jan 3 8:30 PM (their body text still says Dec 31). improv.com lists Jan 3 6:00 PM from $49.95 (15086923) and 8:30 PM from $56.40 (15086963); those two Jan 3 shows need adding, and both our Dec 31 rows removing/redating. Jan 1 Whitney: not listed, ticketweb 15086953 returns 404. Dec 31 official listing is Jay Phillips 7:00 PM (not in our list). No Aries Spears on any official listing Dec 31-Jan 14.",
    "listed": 120,
    "recurring": 0,
    "lastChecked": "2026-12-31",
@@ -404,7 +404,7 @@
     "concert"
    ],
    "calendar": "https://www.axs.com/venues/128382/yaamava-theater-highland-tickets",
-   "how": "AXS venue page works (first 10 of 47); yaamava.com/entertainment pages fetch too; no prices",
+   "how": "not reached 2026-12-31: fetch blocked: AXS venue page, AXS Forestella event, yaamava.com la-guns, styx and flo-rida pages all 403. Nothing verified. Unverified search-snippet lead: Dirty Honey on Dec 31 may be in the bEATS room, not the Theater.",
    "listed": 50,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -610,7 +610,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpa6OCe/echoplex-events",
-   "how": "Live Nation venue pages: times, room, TM URLs; no prices",
+   "how": "Live Nation Echoplex venue page (lists to March)",
    "listed": 31,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -800,7 +800,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEAlaA/hollywood-palladium-events",
-   "how": "Live Nation venue page (to May 27, 2027) with Ticketmaster URLs; no prices",
+   "how": "Live Nation venue page livenation.com/venue/KovZpZAEAlaA/hollywood-palladium-events (lists past Jan 14; TM URLs, no prices)",
    "listed": 41,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -962,7 +962,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZ917AJ5H/the-moroccan-lounge-events",
-   "how": "Live Nation venue page + /pg/2 gives full list with Ticketmaster URLs; no prices",
+   "how": "Live Nation venue page (lists to May 2027)",
    "listed": 50,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -1095,7 +1095,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAJ6daA/the-regent-theater-events",
-   "how": "Live Nation venue page (to early April) + Ticketmaster ?page=2/3 for later; no prices",
+   "how": "Live Nation venue page. Day Ones (Jan 1) is missing from it; its Live Nation fr-ca event page now says date to be announced (not marked cancelled or postponed), so it has probably moved.",
    "listed": 40,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -1217,7 +1217,7 @@
     "concert"
    ],
    "calendar": "https://teragramballroom.com/calendar/",
-   "how": "Official /calendar/ full list with times; home page adds sold-out flags and ages; no prices",
+   "how": "official /calendar/, home page, Anna show page",
    "listed": 46,
    "recurring": 0,
    "lastChecked": "2026-12-31",
@@ -1257,7 +1257,7 @@
     "comedy"
    ],
    "calendar": "https://thecomedystore.com/calendar/by-month/2027-01",
-   "how": "by-month/ and by-month/2027-01 (search limited to thecomedystore.com); leapevents ticket links, no prices",
+   "how": "calendar/day/2026-12-31 + calendar/by-month/2027-01 (first chunk reaches Jan 14); leapevents NYE pages. Learnmore Jonasi is not on the Dec 31 day page (Deon Cole holds Belly Room 8 PM). Felicia Folkes is not on Jan 2 (Belly Room shows Danny Jolles 7:30). NYE Horribly Funny prices are face, before fees. Existing comedy.tickets prices on other shows were not re-verified.",
    "listed": 34,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -1378,7 +1378,7 @@
     "theater"
    ],
    "calendar": "https://cap.ucla.edu/calendar",
-   "how": "cap.ucla.edu event pages via search; no prices; calendar not surfaced",
+   "how": "cap.ucla.edu/event/pussy-king-pirates; no prices. The Nimoy venue page lists no events",
    "listed": 17,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -1393,7 +1393,7 @@
     "theater"
    ],
    "calendar": "https://www.axs.com/venues/101912",
-   "how": "axs.com/venues/101912 (search 'The Novo AXS events calendar'): event URLs, no prices",
+   "how": "not reached 2026-12-31: fetch blocked: axs.com/venues/101912 and /se/venues/101912 both 403",
    "listed": 12,
    "recurring": 0,
    "lastChecked": "2026-12-31",
@@ -1408,7 +1408,7 @@
     "concert"
    ],
    "calendar": "https://www.axs.com/venues/102530/the-roxy-los-angeles-tickets",
-   "how": "AXS venue page (first 10 of 52) + AXS event pages via search '<act> Roxy axs.com'; no prices",
+   "how": "not reached 2026-12-31: fetch blocked: both AXS venue URLs 403",
    "listed": 38,
    "recurring": 0,
    "lastChecked": "2026-12-31",
@@ -1462,7 +1462,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEAl6A/the-wiltern-events",
-   "how": "Live Nation venue page (48 events, to Apr 21 2027); TM event URLs, no prices",
+   "how": "Live Nation venue page web-a.origin.livenation.com/venue/KovZpZAEAl6A/the-wiltern-events (lists past Jan 14; TM event URLs, no prices); AXS 403",
    "listed": 69,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -1475,10 +1475,10 @@
     "concert"
    ],
    "calendar": "https://www.axs.com/venues/124927",
-   "how": "not reached 2026-12-28: fetch blocked: both AXS venue URLs 403",
+   "how": "troubadour.com/events/detail/<act>-<axs id> pages via WebSearch loaded (no prices); /events 502, calendar 404",
    "listed": 33,
    "recurring": 0,
-   "lastChecked": "2026-12-17",
+   "lastChecked": "2026-12-31",
    "site": "https://www.troubadour.com/events"
   },
   {
@@ -1542,10 +1542,10 @@
     "concert"
    ],
    "calendar": "https://www.ticketweb.com/",
-   "how": "ticketweb Lynch Mob 12/27 event page only",
+   "how": "whiskyagogo.com home + /calendar/?twpage=1; prices are the site's all-in figures (top end includes VIP). Jan 13 John Joseph is gone from the calendar, its event page 404s and the artist page says no upcoming events.",
    "listed": 88,
    "recurring": 0,
-   "lastChecked": "2026-12-21",
+   "lastChecked": "2026-12-31",
    "site": "https://www.whiskyagogo.com/"
   },
   {
@@ -1742,7 +1742,7 @@
     "concert"
    ],
    "calendar": "https://www.ticketmaster.com/constellation-room-boletos-santa-ana/venue/74683",
-   "how": "TM venue URLs (plain = first 20, ?page=1 = rest) fetched; no prices or status",
+   "how": "web-a.origin.livenation.com Constellation Room page KovZ917AGff (Ticketmaster 403). Note: it labels Black Flag's venue as 'The Observatory (Santa Ana)', so it may be in the main room.",
    "listed": 28,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -1888,7 +1888,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEA67A/house-of-blues-anaheim-events",
-   "how": "livenation venue page + /pg/2: both rooms, times, TM URLs, no prices (Parish-room shows belong under The Parish)",
+   "how": "livenation.com venue page KovZpZAEA67A (Ticketmaster 403). Broadway Rave is in The Parish room, so it belongs under The Parish, House of Blues.",
    "listed": 41,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -1928,7 +1928,7 @@
     "concert"
    ],
    "calendar": "https://www.gametime.co/venues/intuit_dome",
-   "how": "gametime venue page: dates, times, resale from-prices; no event URLs",
+   "how": "Live Nation Olivia Rodrigo tour event pages (TM event URLs; Jan 13 time only; no prices); artist listing, not a venue calendar",
    "listed": 19,
    "recurring": 0,
    "lastChecked": "2026-12-31",
@@ -1956,7 +1956,7 @@
     "theater"
    ],
    "calendar": "https://www.axs.com/nz/venues/133998",
-   "how": "Only an AXS event page found (search 'AXS Irvine Barclay Theatre tickets <act> axs.com/events'); full calendar not read",
+   "how": "not reached 2026-12-31: fetch blocked: thebarclay.org calendar and AXS event 1507210 both 403. Search results (not counted as seen) still show All My Sons Jan 10, 3:00 PM.",
    "listed": 41,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -1969,7 +1969,7 @@
     "comedy"
    ],
    "calendar": "https://improv.com/irvine/calendar/jan-2027/",
-   "how": "improv.com calendar + livenation.com/venue/KovZpZAknEtA (times, ticketweb URLs) + axs.com/venues/130667; no prices",
+   "how": "improv.com/irvine + calendar, livenation venue page, ticketweb. No prices shown, so our prices are unverified. Ben Bankas $99 is sourced from gametime (resale, not allowed; consider nulling). Steve-O Jan 2 at $5 looks wrong (a search snippet, not counted, said about $37)",
    "listed": 126,
    "recurring": 0,
    "lastChecked": "2026-12-31",
@@ -2260,7 +2260,7 @@
     "sound"
    ],
    "calendar": "https://www.eventbrite.de/d/ca--tustin/sound-bath",
-   "how": "not reached 2026-12-31: venunite.com aggregator links the Eventbrite event; Eventbrite page never appears in search",
+   "how": "not reached 2026-12-31: fetch blocked: two eventbrite listing pages returned 405; only the venunite aggregator surfaced",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-28"
@@ -2340,7 +2340,7 @@
     "concert"
    ],
    "calendar": "https://ticketmaster.com/the-parish-at-house-of-blues-tickets-anaheim/venue/74687",
-   "how": "Ticketmaster Parish venue page: full list with times and event URLs, no prices",
+   "how": "livenation.com Parish page KovZ917AGEf: only Broadway Rave (Jan 9) in the window. Red Jumpsuit Apparatus Dec 31 is not on it, nor on the HOB page or the band's Live Nation artist page (those could be stale; Ticketmaster 403).",
    "listed": 13,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -2366,7 +2366,7 @@
     "openmic"
    ],
    "calendar": "https://www.axs.com/venues/130725/the-wayfarer-costa-mesa-tickets/staticDetails",
-   "how": "AXS venue page lists first 10 of 27 with event URLs, no prices; Eventbrite pages stale",
+   "how": "eventbrite.com/o/20250596796, listed through Jan 11 only; no prices for paid shows",
    "listed": 28,
    "recurring": 1,
    "lastChecked": "2026-12-31"
@@ -2566,7 +2566,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEAltA/house-of-blues-san-diego-events",
-   "how": "Live Nation venue page (Jan 8 to Mar 4) with times and TM URLs, no prices",
+   "how": "livenation.com venue page; times and Ticketmaster URLs, no prices",
    "listed": 87,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -2686,7 +2686,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZ917AxAB/the-observatory-north-park-events",
-   "how": "Live Nation venue page via search (?page=1); times and TM URLs, no prices",
+   "how": "livenation.com venue page ?page=1; times and Ticketmaster URLs, no prices",
    "listed": 35,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -2767,7 +2767,7 @@
    ],
    "calendar": "https://www.sandiegotheatres.org/events",
    "site": "https://sandiegotheatres.org/events/",
-   "how": "/events lists next ~9 with /events/detail/ links; detail pages give showtimes, no prices",
+   "how": "sandiegotheatres.org /events plus the elf-the-musical-2026 and nurse-john-2027 detail pages; no prices. Elf page also shows a Jan 3 6:30 PM performance that is not in our list",
    "listed": 60,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -3092,10 +3092,10 @@
    "region": "San Diego",
    "kinds": [],
    "calendar": "https://www.vividseats.com/quartyard-tickets/venue/14437",
-   "how": "not reached 2026-12-28: fetch blocked: 403 on two AXS search-result URLs; no primary page found for the NYE show",
+   "how": "quartyardsd.com/events/ and the event pages, plus Eventbrite event pages (all from search); no prices shown. Salsa runs 5-9 PM with live music 6-9 PM",
    "listed": 11,
    "recurring": 0,
-   "lastChecked": "2026-12-05",
+   "lastChecked": "2026-12-31",
    "site": "https://www.quartyardsd.com/"
   },
   {
@@ -3385,7 +3385,7 @@
     "theater"
    ],
    "calendar": "https://www.hamburgermarys.com/longbeach/events",
-   "how": "Search 'hamburgermarys.com Long Beach events tickets brunch' surfaces the official page; fetches fine; no prices",
+   "how": "not reached 2026-12-31: one search only, per the 403 instruction; official site not fetched",
    "listed": 34,
    "recurring": 0,
    "lastChecked": "2026-12-31"
@@ -3424,7 +3424,7 @@
     "concert"
    ],
    "calendar": "https://tikibaroc.com/events/",
-   "how": "/events/ and homepage fetch via search, next ~10 with event URLs; no prices",
+   "how": "tikibaroc.com homepage; no prices; all 6 match",
    "listed": 21,
    "recurring": 0,
    "lastChecked": "2026-12-31",
@@ -3438,7 +3438,7 @@
     "concert"
    ],
    "calendar": "https://www.campusjax.com/events/",
-   "how": "campusjax.com/events/ has dates, times, sold-out tags and /events/event/N/ links; no prices. Read through Mar 20",
+   "how": "campusjax.com/events/; no paid prices; closed Jan 1 and Jan 3",
    "listed": 92,
    "recurring": 0,
    "lastChecked": "2026-12-31",
