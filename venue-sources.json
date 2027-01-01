@@ -1595,7 +1595,7 @@
     "concert"
    ],
    "calendar": "https://psychichomily.com/venues/alexs-bar-long-beach-ca",
-   "how": "not reached 2027-01-01: fetch blocked: DICE event pages (from search) failed with client_error; DICE venue page is a stale copy; only aggregators readable",
+   "how": "not reached 2027-01-01: fetch blocked: both DICE event URLs and the DICE venue page returned 403",
    "listed": 7,
    "recurring": 0,
    "lastChecked": "2026-12-29",
@@ -1676,7 +1676,7 @@
    ],
    "calendar": "https://improv.com/brea/calendar/",
    "site": "https://improv.com/brea/",
-   "how": "WebSearch then fetch livenation.com/venue/KovZpZAknAkA/brea-improv-events (all times + ticketweb URLs through early Mar) and improv.com/brea/calendar/; /pg/2 starts Mar 9; no prices on either",
+   "how": "livenation venue page, ticketweb venue page 1 (through Jan 15) and improv.com/brea/calendar/; no prices on any",
    "listed": 115,
    "recurring": 0,
    "lastChecked": "2027-01-01"
@@ -1742,7 +1742,7 @@
     "concert"
    ],
    "calendar": "https://web-a.origin.livenation.com/venue/KovZ917AGff/constellation-room-events",
-   "how": "web-a.origin.livenation.com page gives dates, times, TM links through April; no prices. Ticketmaster venue page is a partial stale copy",
+   "how": "web-a.origin.livenation.com venue page KovZ917AGff (via search); no prices. Both LN pages put Black Flag in The Observatory main room, not Constellation Room: consider moving its venue",
    "listed": 28,
    "recurring": 0,
    "lastChecked": "2027-01-01"
@@ -1888,7 +1888,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAEA67A/house-of-blues-anaheim-events",
-   "how": "livenation venue page (+/pg/2) gives all dates, times, rooms, TM links; TM venue 74687 = The Parish; no prices on any",
+   "how": "livenation.com venue page KovZpZAEA67A (via search) + LN event pages for Armnhmr Jan 1 and 2; no prices shown, TM event pages not surfaced. Jan 2 LN title says moved from Observatory Festival Grounds",
    "listed": 33,
    "recurring": 0,
    "lastChecked": "2027-01-01"
@@ -1956,7 +1956,7 @@
     "theater"
    ],
    "calendar": "https://www.axs.com/nz/venues/133998",
-   "how": "AXS venue page 1 (10 of 29) + thebarclay.org event pages found by search; venue calendar pages load empty; no prices",
+   "how": "not reached 2027-01-01: fetch blocked (403): AXS venue pages, AXS DakhaBrakha event page, thebarclay.org home and events pages. Search snippets only showed Jan 10 3 PM and Jan 15 8 PM, not counted as seen",
    "listed": 41,
    "recurring": 0,
    "lastChecked": "2027-01-01"
@@ -2009,7 +2009,7 @@
     "theater"
    ],
    "calendar": "https://lagunaplayhouse.com/tickets-and-events/",
-   "how": "lagunaplayhouse.com/tickets-and-events/ (dates, show URLs) + todaytix show pages (times, from prices) + philharmonicsociety for festival times",
+   "how": "lagunaplayhouse.com/tickets-and-events/ + show pages; no prices; no TodayTix listing found",
    "listed": 18,
    "recurring": 0,
    "lastChecked": "2027-01-01"
@@ -2260,7 +2260,7 @@
     "sound"
    ],
    "calendar": "https://www.eventbrite.de/d/ca--tustin/sound-bath",
-   "how": "not reached 2027-01-01: eventbrite.de Tustin and eventbrite.com Costa Mesa sound-bath lists show nothing at Steez; listed Jan 10 show not confirmed",
+   "how": "not reached 2027-01-01: fetch blocked: two Eventbrite list pages returned 405; no event page URL surfaced in search. Eventbrite category snippets showed Jan 10 5 PM, not counted as seen",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2026-12-28"
@@ -2327,7 +2327,7 @@
     "concert"
    ],
    "calendar": "https://www.livenation.com/venue/KovZpZAF6JkA/the-observatory-events",
-   "how": "LN page 1 surfaced in search this time and fetched (stored copy Dec 31, 48 events with TM links, no prices); includes Constellation Room",
+   "how": "livenation.com venue page KovZpZAF6JkA (via search); no prices",
    "listed": 37,
    "recurring": 0,
    "lastChecked": "2027-01-01"
@@ -2340,7 +2340,7 @@
     "concert"
    ],
    "calendar": "https://ticketmaster.com/the-parish-at-house-of-blues-tickets-anaheim/venue/74687",
-   "how": "Ticketmaster venue page via search worked (stored copy dated 12/30); full list with times and event links, no prices",
+   "how": "livenation.com HOB venue page lists Parish room shows; Broadway Rave LN event page. Ticketmaster venue page 403 this time. No prices",
    "listed": 17,
    "recurring": 0,
    "lastChecked": "2027-01-01"
@@ -2366,7 +2366,7 @@
     "openmic"
    ],
    "calendar": "https://www.eventbrite.ca/o/20250596796",
-   "how": "eventbrite.ca/o/20250596796 was current (next 12 events only); eventbrite.com and .com.au copies were stale. Event pages give doors/ages, no prices. wayfarercm.com links 4 events",
+   "how": "eventbrite.com and .ca organizer pages (next 12, through Jan 12) + event pages; paid prices not shown; AXS fetch refused",
    "listed": 29,
    "recurring": 1,
    "lastChecked": "2027-01-01"
@@ -3289,7 +3289,7 @@
     "openmic"
    ],
    "calendar": "https://dipiazzas.com/shows",
-   "how": "official dipiazzas.com/shows exists (search allowed_domains dipiazzas.com); mostly undated, dates via Eventbrite titles in search; Eventbrite fetches fail",
+   "how": "the show's Eventbrite page (from search)",
    "listed": 1,
    "recurring": 0,
    "lastChecked": "2027-01-01"
@@ -3385,7 +3385,7 @@
     "theater"
    ],
    "calendar": "https://www.hamburgermarys.com/longbeach",
-   "how": "Homepage (via search) lists only weekly Fri Divas and Sat Brunch, no prices; Universe pages render empty; /events not in search results, so not fetched",
+   "how": "not reached 2027-01-01: skipped: own site returns 403 to both agents and the code reader for 8 days; needs a different source",
    "listed": 33,
    "recurring": 0,
    "lastChecked": "2027-01-01"
@@ -3424,7 +3424,7 @@
     "concert"
    ],
    "calendar": "https://tikibaroc.com/events/",
-   "how": "tikibaroc.com/events/ shows only the next 10 (through Jan 28); no prices",
+   "how": "tikibaroc.com/events/ and homepage, through Jan 28; no prices for window shows",
    "listed": 20,
    "recurring": 0,
    "lastChecked": "2027-01-01",
@@ -3438,7 +3438,7 @@
     "concert"
    ],
    "calendar": "https://www.campusjax.com/events/",
-   "how": "WebSearch allowed_domains campusjax.com surfaces /events/; full list with per-show URLs; no paid prices (ticket pages on eventvesta, fetch refused)",
+   "how": "campusjax.com/events/ lists all of Jan 1-15; no prices there or on the event pages checked (1318, 1241)",
    "listed": 93,
    "recurring": 0,
    "lastChecked": "2027-01-01",
